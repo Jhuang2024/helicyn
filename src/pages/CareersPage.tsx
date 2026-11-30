@@ -181,7 +181,7 @@ export default function CareersPage() {
         twitterCard
       />
       <section className="section">
-        <div className="wrap careers-arrival">
+        <div className="wrap">
           <span className="eyebrow mono" data-reveal>
             We&apos;re hiring
           </span>

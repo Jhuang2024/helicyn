@@ -1,6 +1,5 @@
 import { selectConstrainedRegionCount, selectPendingRecommendations } from '@/simulation';
 import { useControlPlane } from '@/state/controlPlaneStore';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { CONTROL_VIEWS, type ControlView } from './views';
 
 /**
@@ -16,7 +15,6 @@ export function ControlNav({
   onChange: (view: ControlView) => void;
 }) {
   const sim = useControlPlane((s) => s.sim);
-  const reduce = usePrefersReducedMotion();
   const pending = selectPendingRecommendations(sim).length;
   const constrained = selectConstrainedRegionCount(sim);
   const badges: Partial<Record<ControlView, number>> = {
@@ -33,20 +31,7 @@ export function ControlNav({
               type="button"
               className={'cps-nav__item' + (view === key ? ' is-active' : '')}
               aria-current={view === key ? 'page' : undefined}
-              onClick={(event) => {
-                const button = event.currentTarget;
-                if (!reduce && view !== key && typeof button.animate === 'function') {
-                  button.getAnimations().filter(animation => animation.id === 'view-press').forEach(animation => animation.cancel());
-                  const motion = button.animate([
-                    { transform: 'scale(1)' },
-                    { transform: 'scale(.94)', offset: .26 },
-                    { transform: 'scale(1.045)', offset: .63 },
-                    { transform: 'scale(1)' },
-                  ], { duration: 410, easing: 'ease-out' });
-                  motion.id = 'view-press';
-                }
-                onChange(key);
-              }}
+              onClick={() => onChange(key)}
             >
               <span>{label}</span>
               {badges[key] ? <span className="cps-nav__badge mono">{badges[key]}</span> : null}

@@ -62,19 +62,10 @@
     backface-visibility: hidden;
     transform: rotateY(var(--face-angle)) translateZ(var(--deck-depth));
   }
-  :is(.page--research, .page--partners, .page--patchnotes) .pagehead > .wrap,
-  .page--careers .careers-arrival {
-    transform-origin: center top;
-    animation: public-page-arrival .7s cubic-bezier(.2, .75, .2, 1);
-  }
   [data-image-wipe] { animation: editorial-image-wipe .75s cubic-bezier(.2, .75, .2, 1); }
   .page--careers .hirecard[open] > .hirecard__body { animation: editorial-image-wipe .45s ease-out; }
 }
 
-@keyframes public-page-arrival {
-  from { opacity: .5; transform: perspective(1000px) translate3d(0, 18px, -120px) rotateX(5deg); }
-  to { opacity: 1; transform: none; }
-}
 @keyframes editorial-image-wipe {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0); }

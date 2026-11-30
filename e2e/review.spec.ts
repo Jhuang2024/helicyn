@@ -93,6 +93,31 @@ test('research findings rotate, wrap, and stay readable with reduced motion', as
   await expect(deck.getByRole('heading')).toHaveCount(4);
 });
 
+test('shared motion runs across routes and inside the workspace', async ({ page, isMobile }) => {
+  await page.goto('/login');
+  await expect(page.locator('main > .page')).toHaveCSS('animation-name', 'site-depth-entry');
+  await expect(page.locator('.authform')).toHaveAttribute('data-scene-entrance', '');
+  await page.goto('/partners');
+  const tile = page.locator('.rolecard__imgwrap').first();
+  await tile.scrollIntoViewIfNeeded();
+  if (!isMobile) {
+    await tile.locator('img').first().evaluate(img => (img as HTMLImageElement).decode());
+    await tile.hover();
+    await expect(tile.locator('.site-photo-lens')).toBeAttached();
+    await page.locator('header .brand').hover();
+    await expect(tile.locator('.site-photo-lens')).toHaveCount(0);
+  }
+  await page.goto('/control-plane');
+  const nav = page.getByRole('navigation', { name: 'Control Plane views' });
+  await nav.getByRole('button', { name: 'Workloads', exact: true }).click();
+  await expect(page.locator('.cps-view--workloads')).toHaveAttribute('data-scene-entrance', '');
+  await page.getByRole('link', { name: 'Helicyn home' }).first().click();
+  await expect(page.locator('.site-motion-tunnel')).toBeAttached();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.site-motion')).toBeHidden();
+  await expect(page.locator('main > .page')).toHaveCSS('animation-name', 'none');
+});
+
 test('supporting pages reveal imagery and the demo acknowledges view clicks', async ({ page }) => {
   await page.goto('/partners');
   const photo = page.locator('.rolecard__imgwrap').first();

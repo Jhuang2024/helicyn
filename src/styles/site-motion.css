@@ -1,0 +1,70 @@
+.site-motion {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  overflow: clip;
+  pointer-events: none;
+}
+.site-photo-lens {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mask-image: radial-gradient(circle 115px at var(--lens-cursor, -200px -200px), black 54%, transparent 100%);
+}
+.site-photo-lens img { filter: brightness(.97) saturate(1.12) !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-main > .page {
+    transform-origin: 50% min(45vh, 24rem);
+    animation: site-depth-entry .68s cubic-bezier(.2, .75, .2, 1);
+  }
+  [data-scene-entrance] {
+    transform-origin: center top;
+    animation: site-chapter-entry .76s cubic-bezier(.2, .75, .2, 1);
+  }
+  .site-motion-tunnel {
+    position: absolute;
+    inset: -35%;
+    background: repeating-conic-gradient(from 9deg, transparent 0deg 8deg, var(--signal) 8.25deg, transparent 8.75deg 19deg);
+    mask-image: radial-gradient(ellipse at center, transparent 3%, #000 32%, #000 48%, transparent 74%);
+    animation: site-hyperspace .68s ease-out both;
+  }
+  .site-motion-burst {
+    position: absolute;
+    animation: site-burst-opacity .56s ease-out both;
+  }
+  .site-motion-burst i {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 7px var(--signal);
+    animation: site-particle-disperse .56s cubic-bezier(.1, .7, .36, 1) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-motion { display: none; }
+}
+
+@keyframes site-depth-entry {
+  from { opacity: .5; transform: perspective(1100px) translate3d(0, 18px, -120px) rotateX(4deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes site-chapter-entry {
+  from { opacity: .46; scale: .93 .79; translate: 0 30px; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+@keyframes site-hyperspace {
+  from { opacity: .62; transform: scale(.74) rotate(-5deg); }
+  to { opacity: 0; transform: scale(1.7) rotate(4deg); }
+}
+@keyframes site-burst-opacity {
+  0%, 25% { opacity: .95; }
+  to { opacity: 0; }
+}
+@keyframes site-particle-disperse {
+  from { transform: translate(0, 0) scale(1.35); }
+  to { transform: translate(var(--particle-x), var(--particle-y)) scale(.1); }
+}

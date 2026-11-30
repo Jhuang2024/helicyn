@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Nav } from './Nav';
 import { Footer } from './Footer';
 import { ScrollProgress } from './ScrollProgress';
+import { SiteMotion } from './SiteMotion';
 import { SitePointerGlow } from '@/components/common/SitePointerGlow';
 
 /** Resets scroll position on route change (except when navigating to an anchor). */
@@ -51,6 +52,7 @@ export function Layout() {
         Skip to content
       </a>
       <SitePointerGlow />
+      <SiteMotion />
       <ScrollProgress />
       <div className="app-shell">
         <Nav />
