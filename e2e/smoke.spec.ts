@@ -40,6 +40,44 @@ test('direct load of a client route resolves (SPA fallback)', async ({ page }) =
   await expect(page.locator('.static-content')).toBeVisible();
 });
 
+test('hero photo reveals the signal field and can be toggled', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const photo = page.locator('.hero__photo');
+  const toggle = page.getByRole('button', { name: 'Show signal field' });
+  await expect(toggle).toBeVisible();
+  await expect(photo).toHaveCSS('opacity', '1');
+  if (!isMobile) {
+    const hero = (await photo.boundingBox())!;
+    await page.mouse.move(hero.x + hero.width * .75, hero.y + hero.height * .45);
+    await expect(photo).toHaveAttribute('data-tracking', '');
+    await expect.poll(() => photo.evaluate(el => parseFloat(getComputedStyle(el).getPropertyValue('--hero-field-radius')))).toBeGreaterThan(140);
+    await page.locator('header.nav .brand').hover();
+    await expect(photo).toHaveCSS('--hero-field-radius', '0px');
+    await toggle.press('Enter');
+  } else {
+    await toggle.tap();
+  }
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(photo).toHaveCSS('opacity', '0');
+  await toggle.click();
+  await expect(photo).toHaveCSS('opacity', '1');
+});
+
+test('coordination card flips in place and reduced motion keeps both views usable', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Helicyn', exact: true })).toHaveCSS('clip-path', 'none');
+  const flip = page.getByRole('button', { name: 'Flip coordination card' });
+  const card = page.locator('#coordination-card');
+  await flip.click();
+  await expect(flip).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.getByRole('heading', { name: 'How coordination works' })).toBeVisible();
+  await expect(card).toHaveCSS('transition-duration', '0s');
+  await expect(card.locator('.hero__scene-front')).toHaveAttribute('aria-hidden', 'true');
+  await flip.click();
+  await expect(card.getByRole('img', { name: /five regional infrastructure nodes/ })).toBeVisible();
+});
+
 test('clipped-descender headings are not visually clipped', async ({ page }) => {
   await page.goto('/');
   const heading = page.getByRole('heading', { name: 'Eight signals, one board.' });

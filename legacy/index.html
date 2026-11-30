@@ -147,6 +147,7 @@
 <main id="main" tabindex="-1">
 <section class="hero" data-screen-label="hero" id="top">
   <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hero__photo" aria-hidden="true"></div>
   <div class="hero__veil" aria-hidden="true"></div>
   <div class="reticle" aria-hidden="true"></div>
 
@@ -167,6 +168,7 @@
           <a class="btn" href="control-plane" data-magnetic="0.2">View control plane <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn" href="onboarding" data-magnetic="0.2">Apply as founding partner <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn-ghost" href="report"><span class="dot" aria-hidden="true"></span> Read the report</a>
+          <button type="button" class="btn-ghost hero__field-toggle" aria-pressed="false" hidden>Show signal field</button>
         </div>
         <div class="hero__status" data-reveal style="--i:4" role="note" aria-label="What this preview demonstrates">
           <span class="hero__pill phovercard" tabindex="0"><span class="d" aria-hidden="true"></span>Research preview
@@ -201,7 +203,9 @@
     </div>
 
     <div class="hero__scenewrap" data-reveal style="--i:2">
-      <div class="hero__scene pcard-beam">
+      <div class="hero__scene-perspective">
+        <div class="hero__scene-rotor" id="coordination-card">
+          <div class="hero__scene hero__scene-front pcard-beam">
         <span class="hero__scene-tag"><span class="d" aria-hidden="true"></span>Coordination preview</span>
         <span class="hero__scene-sim">Simulated</span>
         <svg class="heroscene" viewBox="0 0 640 674" role="img" aria-label="Diagram of five regional infrastructure nodes reporting signals into a central Helicyn coordination layer, with two nodes shown as constrained and three as available">
@@ -278,7 +282,18 @@
           </g>
          </g>
         </svg>
+          </div>
+          <div class="hero__scene hero__scene-back" aria-hidden="true">
+            <h3>How coordination works</h3>
+            <ol>
+              <li><strong>Read signals.</strong> Compare workload demand, available compute, power prices, and thermal headroom.</li>
+              <li><strong>Evaluate placement.</strong> Find where and when a workload can run within facility and SLA limits.</li>
+              <li><strong>Bring it to the operator.</strong> Surface the recommendation for review in the simulation.</li>
+            </ol>
+          </div>
+        </div>
       </div>
+      <button type="button" class="btn-ghost hero__scene-toggle" aria-pressed="false" aria-controls="coordination-card" hidden>Flip coordination card</button>
     </div>
   </div>
 </section>

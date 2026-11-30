@@ -13,3 +13,5 @@
 @import './legacy/patch-notes.css';
 @import './tokens.css';
 @import './components.css';
+
+@import './home-motion.css';

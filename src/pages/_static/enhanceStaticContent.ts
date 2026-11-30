@@ -13,6 +13,8 @@
  * components in the shell and are intentionally NOT duplicated here.
  */
 
+import { enhanceHomeMotion } from './enhanceHomeMotion';
+
 type NavigateFn = (path: string) => void;
 
 interface EnhanceOptions {
@@ -58,7 +60,7 @@ const ARCH_DATA: Record<string, { tag: string; text: string }> = {
 
 export function enhanceStaticContent(root: HTMLElement, options: EnhanceOptions): () => void {
   const { navigate, reduce } = options;
-  const cleanups: Array<() => void> = [];
+  const cleanups: Array<() => void> = [enhanceHomeMotion(root, reduce)];
   const $$ = <T extends Element = HTMLElement>(sel: string) =>
     Array.from(root.querySelectorAll<T>(sel));
 
@@ -67,7 +69,8 @@ export function enhanceStaticContent(root: HTMLElement, options: EnhanceOptions)
   // original visual idea (a responsive signal field) while owning every
   // listener and animation frame from this route's lifecycle.
   const canvas = root.querySelector<HTMLCanvasElement>('#field');
-  if (canvas) {
+  const hero = canvas?.closest<HTMLElement>('.hero');
+  if (canvas && hero) {
     const ctx = canvas.getContext('2d');
     if (ctx) {
       let width = 0;
@@ -113,17 +116,21 @@ export function enhanceStaticContent(root: HTMLElement, options: EnhanceOptions)
           return [i, nearest] as [number, number];
         }).filter(([a, b], i, all) => !all.slice(0, i).some(([x, y]) => x === b && y === a));
       };
-      const color = () => getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#e8eef6';
-      const signal = () => getComputedStyle(document.documentElement).getPropertyValue('--signal').trim() || '#46cecd';
+      const proximity = (x: number, y: number, radius: number) =>
+        active ? Math.max(0, 1 - Math.hypot(x - pointerX, y - pointerY) / radius) : 0;
       const draw = (now: number) => {
         ctx.clearRect(0, 0, width, height);
         const t = now / 1000;
+        const styles = getComputedStyle(document.documentElement);
+        const color = styles.getPropertyValue('--text').trim() || '#e8eef6';
+        const signal = styles.getPropertyValue('--signal').trim() || '#46cecd';
         ctx.lineWidth = 1;
         for (const [aIndex, bIndex] of edges) {
           const a = nodes[aIndex]!;
           const b = nodes[bIndex]!;
-          ctx.globalAlpha = 0.08;
-          ctx.strokeStyle = color();
+          const influence = proximity((a.x + b.x) / 2, (a.y + b.y) / 2, 240);
+          ctx.globalAlpha = 0.23 + influence * 0.4;
+          ctx.strokeStyle = signal;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -133,7 +140,7 @@ export function enhanceStaticContent(root: HTMLElement, options: EnhanceOptions)
             const x = a.x + (b.x - a.x) * progress;
             const y = a.y + (b.y - a.y) * progress;
             ctx.globalAlpha = 0.8;
-            ctx.fillStyle = signal();
+            ctx.fillStyle = signal;
             ctx.beginPath();
             ctx.arc(x, y, 1.8, 0, Math.PI * 2);
             ctx.fill();
@@ -143,53 +150,59 @@ export function enhanceStaticContent(root: HTMLElement, options: EnhanceOptions)
           const dx = p.x - pointerX;
           const dy = p.y - pointerY;
           const dist = Math.hypot(dx, dy);
-          const influence = active ? Math.max(0, 1 - dist / 155) : 0;
+          const influence = active ? Math.max(0, 1 - dist / 205) : 0;
           const push = influence * influence * 14;
           const inv = dist || 1;
           const x = p.x + (dx / inv) * push;
           const y = p.y + (dy / inv) * push + (reduce ? 0 : Math.sin(t * 0.55 + p.phase) * 1.1);
-          ctx.globalAlpha = 0.13 + influence * 0.55;
-          ctx.fillStyle = influence > 0.72 ? signal() : color();
+          ctx.globalAlpha = 0.23 + influence * 0.65;
+          ctx.fillStyle = influence > 0.3 ? signal : color;
           ctx.beginPath();
           ctx.arc(x, y, 0.9 + influence * 1.3, 0, Math.PI * 2);
           ctx.fill();
         }
         for (const node of nodes) {
-          const influence = active ? Math.max(0, 1 - Math.hypot(node.x - pointerX, node.y - pointerY) / 220) : 0;
+          const influence = proximity(node.x, node.y, 240);
           const breath = reduce ? 0.5 : 0.5 + Math.sin(t * 0.8 + node.phase) * 0.5;
           ctx.globalAlpha = 0.25 + influence * 0.55;
-          ctx.strokeStyle = node.accent ? signal() : color();
+          ctx.strokeStyle = node.accent || influence > 0.25 ? signal : color;
           ctx.beginPath();
           ctx.arc(node.x, node.y, 4 + breath * 1.5, 0, Math.PI * 2);
           ctx.stroke();
           ctx.globalAlpha = 0.55 + influence * 0.4;
-          ctx.fillStyle = node.accent ? signal() : color();
+          ctx.fillStyle = ctx.strokeStyle;
           ctx.beginPath();
           ctx.arc(node.x, node.y, 1.5, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
-        if (!reduce || active) raf = requestAnimationFrame(draw);
+        if (!reduce) raf = requestAnimationFrame(draw);
       };
       const move = (event: PointerEvent) => {
         const rect = canvas.getBoundingClientRect();
         pointerX = event.clientX - rect.left;
         pointerY = event.clientY - rect.top;
         active = true;
-        if (reduce && !raf) raf = requestAnimationFrame(draw);
       };
       const leave = () => { active = false; };
       resize();
       raf = requestAnimationFrame(draw);
-      const observer = new ResizeObserver(resize);
+      const observer = new ResizeObserver(() => {
+        resize();
+        if (reduce) draw(performance.now());
+      });
       observer.observe(canvas);
-      canvas.addEventListener('pointermove', move);
-      canvas.addEventListener('pointerleave', leave);
+      if (!reduce) {
+        hero.addEventListener('pointermove', move, { passive: true });
+        hero.addEventListener('pointerleave', leave);
+        hero.addEventListener('pointercancel', leave);
+      }
       cleanups.push(() => {
         cancelAnimationFrame(raf);
         observer.disconnect();
-        canvas.removeEventListener('pointermove', move);
-        canvas.removeEventListener('pointerleave', leave);
+        hero.removeEventListener('pointermove', move);
+        hero.removeEventListener('pointerleave', leave);
+        hero.removeEventListener('pointercancel', leave);
       });
     }
   }
