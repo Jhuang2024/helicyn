@@ -66,7 +66,7 @@
   <div class="wrap">
     <span class="eyebrow" data-reveal style="--i:0" data-decrypt>Patch notes</span>
     <h1 data-reveal="mask" style="--i:1">What's shipped on Helicyn.</h1>
-    <p data-reveal style="--i:2">Product updates, design changes, performance work, and fixes, in the order they shipped. This is a pre-commercial research preview, so expect steady, incremental changes rather than a fixed release cadence.</p>
+    <p data-reveal style="--i:2">Product updates, design changes, fixes, and notes from the team building Helicyn. This is a pre-commercial research preview.</p>
     <div class="pagehead__meta" data-reveal style="--i:2">
       <span class="chip"><span class="d" aria-hidden="true"></span>Changelog</span>
       <span class="chip">Build v1.0.1 · 2026.07</span>
@@ -91,11 +91,41 @@
     </div>
     <hr class="psep psep--fade" />
     <div class="patchlist">
+      <article class="patchcard pglow-ring" data-reveal data-tag="Design">
+        <div class="patchcard__meta">
+          <time class="mono patchcard__date" datetime="2026-11-29">November 29, 2026</time>
+          <span class="patchtag">Design</span><span class="patchtag">Product</span>
+          <span class="pbadge pbadge--signal">Latest</span>
+        </div>
+        <h3 class="patchcard__title">Sitewide motion and interactive research · v1.3.0</h3>
+        <ul class="patchcard__body">
+          <li><strong>Homepage.</strong> The server-room photo reveals an animated signal field under the cursor. The wordmark wipes into view and the coordination diagram flips to explain the operator review workflow.</li>
+          <li><strong>Public pages.</strong> Research, Founding Partners, Careers, and Patch Notes have short 3D entrances. Founding Partners photos and technical report figures wipe into view as readers reach them.</li>
+          <li><strong>Research.</strong> Step through four findings in a 3D carousel, from idle-capacity consolidation to the trade-offs and limits of the simulated results.</li>
+          <li><strong>Control Plane and Careers.</strong> Control Plane view buttons compress and spring back when selected. Careers application panels wipe into view when opened.</li>
+          <li><strong>Accessibility.</strong> The effects respect reduced-motion settings. The homepage reveal and flip and the research carousel have keyboard and touch controls.</li>
+        </ul>
+      </article>
+
+      <article class="patchcard" data-reveal data-tag="Growth">
+        <div class="patchcard__meta">
+          <time class="mono patchcard__date" datetime="2026-11-29">November 29, 2026</time>
+          <span class="patchtag">Growth</span>
+        </div>
+        <h3 class="patchcard__title">AI Infra Innovation Night in Palo Alto</h3>
+        <div class="patchcard__prose">
+          <p>What do cheese, infrastructure, and optimization have in common? AI, apparently.</p>
+          <p>Helicyn cofounders Jerry Huang and <a href="https://www.linkedin.com/in/guannan-du-5a7a45305/">Guannan Du</a> attended the <strong>2nd Annual AI Infra Innovation Night</strong> at K&amp;L Gates in Palo Alto. Founders, researchers, engineers, and investors came together to discuss inference optimization and how to get more out of existing infrastructure.</p>
+          <p>At <a href="https://www.linkedin.com/company/helicyn/">Helicyn</a>, we're exploring autonomous optimization for the physical infrastructure that supports AI workloads. Software efficiency matters, and the conversations reinforced our interest in how workload scheduling, power, and cooling can work together to improve the efficiency of the whole system.</p>
+          <p>Thanks to <a href="https://www.linkedin.com/in/qianzhou-yin-12359b333/">Qianzhou Yin</a>, <a href="https://www.linkedin.com/in/richard-yliu/">Richard Liu</a>, <a href="https://www.linkedin.com/in/darwin-gu/">Darwin Gu (顾尚原)</a>, <a href="https://www.linkedin.com/in/mohan-zhang-b00b94180/">Mohan Zhang</a>, and <a href="https://www.linkedin.com/in/emmagao27/">Emma Gao</a> for the conversations, and to <a href="https://www.linkedin.com/in/brett-liu-engineer-cfa-b011301b/">Brett Liu, Engineer/CFA</a> and the organizers for bringing everyone together and supplying the cheese.</p>
+        </div>
+      </article>
+
       <article class="patchcard pglow-ring" data-reveal style="--i:0" data-tag="Fixes">
         <div class="patchcard__meta">
           <time class="mono patchcard__date" datetime="2026-10-01">October 1, 2026</time>
           <span class="patchtag">Fixes</span><span class="patchtag">Security</span><span class="patchtag">Performance</span><span class="patchtag">Design</span>
-          <span class="pbadge pbadge--signal">Latest</span><span class="mono patchcard__read">2 min read</span>
+          <span class="mono patchcard__read">2 min read</span>
         </div>
         <h3 class="patchcard__title">Website reliability and safer account flows · v1.2.0</h3>
         <ul class="patchcard__body">

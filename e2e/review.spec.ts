@@ -61,10 +61,53 @@ test('scenario selector supports arrow keys and Enter', async ({ page }) => {
 
 test('patch notes show the release in each applicable category', async ({ page }) => {
   await page.goto('/patch-notes');
-  for (const category of ['Fixes', 'Security', 'Performance', 'Design']) {
+  for (const category of ['Design', 'Product']) {
     await page.getByRole('button', { name: category, exact: true }).click();
     await expect(page.locator('.patchcard').filter({ hasText: VERSION_LABEL }).first()).toBeVisible();
   }
+  for (const category of ['Fixes', 'Security', 'Performance']) {
+    await page.getByRole('button', { name: category, exact: true }).click();
+    await expect(page.getByRole('heading', { name: /Website reliability and safer account flows/ })).toBeVisible();
+  }
+  await page.getByRole('button', { name: 'Growth', exact: true }).click();
+  const recap = page.locator('.patchcard').filter({ hasText: 'AI Infra Innovation Night in Palo Alto' });
+  await expect(recap).toBeVisible();
+  await expect(recap.getByRole('link', { name: /Brett Liu/ })).toBeVisible();
+});
+
+test('research findings rotate, wrap, and stay readable with reduced motion', async ({ page }) => {
+  await page.goto('/research');
+  const deck = page.locator('.findings-deck');
+  const next = deck.getByRole('button', { name: 'Next finding' });
+  await expect(next).toBeVisible();
+  await expect(deck.getByRole('heading')).toHaveText('Coordinate across layers');
+  await next.click();
+  await expect(deck.getByRole('heading')).toHaveText('Reclaim idle capacity');
+  await expect(deck.locator('.findings-deck__position')).toHaveText('2 / 4');
+  const previous = deck.getByRole('button', { name: 'Previous finding' });
+  await previous.press('Enter');
+  await previous.press('Enter');
+  await expect(deck.getByRole('heading')).toHaveText('Results are simulation-only');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(next).toBeHidden();
+  await expect(deck.getByRole('heading')).toHaveCount(4);
+});
+
+test('supporting pages reveal imagery and the demo acknowledges view clicks', async ({ page }) => {
+  await page.goto('/partners');
+  const photo = page.locator('.rolecard__imgwrap').first();
+  await photo.scrollIntoViewIfNeeded();
+  await expect(photo).toHaveAttribute('data-image-wipe', '');
+  await page.goto('/report');
+  const figure = page.locator('img[src^="/report-assets/"]').first();
+  await figure.scrollIntoViewIfNeeded();
+  await expect(figure).toHaveAttribute('data-image-wipe', '');
+  await page.goto('/control-plane');
+  const nav = page.getByRole('navigation', { name: 'Control Plane views' });
+  const workloads = nav.getByRole('button', { name: 'Workloads', exact: true });
+  await workloads.click();
+  await expect(workloads).toHaveAttribute('aria-current', 'page');
+  await expect(page).toHaveURL(/view=workloads/);
 });
 
 test('server preserves legacy redirects and rejects missing assets', async ({ request }) => {

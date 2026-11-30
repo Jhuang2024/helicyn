@@ -96,14 +96,23 @@
       <span class="eyebrow">In short</span>
       <h2>The findings, in one minute.</h2>
     </div>
-    <div class="comingsoon" style="margin-top:1.6rem;" data-reveal>
-      <ul style="display:grid; gap:0.6rem; padding-left:1.2rem; color:var(--text-dim); font-size:0.95rem; line-height:1.6;">
-        <li>Coordinating compute, energy, cooling, and grid signals together beats optimizing any one of them in isolation.</li>
-        <li>Consolidation was the single biggest lever, cutting simulated energy, carbon, and cost by roughly 8% by reclaiming idle server capacity.</li>
-        <li>No policy wins on every metric: the integrated coordination policy traded higher energy and more deadline misses for lower carbon and better thermal safety.</li>
-        <li>Everything here is simulated, under documented assumptions, and not yet validated on real hardware.</li>
-      </ul>
-      <p style="margin-top:0.2rem;"><a href="report">Read the full report <span class="arr" aria-hidden="true">→</span></a></p>
+    <div class="findings-deck" data-reveal>
+      <div class="findings-deck__viewport">
+        <ol class="findings-deck__rotor" id="research-findings">
+          <li class="findings-deck__face" style="--face-angle:0deg"><h3>Coordinate across layers</h3><p>Coordinating compute, energy, cooling, and grid signals together beats optimizing any one of them in isolation.</p></li>
+          <li class="findings-deck__face" style="--face-angle:90deg"><h3>Reclaim idle capacity</h3><p>Consolidation was the single biggest lever, cutting simulated energy, carbon, and cost by roughly 8% by reclaiming idle server capacity.</p></li>
+          <li class="findings-deck__face" style="--face-angle:180deg"><h3>Make the trade-offs visible</h3><p>The integrated coordination policy traded higher energy and more deadline misses for lower carbon and better thermal safety.</p></li>
+          <li class="findings-deck__face" style="--face-angle:270deg"><h3>Results are simulation-only</h3><p>The findings rely on documented assumptions and have yet to be validated on real hardware.</p></li>
+        </ol>
+      </div>
+      <div class="findings-deck__footer">
+        <div class="findings-deck__controls" hidden>
+          <button type="button" aria-label="Previous finding" aria-controls="research-findings">←</button>
+          <output class="mono findings-deck__position" aria-live="polite"></output>
+          <button type="button" aria-label="Next finding" aria-controls="research-findings">→</button>
+        </div>
+        <a href="report">Read the full report <span class="arr" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </div>
 </section>

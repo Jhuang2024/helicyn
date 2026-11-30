@@ -14,6 +14,8 @@
  */
 
 import { enhanceHomeMotion } from './enhanceHomeMotion';
+import { enhanceImageWipes } from './enhanceImageWipes';
+import { enhanceResearchFindings } from './enhanceResearchFindings';
 
 type NavigateFn = (path: string) => void;
 
@@ -60,7 +62,11 @@ const ARCH_DATA: Record<string, { tag: string; text: string }> = {
 
 export function enhanceStaticContent(root: HTMLElement, options: EnhanceOptions): () => void {
   const { navigate, reduce } = options;
-  const cleanups: Array<() => void> = [enhanceHomeMotion(root, reduce)];
+  const cleanups: Array<() => void> = [
+    enhanceHomeMotion(root, reduce),
+    enhanceImageWipes(root, reduce),
+    enhanceResearchFindings(root, reduce),
+  ];
   const $$ = <T extends Element = HTMLElement>(sel: string) =>
     Array.from(root.querySelectorAll<T>(sel));
 

@@ -1,0 +1,91 @@
+.findings-deck {
+  max-width: 50rem;
+  margin-top: 1.6rem;
+}
+.findings-deck__rotor {
+  display: grid;
+  gap: .75rem;
+  list-style: none;
+  padding: 0;
+}
+.findings-deck__face {
+  display: grid;
+  align-content: center;
+  gap: .65rem;
+  padding: clamp(1.2rem, 4vw, 2.5rem);
+  border: 1px solid var(--line-2);
+  border-radius: var(--rad-lg);
+  background: radial-gradient(ellipse at top left, var(--signal-soft), transparent 75%), var(--bg-1);
+}
+.findings-deck__face h3 { font-size: clamp(1.25rem, 3vw, 2rem); color: var(--text); }
+.findings-deck__face p { color: var(--text-dim); max-width: 54ch; }
+.findings-deck__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  flex-wrap: wrap;
+  margin-top: .9rem;
+}
+.findings-deck__controls { display: flex; align-items: center; gap: .75rem; }
+.findings-deck__controls[hidden] { display: none; }
+.findings-deck__controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--bg-1);
+  cursor: pointer;
+}
+.findings-deck__controls button:hover,
+.findings-deck__controls button:focus-visible { border-color: var(--signal); }
+.findings-deck__position { min-width: 5ch; color: var(--text-dim); text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .findings-deck[data-rotating] .findings-deck__viewport {
+    container-type: inline-size;
+    perspective: 1100px;
+    overflow: hidden;
+    border-radius: var(--rad-lg);
+  }
+  .findings-deck[data-rotating] .findings-deck__rotor {
+    --deck-depth: 50cqw;
+    gap: 0;
+    transform-style: preserve-3d;
+    transform: translateZ(calc(-1 * var(--deck-depth))) rotateY(var(--deck-angle, 0deg));
+    transition: transform .58s cubic-bezier(.2, .75, .2, 1);
+  }
+  .findings-deck[data-rotating] .findings-deck__face {
+    grid-area: 1 / 1;
+    min-height: clamp(13rem, 29vw, 17rem);
+    backface-visibility: hidden;
+    transform: rotateY(var(--face-angle)) translateZ(var(--deck-depth));
+  }
+  :is(.page--research, .page--partners, .page--patchnotes) .pagehead > .wrap,
+  .page--careers .careers-arrival {
+    transform-origin: center top;
+    animation: public-page-arrival .7s cubic-bezier(.2, .75, .2, 1);
+  }
+  [data-image-wipe] { animation: editorial-image-wipe .75s cubic-bezier(.2, .75, .2, 1); }
+  .page--careers .hirecard[open] > .hirecard__body { animation: editorial-image-wipe .45s ease-out; }
+}
+
+@keyframes public-page-arrival {
+  from { opacity: .5; transform: perspective(1000px) translate3d(0, 18px, -120px) rotateX(5deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes editorial-image-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+.patchcard__prose {
+  display: grid;
+  gap: .8rem;
+  max-width: 76ch;
+  color: var(--text-dim);
+  font-size: .92rem;
+  line-height: 1.65;
+}
+.patchcard__prose a { text-decoration: underline; text-underline-offset: .15em; }
