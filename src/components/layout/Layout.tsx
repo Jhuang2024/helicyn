@@ -21,7 +21,19 @@ function useScrollRestoration() {
     const scrollToAnchor = () => {
       const target = document.getElementById(id);
       if (!target) return false;
-      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      // The investor section and its page entrance use scale/translation.
+      // Use the stable layout position instead of a transformed bounding box.
+      if (pathname === '/' && id === 'investors' && target instanceof HTMLElement) {
+        let top = 0;
+        for (let node: HTMLElement | null = target; node; node = node.offsetParent as HTMLElement | null) {
+          top += node.offsetTop;
+        }
+        const gap = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const navHeight = document.querySelector('header.nav')?.getBoundingClientRect().height ?? 68;
+        window.scrollTo({ top: Math.max(0, top - navHeight - gap), behavior: 'auto' });
+      } else {
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
       return true;
     };
     if (scrollToAnchor()) return;

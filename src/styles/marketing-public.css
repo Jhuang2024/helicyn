@@ -26,7 +26,7 @@
   --m-accent-hover: #005343;
 }
 .marketing-public .marketing-container { width: min(1220px, calc(100% - clamp(40px, 9vw, 144px))); }
-.marketing-public #investors { scroll-margin-top: 24px; }
+.marketing-public #investors { scroll-margin-top: clamp(72px, 6vw, 96px); }
 .marketing-public .marketing-section { padding-block: clamp(58px, 6.5vw, 100px); border-color: var(--m-border); }
 .marketing-public .marketing-band { background: var(--m-surface); border-block: 1px solid var(--m-border); }
 .marketing-public .marketing-band > .marketing-section { border: 0; }
