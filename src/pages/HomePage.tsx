@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Seo } from '@/components/common/Seo';
 import { useAuth } from '@/app/auth/AuthProvider';
 import '@/styles/marketing.css';
+import '@/styles/marketing-public.css';
 
 export const DEMO_EMAIL = 'mailto:jerry@helicyn.com?subject=Helicyn%20pilot%20%2F%20demo%20inquiry';
 export const INVESTOR_EMAIL = 'mailto:jerry@helicyn.com?subject=Helicyn%20investor%20inquiry';
@@ -16,64 +17,121 @@ const organization = {
   sameAs: ['https://www.linkedin.com/company/helicyn/'],
 };
 
+const pillars = [
+  { image: 'compute.webp', alt: 'AI compute hardware', title: 'Get more from compute', copy: 'Find opportunities to run workloads more efficiently on the hardware you already have.' },
+  { image: 'energy.jpg', alt: 'Electrical power infrastructure', title: 'Manage energy intelligently', copy: 'Account for energy availability and cost when deciding where and when to run workloads.' },
+  { image: 'cooling.webp', alt: 'Data center cooling equipment', title: 'Respect operational limits', copy: 'Consider cooling headroom and reliability before recommending changes.' },
+];
+
+const questions = [
+  { question: 'Who is Helicyn for?', answer: 'Data center operators, GPU infrastructure providers, and teams managing the growing demands of AI compute.' },
+  { question: 'Does Helicyn replace existing infrastructure?', answer: 'No. The aim is to improve decisions using the infrastructure operators already have, while respecting their existing safeguards.' },
+  { question: 'Is Helicyn deployed in production today?', answer: 'Our current prototype is simulation-backed. We are seeking pilot partners to validate the approach under real operating constraints, rather than claiming production savings today.' },
+  { question: 'Where can I explore the technology?', answer: 'Sign in or create an account to enter the Helicyn workspace, including our interactive product and research.' },
+];
+
 export function HomePage() {
   const { user } = useAuth();
+  const workspace = user ? '/platform' : '/login?next=%2Fplatform';
   return (
-    <div className="page marketing">
+    <div className="page marketing marketing-public">
       <Seo title="Helicyn | Make AI infrastructure more efficient"
         description="Helicyn is building intelligent software to help data centers get more from their AI infrastructure while managing energy and cooling constraints."
         canonicalPath="/" twitterCard jsonLd={organization} />
+
       <section className="marketing-hero">
-        <img className="marketing-hero__photo" src="/images/server-aisle.webp" alt="" fetchPriority="high" />
-        <div className="marketing-hero__veil" />
         <div className="marketing-container marketing-hero__inner">
-          <p className="marketing-kicker">Intelligent infrastructure for AI</p>
-          <h1>More AI.<br />Less wasted energy.</h1>
-          <p className="marketing-lead">Helicyn is building software to help data centers make better decisions about where and when AI workloads run — using the infrastructure they already have.</p>
-          <div className="marketing-actions">
-            <a className="marketing-button primary" href={DEMO_EMAIL}>Request a demo <span aria-hidden="true">↗</span></a>
-            <Link className="marketing-button secondary" to="/#solution">Discover Helicyn <span aria-hidden="true">↓</span></Link>
+          <div className="marketing-hero__copy">
+            <p className="marketing-kicker">AI data center optimization</p>
+            <h1>More AI.<br /><em>Less wasted energy.</em></h1>
+            <p className="marketing-lead">Helicyn is building software to help data centers get more out of their existing AI infrastructure — coordinating compute, energy, and cooling decisions in one place.</p>
+            <div className="marketing-actions">
+              <a className="marketing-button primary" href={DEMO_EMAIL}>Request a demo <span aria-hidden="true">↗</span></a>
+              <Link className="marketing-button secondary" to="/#solution">Discover Helicyn <span aria-hidden="true">↓</span></Link>
+            </div>
+            <p className="marketing-qualifier"><span /> Research-backed prototype · Seeking pilot partners</p>
           </div>
-          <p className="marketing-qualifier"><span /> Research-backed prototype · Seeking pilot partners</p>
+          <div className="marketing-hero__visual">
+            <img className="marketing-hero__photo" src="/images/server-aisle.webp" alt="Rows of server racks inside a data center" fetchPriority="high" />
+            <div className="marketing-hero__veil" aria-hidden="true" />
+            <div className="marketing-visual-caption">
+              <span>Three systems. One decision.</span>
+              <div className="marketing-visual-tags"><span>Compute</span><span>Energy</span><span>Cooling</span></div>
+            </div>
+          </div>
         </div>
       </section>
+
       <section className="marketing-container marketing-section" id="problem">
         <div className="marketing-split">
-          <div><p className="marketing-kicker">The problem</p><h2>AI demand is growing.<br />Infrastructure has limits.</h2></div>
-          <div className="marketing-prose"><p>Data center teams have to balance ever-changing compute demand with available power and cooling. Those systems are often managed separately, making it harder to see the best overall decision.</p><p>Helicyn connects those decisions, helping operators evaluate how to use capacity more efficiently without losing sight of reliability.</p></div>
+          <div><p className="marketing-kicker">The challenge</p><h2>AI demand is growing.<br />Infrastructure has limits.</h2></div>
+          <div className="marketing-prose"><p>More AI workloads mean more pressure on power, cooling, and available compute. When those systems are managed separately, finding the best overall decision gets harder.</p><p>Helicyn connects those decisions so operators can evaluate how to use capacity more efficiently without losing sight of reliability.</p></div>
         </div>
       </section>
-      <section className="marketing-container marketing-section marketing-solution" id="solution">
-        <p className="marketing-kicker">The solution</p>
-        <h2>One view of the infrastructure.<br />Better decisions across it.</h2>
-        <div className="marketing-cards">
-          {[
-            { image: 'compute.webp', alt: 'AI compute hardware', title: 'Get more from compute', copy: 'Identify where workloads can run more efficiently with existing capacity.' },
-            { image: 'energy.jpg', alt: 'Electrical power infrastructure', title: 'Manage energy intelligently', copy: 'Account for energy availability and cost when evaluating workload decisions.' },
-            { image: 'cooling.webp', alt: 'Data center cooling equipment', title: 'Respect operational limits', copy: 'Consider cooling headroom and reliability constraints before recommending changes.' },
-          ].map(card => <article className="marketing-card" key={card.title}>
-            <img src={'/images/' + card.image} alt={card.alt} loading="lazy" />
-            <div><h3>{card.title}</h3><p>{card.copy}</p></div>
-          </article>)}
-        </div>
-        <div className="marketing-principle"><strong>Operators stay in control.</strong><span>Recommendations are designed to support human decisions, not bypass existing infrastructure safeguards.</span></div>
-      </section>
-      <section className="marketing-container marketing-section marketing-pilot" id="pilot">
-        <div className="marketing-pilot__image"><img src="/images/facility.jpg" alt="Data center facility" loading="lazy" /></div>
-        <div className="marketing-pilot__copy">
-          <p className="marketing-kicker">For data center operators</p>
-          <h2>Start with a pilot.<br />Measure the opportunity.</h2>
-          <p>We are looking for operators and infrastructure teams to help validate the approach against real operating constraints. Our current prototype is simulation-backed, not a deployed production control system.</p>
-          <Link className="marketing-button primary" to="/partners">Explore the pilot program <span aria-hidden="true">↗</span></Link>
+
+      <section className="marketing-band" id="solution">
+        <div className="marketing-container marketing-section marketing-solution">
+          <div className="marketing-section-heading">
+            <div><p className="marketing-kicker">The solution</p><h2>One view of the infrastructure.<br />Better decisions across it.</h2></div>
+            <p>Bring the big picture into focus before making a decision that affects the rest of the facility.</p>
+          </div>
+          <div className="marketing-cards">
+            {pillars.map(card => <article className="marketing-card" key={card.title}>
+              <div className="marketing-card__image"><img src={'/images/' + card.image} alt={card.alt} loading="lazy" /></div>
+              <div className="marketing-card__body"><h3>{card.title}</h3><p>{card.copy}</p></div>
+            </article>)}
+          </div>
+          <div className="marketing-principle"><strong>Operators stay in control.</strong><span>Recommendations support human decisions rather than bypassing existing infrastructure safeguards.</span></div>
         </div>
       </section>
+
+      <section className="marketing-container marketing-section" id="how-it-works">
+        <p className="marketing-kicker">How it works</p>
+        <h2>From infrastructure signals to better decisions.</h2>
+        <div className="marketing-process">
+          <article><span className="marketing-process__marker" aria-hidden="true">01</span><h3>Connect the picture</h3><p>Bring available compute, power, and cooling information together.</p></article>
+          <article><span className="marketing-process__marker" aria-hidden="true">02</span><h3>Compare the options</h3><p>Evaluate possible workload decisions against priorities and operating constraints.</p></article>
+          <article><span className="marketing-process__marker" aria-hidden="true">03</span><h3>Recommend a decision</h3><p>Surface a decision operators can review, with the aim of making better use of their infrastructure.</p></article>
+        </div>
+      </section>
+
+      <section className="marketing-band" id="pilot">
+        <div className="marketing-container marketing-section marketing-pilot">
+          <div className="marketing-pilot__image"><img src="/images/facility.jpg" alt="Data center facility" loading="lazy" /></div>
+          <div className="marketing-pilot__copy">
+            <p className="marketing-kicker">For data center operators</p>
+            <h2>Start with a pilot.<br />Measure the opportunity.</h2>
+            <p>We're looking for operators and infrastructure teams to validate the approach against real operating constraints. Together, we'll define a baseline and explore where Helicyn can deliver measurable value.</p>
+            <Link className="marketing-button primary" to="/partners">Explore the pilot program <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+      </section>
+
       <section className="marketing-container marketing-section marketing-investors" id="investors">
-        <div><p className="marketing-kicker">For investors</p><h2>Infrastructure intelligence for the next era of AI.</h2><p>We're building at the intersection of AI compute, energy, and data center operations. Speak directly with the team about the opportunity, product roadmap, and pilot strategy.</p></div>
-        <a className="marketing-button secondary" href={INVESTOR_EMAIL}>Contact the founders <span aria-hidden="true">↗</span></a>
+        <div className="marketing-investor-copy">
+          <p className="marketing-kicker">For investors</p>
+          <h2>The next era of AI needs smarter infrastructure.</h2>
+          <p>We're building at the intersection of AI compute, energy, and data center operations. Speak directly with our founding team about the opportunity, product roadmap, and pilot strategy.</p>
+          <a className="marketing-button primary" href={INVESTOR_EMAIL}>Contact the founders <span aria-hidden="true">↗</span></a>
+        </div>
+        <aside className="marketing-stage">
+          <h3>Where we are today</h3>
+          <div><span className="marketing-stage__dot" /><div><strong>Research-backed prototype</strong><p>Simulation-backed development and evaluation.</p></div></div>
+          <div><span className="marketing-stage__dot" /><div><strong>Seeking pilot partners</strong><p>Validating the opportunity against real operational needs.</p></div></div>
+          <div><span className="marketing-stage__dot next" /><div><strong>Production validation</strong><p>A future milestone after pilot validation.</p></div></div>
+        </aside>
       </section>
+
+      <section className="marketing-container marketing-section marketing-faq" id="faq">
+        <div><p className="marketing-kicker">Frequently asked questions</p><h2>Good to know.</h2></div>
+        <div className="marketing-faq__list">
+          {questions.map(({ question, answer }) => <details key={question}><summary>{question}<span aria-hidden="true" /></summary><p>{answer}</p></details>)}
+        </div>
+      </section>
+
       <section className="marketing-container marketing-section marketing-access" id="access">
-        <div><p className="marketing-kicker">Product access</p><h2>Want to go deeper?</h2><p>Explore the interactive product and research in the Helicyn workspace.</p></div>
-        <Link className="marketing-button primary" to={user ? '/platform' : '/login?next=%2Fplatform'}>{user ? 'Open workspace' : 'Sign in or create an account'} <span aria-hidden="true">↗</span></Link>
+        <div><p className="marketing-kicker">Product access</p><h2>Go beyond the overview.</h2><p>Explore the interactive product and research in the Helicyn workspace.</p></div>
+        <Link className="marketing-button primary" to={workspace}>{user ? 'Open workspace' : 'Sign in or create an account'} <span aria-hidden="true">↗</span></Link>
       </section>
     </div>
   );

@@ -1,0 +1,213 @@
+/* Public-facing brand system. Deliberately scoped: workspace and simulator retain
+   their existing tokens, controls, motion and presentation. */
+.marketing-public {
+  display: flow-root;
+  --m-bg: #08151b;
+  --m-surface: #10242c;
+  --m-raised: #18323a;
+  --m-border: #304b53;
+  --m-text: #f2f8f6;
+  --m-muted: #adc4c5;
+  --m-accent: #75e4bd;
+  --m-on-accent: #08241e;
+  --m-accent-hover: #a1f3d6;
+  background: color-mix(in srgb, var(--m-bg) 88%, transparent);
+  color: var(--m-text);
+}
+:root[data-theme='light'] .marketing-public {
+  --m-bg: #f5f8f6;
+  --m-surface: #e8f0ed;
+  --m-raised: #ffffff;
+  --m-border: #b5c9c4;
+  --m-text: #10262b;
+  --m-muted: #3e5b5b;
+  --m-accent: #006b58;
+  --m-on-accent: #ffffff;
+  --m-accent-hover: #005343;
+}
+.marketing-public .marketing-container { width: min(1220px, calc(100% - clamp(40px, 9vw, 144px))); }
+.marketing-public .marketing-section { padding-block: clamp(58px, 6.5vw, 100px); border-color: var(--m-border); }
+.marketing-public .marketing-band { background: var(--m-surface); border-block: 1px solid var(--m-border); }
+.marketing-public .marketing-band > .marketing-section { border: 0; }
+.marketing-public .marketing-kicker { color: var(--m-accent); letter-spacing: .11em; font-size: .78rem; margin-bottom: 16px; }
+.marketing-public h1, .marketing-public h2, .marketing-public h3 { color: var(--m-text); padding-bottom: .06em; }
+.marketing-public h1 { font-size: clamp(3.3rem, 5.5vw, 5.8rem); line-height: 1.02; max-width: 13ch; font-weight: 650; }
+.marketing-public h2 { font-size: clamp(2.1rem, 3.7vw, 3.5rem); line-height: 1.12; max-width: 25ch; }
+.marketing-public h3 { font-size: clamp(1.23rem, 1.7vw, 1.55rem); letter-spacing: -.028em; }
+.marketing-public .marketing-button { border-radius: 6px; min-height: 52px; padding-inline: 19px; transition: color .2s, background .2s, border-color .2s, transform .2s; }
+.marketing-public .marketing-button.primary { background: var(--m-accent); border-color: var(--m-accent); color: var(--m-on-accent); }
+.marketing-public .marketing-button.primary:hover { background: var(--m-accent-hover); border-color: var(--m-accent-hover); }
+.marketing-public .marketing-button.secondary { background: transparent; color: var(--m-text); border-color: var(--m-border); }
+.marketing-public .marketing-button.secondary:hover { background: var(--m-surface); border-color: var(--m-accent); }
+.marketing-public :is(a, summary):focus-visible { outline: 2px solid var(--m-accent); outline-offset: 4px; }
+.marketing-public .marketing-button span { font-size: 1.15em; line-height: 1; }
+.marketing-public .marketing-qualifier { color: var(--m-muted); font-size: .82rem; line-height: 1.5; }
+.marketing-public .marketing-qualifier span { background: var(--m-accent); box-shadow: 0 0 10px color-mix(in srgb, var(--m-accent) 40%, transparent); }
+.marketing-public .marketing-prose,
+.marketing-public .marketing-card p,
+.marketing-public .marketing-pilot__copy > p:not(.marketing-kicker),
+.marketing-public .marketing-investors p:not(.marketing-kicker),
+.marketing-public .marketing-access p:not(.marketing-kicker) { color: var(--m-muted); font-size: 1.02rem; line-height: 1.7; }
+
+/* Preserve real infrastructure imagery; the caption describes the concept, not
+   simulated metrics or a fictitious production dashboard. */
+.marketing-public .marketing-hero {
+  --m-text: #f2f8f6;
+  --m-muted: #adc4c5;
+  --m-accent: #75e4bd;
+  --m-on-accent: #08241e;
+  --m-accent-hover: #a1f3d6;
+  --m-surface: #10242c;
+  --m-border: #46616a;
+  isolation: isolate; min-height: auto; background: #08151b;
+  background-image: radial-gradient(ellipse at 68% 30%, #193a40 0%, transparent 62%);
+  color: var(--m-text);
+}
+.marketing-public .marketing-hero__inner {
+  display: grid; grid-template-columns: 1.05fr .95fr; align-items: center;
+  gap: clamp(28px, 4vw, 60px); padding-block: clamp(90px, 6.5vw, 102px);
+}
+.marketing-public .marketing-hero__copy { position: relative; z-index: 1; }
+.marketing-public .marketing-hero h1 em { font-style: normal; color: var(--m-accent); }
+.marketing-public .marketing-hero .marketing-lead { color: var(--m-muted); font-size: clamp(1.08rem, 1.5vw, 1.24rem); line-height: 1.65; margin-top: 24px; max-width: 49ch; }
+.marketing-public .marketing-hero__visual {
+  position: relative; isolation: isolate; min-height: 480px; height: 100%; max-height: 620px;
+  border: 1px solid #526d72; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 24px 64px #020b1040;
+}
+.marketing-public .marketing-hero__photo { z-index: -2; object-position: 55% center; }
+.marketing-public .marketing-hero__veil { z-index: -1; background: linear-gradient(0deg, #071619f5, #07161966 33%, #07161900 68%); }
+.marketing-visual-caption { position: absolute; left: 24px; right: 24px; bottom: 24px; display: grid; gap: 14px; }
+.marketing-visual-caption > span { color: #f2f8f6; font-size: clamp(1.15rem, 2vw, 1.65rem); font-weight: 600; letter-spacing: -.025em; }
+.marketing-visual-tags { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+.marketing-visual-tags span { border-top: 2px solid #75e4bd; color: #e8f4f1; padding-top: 10px; font-size: .89rem; font-weight: 550; }
+.marketing-public .marketing-partner-hero { padding: 0; }
+.marketing-public .marketing-partner-hero h1 { font-size: clamp(2.9rem, 4.6vw, 4.9rem); max-width: 15ch; }
+.marketing-public .marketing-partner-visual .marketing-hero__photo { object-position: center; }
+
+/* Editorial content hierarchy, stable responsive layout and consistent image cards. */
+.marketing-public .marketing-section-heading { display: grid; grid-template-columns: 1.35fr .65fr; gap: 28px; align-items: end; }
+.marketing-public .marketing-section-heading > p { max-width: 38ch; font-size: 1rem; color: var(--m-muted); line-height: 1.7; }
+.marketing-public .marketing-cards { gap: 20px; margin-top: 36px; }
+.marketing-public .marketing-card { background: var(--m-bg); border: 1px solid var(--m-border); border-radius: 12px; transition: transform .3s, border-color .3s, box-shadow .3s; }
+.marketing-public .marketing-card > .marketing-card__image { padding: 0; overflow: hidden; }
+.marketing-public .marketing-card img { height: clamp(170px, 17vw, 235px); transition: transform .65s cubic-bezier(.2,.65,.2,1); }
+.marketing-public .marketing-card > .marketing-card__body { padding: 24px 24px 28px; }
+.marketing-public .marketing-card p { font-size: 1rem; }
+.marketing-public .marketing-principle { border-bottom: 0; border-left: 3px solid var(--m-accent); background: var(--m-bg); border-radius: 0 6px 6px 0; padding: 16px 21px; margin-top: 24px; color: var(--m-muted); align-items: baseline; }
+.marketing-public .marketing-principle strong { color: var(--m-text); }
+.marketing-process { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; margin-top: 36px; }
+.marketing-process article { border-top: 1px solid var(--m-border); padding: 24px 10px 0 0; }
+.marketing-process__marker { font-size: .9rem; font-weight: 650; color: var(--m-accent); letter-spacing: .08em; font-variant-numeric: tabular-nums; display: block; margin-bottom: 17px; }
+.marketing-process p, .marketing-evaluation p { color: var(--m-muted); font-size: 1rem; line-height: 1.65; margin-top: 9px; }
+.marketing-public .marketing-pilot__image img { min-height: 340px; max-height: 440px; border-radius: 12px; }
+.marketing-public .marketing-investors { display: grid; grid-template-columns: 1.18fr .82fr; gap: clamp(32px, 7vw, 92px); align-items: center; }
+.marketing-investor-copy .marketing-button { margin-top: 26px; }
+.marketing-stage { background: var(--m-surface); border: 1px solid var(--m-border); border-radius: 12px; padding: clamp(24px, 3vw, 34px); }
+.marketing-stage > h3 { margin-bottom: 22px; }
+.marketing-stage > div { display: grid; grid-template-columns: 12px 1fr; gap: 13px; align-items: start; padding: 16px 0; border-top: 1px solid var(--m-border); }
+.marketing-stage > div:last-child { padding-bottom: 0; }
+.marketing-stage__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--m-accent); margin-top: 7px; }
+.marketing-stage__dot.next { background: transparent; border: 1px solid var(--m-muted); }
+.marketing-stage strong { color: var(--m-text); font-size: .98rem; }
+.marketing-public .marketing-stage p:not(.marketing-kicker) { font-size: .89rem; margin-top: 5px; line-height: 1.55; }
+.marketing-faq { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(24px, 5vw, 64px); }
+.marketing-faq__list { border-top: 1px solid var(--m-border); }
+.marketing-faq__list details { border-bottom: 1px solid var(--m-border); }
+.marketing-faq__list summary { list-style: none; display: flex; justify-content: space-between; gap: 20px; align-items: center; min-height: 64px; padding: 16px 4px; font-weight: 600; color: var(--m-text); cursor: pointer; }
+.marketing-faq__list summary::-webkit-details-marker { display: none; }
+.marketing-faq__list summary > span { width: 14px; height: 14px; flex-shrink: 0; position: relative; }
+.marketing-faq__list summary > span::before, .marketing-faq__list summary > span::after { content: ''; position: absolute; background: var(--m-accent); top: 6px; left: 0; width: 14px; height: 2px; }
+.marketing-faq__list summary > span::after { transform: rotate(90deg); transition: transform .2s; }
+.marketing-faq__list details[open] summary > span::after { transform: rotate(0); }
+.marketing-faq__list summary:hover { color: var(--m-accent); }
+.marketing-faq__list details p { color: var(--m-muted); line-height: 1.65; margin: 0 28px 22px 4px; }
+.marketing-public .marketing-access { background: var(--m-surface); border: 1px solid var(--m-border); border-radius: 12px; margin-block: clamp(36px, 5vw, 68px); padding: clamp(28px, 5vw, 54px); }
+.marketing-public .marketing-access h2 { font-size: clamp(2rem, 3vw, 2.9rem); }
+.marketing-evaluation { display: grid; gap: 18px; }
+.marketing-evaluation article { border-bottom: 1px solid var(--m-border); padding-bottom: 18px; }
+.marketing-evaluation article:last-child { border: 0; padding-bottom: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .marketing-public .marketing-card:hover { transform: translateY(-4px); border-color: var(--m-accent); box-shadow: 0 12px 32px #00141830; }
+  .marketing-public .marketing-card:hover img { transform: scale(1.045); }
+  .marketing-public .marketing-button:hover { transform: translateY(-2px); }
+}
+@media (max-width: 1000px) {
+  .marketing-public .marketing-hero__inner { grid-template-columns: 1fr 1fr; gap: 28px; }
+  .marketing-public .marketing-hero__visual { min-height: 440px; }
+  .marketing-public .marketing-card > .marketing-card__body { padding: 20px; }
+}
+@media (max-width: 850px) {
+  .marketing-public .marketing-hero__inner { grid-template-columns: 1fr; padding-block: 88px 30px; gap: 32px; }
+  .marketing-public .marketing-hero h1 { max-width: 16ch; }
+  .marketing-public .marketing-hero__visual { min-height: 330px; max-height: 440px; height: clamp(330px, 58vw, 440px); }
+  .marketing-public .marketing-section-heading, .marketing-public .marketing-investors, .marketing-faq { grid-template-columns: 1fr; gap: 24px; }
+  .marketing-public .marketing-cards { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  .marketing-public .marketing-card > .marketing-card__body { padding: 16px; }
+  .marketing-public .marketing-card img { height: 150px; }
+  .marketing-public .marketing-pilot__image img { min-height: 220px; }
+  .marketing-public .marketing-pilot__copy { grid-row: 1; }
+}
+@media (max-width: 600px) {
+  .marketing-public .marketing-container { width: calc(100% - 36px); }
+  .marketing-public .marketing-hero h1 { font-size: clamp(2.8rem, 10.7vw, 4rem); }
+  .marketing-public .marketing-hero__inner { padding-block: 84px 24px; }
+  .marketing-public .marketing-hero__visual { height: 255px; min-height: 255px; border-radius: 9px; }
+  .marketing-visual-caption { left: 16px; right: 16px; bottom: 18px; gap: 10px; }
+  .marketing-public .marketing-actions { flex-direction: row; gap: 9px; }
+  .marketing-public .marketing-actions .marketing-button { flex: 1 1 auto; width: auto; padding-inline: 12px; font-size: .87rem; gap: 7px; }
+  .marketing-public .marketing-partner-hero .marketing-actions { flex-direction: column; align-items: stretch; }
+  .marketing-public .marketing-cards, .marketing-process { grid-template-columns: 1fr; gap: 16px; }
+  .marketing-public .marketing-card img { height: 190px; }
+  .marketing-public .marketing-card > .marketing-card__body { padding: 20px; }
+  .marketing-process article { padding-top: 18px; }
+  .marketing-process__marker { margin-bottom: 8px; }
+  .marketing-public .marketing-principle { flex-direction: column; gap: 6px; align-items: flex-start; }
+  .marketing-public .marketing-access { padding: 24px; }
+  .marketing-public .marketing-button { max-width: 100%; white-space: normal; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marketing-public .marketing-card, .marketing-public .marketing-card img, .marketing-public .marketing-button { transition: none; transform: none; }
+  .marketing-faq__list summary > span::after { transition: none; }
+}
+
+/* Match the shared chrome only on these public routes. Existing menu, keyboard
+   search, theme control, brand breathing, footer reveals and hover effects stay. */
+.app-shell:has(.marketing-public) > :is(.nav, .footer) {
+  --bg: #08151b;
+  --text: #f2f8f6;
+  --text-dim: #adc4c5;
+  --text-faint: #adc4c5;
+  --text-ghost: #adc4c5;
+  --line: #304b53;
+  --line-2: #46616a;
+  --signal: #75e4bd;
+  --on-signal: #08241e;
+  --signal-soft: #75e4bd26;
+  --signal-line: #75e4bd80;
+  --signal-glow: #75e4bd55;
+  color: var(--text);
+}
+:root[data-theme='light'] .app-shell:has(.marketing-public) > :is(.nav, .footer) {
+  --bg: #f5f8f6;
+  --text: #10262b;
+  --text-dim: #3e5b5b;
+  --text-faint: #3e5b5b;
+  --text-ghost: #3e5b5b;
+  --line: #b5c9c4;
+  --line-2: #809b94;
+  --signal: #006b58;
+  --on-signal: #fff;
+  --signal-soft: #006b581f;
+  --signal-line: #006b5880;
+  --signal-glow: #006b5840;
+}
+.app-shell:has(.marketing-public) > .nav { background: var(--bg); border-bottom-color: var(--line); }
+.app-shell:has(.marketing-public) > .nav.scrolled { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+.app-shell:has(.marketing-public) > .footer { background: var(--bg); }
+.app-shell:has(.marketing-public) > .nav .navlink--cta { background: var(--signal); color: var(--on-signal); }
+.app-shell:has(.marketing-public) > .nav .navlink--cta:hover { background: var(--signal); color: var(--on-signal); }
+@media (max-width: 1180px) {
+  .app-shell:has(.marketing-public) > .nav .nav__right { background-color: var(--bg); }
+}

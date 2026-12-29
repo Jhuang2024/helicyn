@@ -58,7 +58,12 @@ export function Nav() {
       }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    // Runtime-only mark: static prerendered markup appears before React is interactive.
+    performance.mark('helicyn:nav-ready');
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      performance.clearMarks('helicyn:nav-ready');
+    };
   }, []);
 
   useEffect(() => {

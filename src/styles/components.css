@@ -849,3 +849,8 @@ button.navlink:not(.navlink--cta) {
   text-align: center;
   padding: var(--space-8) var(--space-5);
 }
+
+/* Keep the close toggle above its own mobile drawer. */
+@media (max-width: 1180px) {
+  .navtoggle { position: relative; z-index: 100; }
+}

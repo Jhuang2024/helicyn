@@ -12,6 +12,7 @@ const SCENE_SELECTOR = [
   '.portalcard',
   '.hirecard',
   '.cps-view',
+  '.marketing-public .marketing-section',
 ].join(', ');
 
 const ACTION_SELECTOR = 'button, a[href], summary';

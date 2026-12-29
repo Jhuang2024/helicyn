@@ -33,6 +33,7 @@ test('authenticated report retains all figures', async ({ page }) => {
 
 test('search handles empty results and traps keyboard focus', async ({ page }) => {
   await page.goto('/');
+  await page.waitForFunction(() => performance.getEntriesByName('helicyn:nav-ready').length > 0);
   await page.keyboard.press('Control+k');
   const input = page.getByRole('combobox');
   await expect(input).toBeFocused();
