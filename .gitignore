@@ -35,3 +35,6 @@ public/report-assets/
 
 *.tsbuildinfo
 supabase/.temp/
+
+# Generated authenticated report body (bundled by Netlify, never in dist).
+private-report/report-body.html

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { authenticate } from './auth-fixture';
 import { createInitialSimulationState } from '../src/simulation';
 import { VERSION_LABEL } from '../src/app/version';
 
@@ -19,11 +20,12 @@ for (const route of ['/', '/research', '/report', '/partners', '/careers', '/pat
   });
 }
 
-test('report figures remain available without embedded image payloads', async ({ page }) => {
+test('authenticated report retains all figures', async ({ page }) => {
+  await authenticate(page);
   await page.goto('/report');
-  const images = page.locator('.report-static img[src^="/report-assets/"]');
+  const images = page.locator('.report-static img[src^="data:image/"]');
   await expect(images).toHaveCount(17);
-  await expect(page.locator('.report-static img[src^="data:"]')).toHaveCount(0);
+  await expect(page.locator('.report-static img')).toHaveCount(17);
   const first = images.first();
   await first.scrollIntoViewIfNeeded();
   await expect.poll(() => first.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
@@ -37,8 +39,10 @@ test('search handles empty results and traps keyboard focus', async ({ page }) =
   await input.fill('no-matching-route-123');
   await input.press('ArrowDown');
   await input.fill('research');
+  await expect(page.getByText('No matches')).toBeVisible();
+  await input.fill('pilot');
   await input.press('Enter');
-  await expect(page).toHaveURL(/\/research$/);
+  await expect(page).toHaveURL(/\/partners$/);
   await page.keyboard.press('Control+k');
   await expect(input).toBeFocused();
   await input.press('Shift+Tab');
@@ -49,6 +53,7 @@ test('search handles empty results and traps keyboard focus', async ({ page }) =
 });
 
 test('scenario selector supports arrow keys and Enter', async ({ page }) => {
+  await authenticate(page);
   await page.goto('/control-plane');
   const button = page.getByRole('button', { name: 'Operating scenario' });
   await button.focus();
@@ -60,6 +65,7 @@ test('scenario selector supports arrow keys and Enter', async ({ page }) => {
 });
 
 test('patch notes show the release in each applicable category', async ({ page }) => {
+  await authenticate(page);
   await page.goto('/patch-notes');
   for (const category of ['Design', 'Product']) {
     await page.getByRole('button', { name: category, exact: true }).click();
@@ -76,6 +82,7 @@ test('patch notes show the release in each applicable category', async ({ page }
 });
 
 test('research findings rotate, wrap, and stay readable with reduced motion', async ({ page }) => {
+  await authenticate(page);
   await page.goto('/research');
   const deck = page.locator('.findings-deck');
   const next = deck.getByRole('button', { name: 'Next finding' });
@@ -93,20 +100,14 @@ test('research findings rotate, wrap, and stay readable with reduced motion', as
   await expect(deck.getByRole('heading')).toHaveCount(4);
 });
 
-test('shared motion runs across routes and inside the workspace', async ({ page, isMobile }) => {
+test('shared motion runs across routes and inside the workspace', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/login');
   await expect(page.locator('main > .page')).toHaveCSS('animation-name', 'site-depth-entry');
   await expect(page.locator('.authform')).toHaveAttribute('data-scene-entrance', '');
+  await authenticate(page);
   await page.goto('/partners');
-  const tile = page.locator('.rolecard__imgwrap').first();
-  await tile.scrollIntoViewIfNeeded();
-  if (!isMobile) {
-    await tile.locator('img').first().evaluate(img => (img as HTMLImageElement).decode());
-    await tile.hover();
-    await expect(tile.locator('.site-photo-lens')).toBeAttached();
-    await page.locator('header .brand').hover();
-    await expect(tile.locator('.site-photo-lens')).toHaveCount(0);
-  }
+  await expect(page.getByRole('heading', { name: 'How a pilot would work' })).toBeVisible();
   await page.goto('/control-plane');
   const nav = page.getByRole('navigation', { name: 'Control Plane views' });
   await nav.getByRole('button', { name: 'Workloads', exact: true }).click();
@@ -119,14 +120,13 @@ test('shared motion runs across routes and inside the workspace', async ({ page,
 });
 
 test('supporting pages reveal imagery and the demo acknowledges view clicks', async ({ page }) => {
+  await authenticate(page);
   await page.goto('/partners');
-  const photo = page.locator('.rolecard__imgwrap').first();
-  await photo.scrollIntoViewIfNeeded();
-  await expect(photo).toHaveAttribute('data-image-wipe', '');
+  await expect(page.getByRole('heading', { name: 'How a pilot would work' })).toBeVisible();
   await page.goto('/report');
-  const figure = page.locator('img[src^="/report-assets/"]').first();
+  const figure = page.locator('.report-static img[src^="data:image/"]').first();
   await figure.scrollIntoViewIfNeeded();
-  await expect(figure).toHaveAttribute('data-image-wipe', '');
+  await expect.poll(() => figure.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await page.goto('/control-plane');
   const nav = page.getByRole('navigation', { name: 'Control Plane views' });
   const workloads = nav.getByRole('button', { name: 'Workloads', exact: true });
@@ -144,7 +144,7 @@ test('server preserves legacy redirects and rejects missing assets', async ({ re
 
 test.describe('public prerender', () => {
   test.use({ javaScriptEnabled: false });
-  for (const route of ['/research', '/report', '/partners', '/patch-notes', '/terms']) {
+  for (const route of ['/', '/partners', '/terms']) {
     test(`has route metadata and content without JavaScript: ${route}`, async ({ page }) => {
       await page.goto(route);
       await expect(page.locator('main h1').first()).toBeVisible();
@@ -156,6 +156,7 @@ test.describe('public prerender', () => {
 
 
 test('timeline seeks forward after midnight and pause preserves activity', async ({ page }) => {
+  await authenticate(page);
   const sim = createInitialSimulationState();
   sim.clock.seconds = 90000;
   sim.clock.running = false;
@@ -172,6 +173,7 @@ test('timeline seeks forward after midnight and pause preserves activity', async
 });
 
 test('invalid snapshot is rejected without replacing the active scenario', async ({ page }) => {
+  await authenticate(page);
   await page.goto('/control-plane');
   await page.getByRole('button', { name: 'More controls' }).click();
   await page.getByLabel('Import simulation snapshot').setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{"schemaVersion":3,"controls":{},"clock":{"seconds":"invalid"}}') });

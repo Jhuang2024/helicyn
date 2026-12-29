@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { BrandMark } from './BrandMark';
 import { RevealOnScroll } from '@/components/common/RevealOnScroll';
+import { useAuth } from '@/app/auth/AuthProvider';
 import { FOOTER_BUILD_LABEL, RESEARCH_PREVIEW_LABEL } from '@/app/version';
 
 /** Assemble the contact address at runtime (anti-scrape, matches the original). */
@@ -10,6 +11,7 @@ function emailHref(): string {
 }
 
 export function Footer() {
+  const { user } = useAuth();
   return (
     <footer className="footer" data-screen-label="footer">
       <div className="wrap">
@@ -20,20 +22,17 @@ export function Footer() {
               <span className="brand__name">Helicyn</span>
             </span>
             <p className="footer__tagline">
-              The coordination layer for large-scale physical and computational systems.
+              Intelligent software for more efficient AI infrastructure.
             </p>
           </RevealOnScroll>
 
           <RevealOnScroll className="fcol" index={1}>
             <h4>Company</h4>
-            <Link to="/research">Thesis / Research</Link>
-            <Link to="/report">Read the Report</Link>
-            <Link to="/patch-notes">Patch Notes</Link>
-            <Link to="/partners">Founding Partners</Link>
+            <Link to="/#solution">Solution</Link>
+            <Link to="/partners">Pilot program</Link>
+            <Link to="/#investors">Investors</Link>
             <Link to="/careers">Careers</Link>
-            <Link to="/control-plane">Control Plane</Link>
-            <Link to="/onboarding">Onboarding</Link>
-            <Link to="/login">Login</Link>
+            <Link to={user ? '/platform' : '/login?next=%2Fplatform'}>{user ? 'Workspace' : 'Product access'}</Link>
           </RevealOnScroll>
 
           <RevealOnScroll className="fcol" index={2}>
@@ -54,9 +53,9 @@ export function Footer() {
           <span className="mono">© 2026 Helicyn · All rights reserved</span>
           <span className="statusband__item">
             <span className="statusdot" aria-hidden="true" />
-            <span className="mono">{RESEARCH_PREVIEW_LABEL}</span>
+            <span className="mono">{user ? RESEARCH_PREVIEW_LABEL : 'Research-backed prototype'}</span>
           </span>
-          <span className="mono">{FOOTER_BUILD_LABEL}</span>
+          {user && <span className="mono">{FOOTER_BUILD_LABEL}</span>}
         </div>
       </div>
     </footer>

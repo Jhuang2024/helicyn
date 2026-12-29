@@ -1,5 +1,7 @@
 /** Production preview server: static assets, legacy redirects, and safe SPA fallback. */
 import http from 'node:http';
+import reportHandler from '../netlify/functions/technical-report.mjs';
+import { Readable } from 'node:stream';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +14,12 @@ const server = http.createServer(async (req, res) => {
   try {
     const [rawPath = '/', query] = (req.url || '/').split('?');
     const p = decodeURIComponent(rawPath);
+    if (p === '/.netlify/functions/technical-report') {
+      const response = await reportHandler(new Request('http://localhost:' + port + req.url, { method: req.method, headers: req.headers }));
+      res.writeHead(response.status, Object.fromEntries(response.headers));
+      if (response.body) Readable.fromWeb(response.body).pipe(res); else res.end();
+      return;
+    }
     const rule = redirectRules.find(([from]) => decodeURIComponent(from) === p);
     if (rule) { res.writeHead(301, { location: rule[1] + (query ? '?' + query : '') }); res.end(); return; }
     let fp = resolve(dist, '.' + p);

@@ -7,7 +7,9 @@ describe('authentication intent', () => {
     expect(readAuthCallback('?type=recovery', '').type).toBe('recovery');
   });
   it('permits known local destinations only', () => {
-    for (const value of ['https://evil.com', '//evil.com', '/\\evil.com', '/login', '/unknown']) expect(safeReturnTo(value)).toBe('/partner-portal');
+    for (const value of ['https://evil.com', '//evil.com', '/\\evil.com', '/login', '/unknown']) expect(safeReturnTo(value)).toBe('/platform');
+    expect(safeReturnTo('/control-plane?view=workloads')).toBe('/control-plane?view=workloads');
+    expect(safeReturnTo('/report#results')).toBe('/report#results');
     expect(safeReturnTo('/careers#cto')).toBe('/careers#cto');
   });
 });

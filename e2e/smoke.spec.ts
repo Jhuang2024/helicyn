@@ -1,5 +1,5 @@
-import { VERSION_LABEL } from '../src/app/version';
 import { test, expect } from '@playwright/test';
+import { authenticate } from './auth-fixture';
 
 /**
  * Collect real JavaScript console errors (acceptance #12). External resource
@@ -27,21 +27,22 @@ test('homepage renders with nav, headings, and footer', async ({ page }) => {
   await expect(page).toHaveTitle(/Helicyn/);
   await expect(page.locator('header.nav .brand__name')).toHaveText('Helicyn');
   // Key homepage headings are present (content parity).
-  await expect(page.getByRole('heading', { name: 'Eight signals, one board.' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'From signal to verified action.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'More AI. Less wasted energy.' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Explore the pilot program' })).toBeVisible();
   await expect(page.locator('footer.footer')).toContainText('© 2026 Helicyn');
-  await expect(page.locator('footer.footer')).toContainText(VERSION_LABEL);
   expect(errors).toEqual([]);
 });
 
 test('direct load of a client route resolves (SPA fallback)', async ({ page }) => {
   await page.goto('/research');
-  await expect(page).toHaveTitle(/Research/);
-  await expect(page.locator('.static-content')).toBeVisible();
+  await expect(page).toHaveTitle(/Workspace access/);
+  await expect(page.getByRole('heading', { name: 'Sign in to continue.' })).toBeVisible();
+  await expect(page.locator('.static-content')).toHaveCount(0);
 });
 
 test('hero photo reveals the signal field and can be toggled', async ({ page, isMobile }) => {
-  await page.goto('/');
+  await authenticate(page);
+  await page.goto('/technical-overview');
   const photo = page.locator('.hero__photo');
   const toggle = page.getByRole('button', { name: 'Show signal field' });
   await expect(toggle).toBeVisible();
@@ -65,7 +66,8 @@ test('hero photo reveals the signal field and can be toggled', async ({ page, is
 
 test('coordination card flips in place and reduced motion keeps both views usable', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await authenticate(page);
+  await page.goto('/technical-overview');
   await expect(page.getByRole('heading', { name: 'Helicyn', exact: true })).toHaveCSS('clip-path', 'none');
   const flip = page.getByRole('button', { name: 'Flip coordination card' });
   const card = page.locator('#coordination-card');
@@ -79,7 +81,8 @@ test('coordination card flips in place and reduced motion keeps both views usabl
 });
 
 test('clipped-descender headings are not visually clipped', async ({ page }) => {
-  await page.goto('/');
+  await authenticate(page);
+  await page.goto('/technical-overview');
   const heading = page.getByRole('heading', { name: 'Eight signals, one board.' });
   await heading.scrollIntoViewIfNeeded();
   // Wait for the reveal to complete (class toggled by the shared enhancer).
@@ -94,6 +97,7 @@ test('clipped-descender headings are not visually clipped', async ({ page }) => 
 });
 
 test('pointer backdrop exists on report and follows the pointer', async ({ page }) => {
+  await authenticate(page);
   await page.goto('/report');
   await expect(page.locator('.site-pointer-glow')).toBeAttached();
   // Move the pointer and confirm the CSS custom property updates.
@@ -106,6 +110,7 @@ test('pointer backdrop exists on report and follows the pointer', async ({ page 
 
 test('control plane: app shell renders and scenario switch updates every module', async ({ page }) => {
   const errors = trackConsole(page);
+  await authenticate(page);
   await page.goto('/control-plane');
   await expect(page.getByRole('heading', { name: 'Helicyn Control Plane' })).toBeVisible();
   // Shell regions: control bar, view nav, canvas, details panel (on demand), activity log.
@@ -132,6 +137,7 @@ test('control plane: app shell renders and scenario switch updates every module'
 
 test('control plane: approve → simulate flows through queue and verification', async ({ page }) => {
   const errors = trackConsole(page);
+  await authenticate(page);
   await page.goto('/control-plane?view=recommendations');
   const firstRec = page.locator('.cp-rec').first();
   await firstRec.getByRole('button', { name: 'Approve in simulation' }).click();
@@ -151,6 +157,7 @@ test('control plane: approve → simulate flows through queue and verification',
 });
 
 test('control plane: selecting a region synchronizes the inspector', async ({ page }) => {
+  await authenticate(page);
   await page.goto('/control-plane?view=regions');
   await page.locator('.cp-region').first().click();
   await expect(page.locator('.cps-inspector')).toContainText('OREGON');
@@ -158,6 +165,7 @@ test('control plane: selecting a region synchronizes the inspector', async ({ pa
 });
 
 test('control plane: changing a control recomputes metrics', async ({ page }) => {
+  await authenticate(page);
   await page.goto('/control-plane');
   const energy = page.locator('.cp-metric').first().locator('.cp-metric__value');
   const before = await energy.textContent();
@@ -169,6 +177,7 @@ test('control plane: changing a control recomputes metrics', async ({ page }) =>
 });
 
 test('mobile: control plane has no horizontal overflow', async ({ page }) => {
+  await authenticate(page);
   await page.goto('/control-plane');
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth <= window.innerWidth + 2,

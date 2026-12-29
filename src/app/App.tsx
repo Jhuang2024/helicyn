@@ -2,10 +2,14 @@ import { lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { HomePage } from '@/pages/HomePage';
+import { PlatformGate } from '@/components/common/PlatformGate';
 
 // Marketing/legal pages are small; the Control Plane and its charts are heavy
 // and lazy-loaded so a visitor reading a research page never downloads the
 // simulation bundle.
+const PartnerDetailsPage = lazy(() => import('@/pages/PartnerDetailsPage'));
+const PlatformPage = lazy(() => import('@/pages/PlatformPage'));
+const TechnicalOverviewPage = lazy(() => import('@/pages/TechnicalOverviewPage'));
 const ResearchPage = lazy(() => import('@/pages/ResearchPage'));
 const ReportPage = lazy(() => import('@/pages/ReportPage'));
 const PatchNotesPage = lazy(() => import('@/pages/PatchNotesPage'));
@@ -25,9 +29,12 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="research" element={<ResearchPage />} />
-        <Route path="report" element={<ReportPage />} />
-        <Route path="patch-notes" element={<PatchNotesPage />} />
+        <Route path="platform" element={<PlatformGate><PlatformPage /></PlatformGate>} />
+        <Route path="partner-details" element={<PlatformGate><PartnerDetailsPage /></PlatformGate>} />
+        <Route path="technical-overview" element={<PlatformGate><TechnicalOverviewPage /></PlatformGate>} />
+        <Route path="research" element={<PlatformGate><ResearchPage /></PlatformGate>} />
+        <Route path="report" element={<PlatformGate><ReportPage /></PlatformGate>} />
+        <Route path="patch-notes" element={<PlatformGate><PatchNotesPage /></PlatformGate>} />
         <Route path="partners" element={<PartnersPage />} />
         <Route path="careers" element={<CareersPage />} />
         <Route path="onboarding" element={<OnboardingPage />} />
@@ -36,7 +43,7 @@ export function App() {
         <Route path="terms" element={<TermsPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="partner-portal" element={<PartnerPortalPage />} />
-        <Route path="control-plane" element={<ControlPlanePage />} />
+        <Route path="control-plane" element={<PlatformGate><ControlPlanePage /></PlatformGate>} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

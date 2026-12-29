@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useId } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { useAuth } from '@/app/auth/AuthProvider';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 
 interface Command {
@@ -9,17 +10,25 @@ interface Command {
   hint: string;
 }
 
-const COMMANDS: Command[] = [
+const PUBLIC_COMMANDS: Command[] = [
   { label: 'Home', path: '/', hint: 'Overview' },
-  { label: 'Research', path: '/research', hint: 'Thesis summary' },
-  { label: 'Technical Report', path: '/report', hint: 'Full thesis' },
-  { label: 'Patch Notes', path: '/patch-notes', hint: 'Changelog' },
-  { label: 'Founding Partners', path: '/partners', hint: 'Program' },
-  { label: 'Careers', path: '/careers', hint: "We're hiring" },
-  { label: 'Control Plane', path: '/control-plane', hint: 'Live simulation' },
-  { label: 'Apply as partner', path: '/onboarding', hint: 'Application' },
-  { label: 'Login', path: '/login', hint: 'Partner access' },
+  { label: 'Solution', path: '/#solution', hint: 'What Helicyn does' },
+  { label: 'Pilot program', path: '/partners', hint: 'Partner with us' },
+  { label: 'Investors', path: '/#investors', hint: 'Talk to the founders' },
+  { label: 'Careers', path: '/careers', hint: 'Join the team' },
+  { label: 'Product access', path: '/login?next=%2Fplatform', hint: 'Sign in or create an account' },
   { label: 'Terms and Conditions', path: '/terms', hint: 'Legal' },
+];
+const WORKSPACE_COMMANDS: Command[] = [
+  { label: 'Workspace', path: '/platform', hint: 'Product and research' },
+  { label: 'Technical overview', path: '/technical-overview', hint: 'Architecture' },
+  { label: 'Research', path: '/research', hint: 'Thesis summary' },
+  { label: 'Technical report', path: '/report', hint: 'Full thesis' },
+  { label: 'Release notes', path: '/patch-notes', hint: 'Changelog' },
+  { label: 'Control plane', path: '/control-plane', hint: 'Simulation' },
+  { label: 'Founding partner details', path: '/partner-details', hint: 'Program and proposed terms' },
+  { label: 'Partner portal', path: '/partner-portal', hint: 'Application' },
+  { label: 'Profile', path: '/profile', hint: 'Account' },
 ];
 
 /**
@@ -35,12 +44,14 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   useDialogFocus(panelRef, open, onClose);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return COMMANDS;
-    return COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
-  }, [query]);
+    const commands = user ? [...WORKSPACE_COMMANDS, ...PUBLIC_COMMANDS.filter(c => !c.path.startsWith("/login"))] : PUBLIC_COMMANDS;
+    if (!q) return commands;
+    return commands.filter((c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
+  }, [query, user]);
 
   useEffect(() => {
     if (open) {

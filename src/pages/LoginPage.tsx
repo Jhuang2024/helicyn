@@ -15,7 +15,10 @@ import { safeReturnTo } from '@/services/authNavigation';
 type Mode = 'signin' | 'signup';
 
 function messageFor(err: unknown): string {
-  if (err instanceof Error) return err.message;
+  if (err instanceof Error) {
+    if (/fetch|network|unavailable|timeout|paused/i.test(err.message)) return 'The account service is temporarily unavailable. Please try again later, or contact jerry@helicyn.com.';
+    return err.message;
+  }
   return 'Something went wrong. Please try again.';
 }
 
@@ -88,17 +91,16 @@ export default function LoginPage() {
           <div className="authpage__intro">
             <a className="authpage__back mono" href="/">← Back to Helicyn</a>
             <div>
-              <span className="eyebrow mono">Partner workspace</span>
+              <span className="eyebrow mono">Product workspace</span>
               <h1>Operate with the full picture.</h1>
               <p>
-                Secure access for founding partners to review applications, shared work, and account
-                settings in one place.
+                Explore the interactive product, technical research, and founding partner resources in one place.
               </p>
             </div>
             <div className="authpage__signals" aria-label="Workspace capabilities">
-              <div><span className="authpage__signal" />Application status</div>
-              <div><span className="authpage__signal" />Partner workspace</div>
-              <div><span className="authpage__signal" />Account controls</div>
+              <div><span className="authpage__signal" />Interactive product</div>
+              <div><span className="authpage__signal" />Product workspace</div>
+              <div><span className="authpage__signal" />Technical research</div>
             </div>
             <p className="authpage__foot mono">Pre-commercial research preview · Authorized access only</p>
           </div>
@@ -109,8 +111,8 @@ export default function LoginPage() {
               <h2>{mode === 'signup' ? 'Create your account' : 'Welcome back'}</h2>
               <p>
                 {mode === 'signup'
-                  ? 'Set up access to the Helicyn partner workspace.'
-                  : 'Sign in to continue to your partner workspace.'}
+                  ? 'Set up access to the Helicyn workspace.'
+                  : 'Sign in to continue to your workspace.'}
               </p>
             </div>
 
@@ -187,7 +189,7 @@ export default function LoginPage() {
               </button>
             </form>
             <p className="authform__privacy">
-              By continuing, you agree to use this workspace only for authorized partner activity.
+              By continuing, you agree to the Helicyn <a href="/terms">Terms and Conditions</a>.
             </p>
           </div>
         </div>

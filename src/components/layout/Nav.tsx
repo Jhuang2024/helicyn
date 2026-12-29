@@ -1,16 +1,15 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { BrandMark } from './BrandMark';
-import { LiveClock } from './LiveClock';
 import { CommandPalette } from './CommandPalette';
 import { useTheme } from '@/app/theme/ThemeProvider';
 import { useAuth } from '@/app/auth/AuthProvider';
 import { signOut } from '@/services/auth';
 
 const LINKS = [
-  { to: '/research', label: 'Research' },
-  { to: '/patch-notes', label: 'Patch notes' },
-  { to: '/partners', label: 'Founding Partners' },
+  { to: '/#solution', label: 'Solution' },
+  { to: '/partners', label: 'Pilot program' },
+  { to: '/#investors', label: 'Investors' },
   { to: '/careers', label: 'Careers' },
 ];
 
@@ -110,11 +109,6 @@ export function Nav() {
       </button>
 
       <nav ref={navRef} className={'nav__right' + (open ? ' is-open' : '')} id="navmenu">
-        <span className="nav__meta">
-          <span className="statusdot" aria-hidden="true" />
-          <LiveClock />
-        </span>
-
         <button
           type="button"
           className="navcmdk"
@@ -150,14 +144,11 @@ export function Nav() {
         </button>
 
         {LINKS.map((l) => (
-          <NavLink key={l.to} className="navlink" to={l.to}>
+          <Link key={l.to} className="navlink" to={l.to}>
             {l.label}
-          </NavLink>
+          </Link>
         ))}
-        <NavLink className="navlink" to="/control-plane">
-          <span className="lbl-full">Control plane</span>
-          <span className="lbl-short">Demo</span>
-        </NavLink>
+        {user && <NavLink className="navlink" to="/platform">Workspace</NavLink>}
 
         {user ? (
           <div className="navprofile" ref={accountRef}>
@@ -192,15 +183,14 @@ export function Nav() {
             )}
           </div>
         ) : (
-          <NavLink className="navlink" to="/login">
-            Login
+          <NavLink className="navlink" to="/login?next=%2Fplatform">
+            Sign in
           </NavLink>
         )}
 
-        <NavLink className="navlink navlink--cta" to="/onboarding">
-          <span className="lbl-full">Apply as partner</span>
-          <span className="lbl-short">Apply</span> <span className="arr" aria-hidden="true">↗</span>
-        </NavLink>
+        <a className="navlink navlink--cta" href="mailto:jerry@helicyn.com?subject=Helicyn%20demo%20inquiry">
+          Request a demo <span className="arr" aria-hidden="true">↗</span>
+        </a>
       </nav>
 
       {signOutError && <p className="form-note err" role="alert">{signOutError}</p>}

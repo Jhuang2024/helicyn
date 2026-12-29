@@ -5,7 +5,7 @@ const PORT = 4188;
 
 // Use the pre-installed Chromium in this environment (avoids a version-pinned
 // re-download). Falls back to Playwright's bundled browser elsewhere.
-const PINNED = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const PINNED = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
 const CHROMIUM = existsSync(PINNED) ? PINNED : undefined;
 
 /**

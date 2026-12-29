@@ -18,16 +18,12 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 4199;
 const ROUTES: { path: string; title: string }[] = [
-  { path: '/', title: 'AI Coordination Layer' },
-  { path: '/research', title: 'Research' },
-  { path: '/partners', title: 'Founding Partners' },
-  { path: '/patch-notes', title: 'Patch Notes' },
+  { path: '/', title: 'Make AI infrastructure more efficient' },
+  { path: '/partners', title: 'Pilot program' },
   { path: '/terms', title: 'Terms and Conditions' },
-  { path: '/report', title: 'Helicyn Thesis' },
-  { path: '/control-plane', title: 'Control Plane' },
 ];
 const REQUIRED = process.env.REQUIRE_PRERENDER === '1';
-const PINNED = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const PINNED = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
 
 async function main() {
   let chromium;

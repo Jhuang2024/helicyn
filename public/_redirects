@@ -24,5 +24,8 @@
 /report.html            /report          301
 /careers.html           /careers         301
 
+/helicyn-report.pdf     /report          301
+/report-body.html       /report          301
+
 # SPA history fallback (static prerendered files take precedence)
 /*                      /index.html      200

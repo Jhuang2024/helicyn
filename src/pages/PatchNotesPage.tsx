@@ -17,6 +17,7 @@ export default function PatchNotesPage() {
       <Seo
         title="Helicyn · Patch Notes"
         description="Patch notes for Helicyn's AI coordination layer: product updates, design changes, research, and news from the team."
+        noindex
         canonicalPath="/patch-notes"
         ogType="website"
         twitterCard

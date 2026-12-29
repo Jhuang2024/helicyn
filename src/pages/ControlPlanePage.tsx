@@ -77,6 +77,7 @@ export default function ControlPlanePage() {
       <Seo
         title="Helicyn Control Plane Demo | Data Center Optimization"
         description="Explore Helicyn's interactive control plane demo: simulated GPU workload placement, cooling risk, power demand, and carbon-aware scheduling."
+        noindex
         canonicalPath="/control-plane"
         ogType="website"
         twitterCard

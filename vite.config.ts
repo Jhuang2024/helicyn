@@ -2,10 +2,29 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
+import { Readable } from 'node:stream';
+// The same server-side function is mounted for local development.
+// @ts-expect-error The JavaScript Netlify handler has no declaration file.
+import reportHandler from './netlify/functions/technical-report.mjs';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), {
+    name: 'helicyn-protected-report-dev',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = new URL(req.url || '/', 'http://localhost');
+        if (url.pathname !== '/.netlify/functions/technical-report') return next();
+        const headers = new Headers();
+        for (const [key, value] of Object.entries(req.headers)) {
+          if (value !== undefined) headers.set(key, Array.isArray(value) ? value.join(', ') : value);
+        }
+        const response: Response = await reportHandler(new Request(url, { method: req.method, headers }));
+        res.writeHead(response.status, Object.fromEntries(response.headers));
+        if (response.body) Readable.fromWeb(response.body).pipe(res); else res.end();
+      });
+    },
+  }],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

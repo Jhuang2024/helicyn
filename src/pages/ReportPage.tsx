@@ -3,79 +3,53 @@ import { useNavigate } from 'react-router-dom';
 import { Seo } from '@/components/common/Seo';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { enhanceStaticContent } from './_static/enhanceStaticContent';
-import { REPORT_JSONLD } from './seo-data';
+import { fetchProtectedReport } from '@/services/protectedReport';
 
-/**
- * The long-form technical report. Its body (extracted to a static asset to keep
- * it out of the JS bundle) is fetched on demand and enhanced with the SAME
- * shared interaction system as the rest of the site: the site-wide pointer
- * backdrop comes from the shell, and scroll reveals run through the shared
- * enhancer: so /report no longer feels like an older version of the site.
- * Figures keep their white backing for legibility.
- */
 export default function ReportPage() {
   const ref = useRef<HTMLDivElement>(null);
   const [html, setHtml] = useState<string | null>(null);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState('');
+  const [downloadError, setDownloadError] = useState('');
+  const [downloading, setDownloading] = useState(false);
+  const [retry, setRetry] = useState(0);
   const navigate = useNavigate();
   const reduce = usePrefersReducedMotion();
 
   useEffect(() => {
-    let cancelled = false;
-    fetch('/report-body.html')
-      .then((r) => {
-        if (!r.ok) throw new Error('report unavailable');
-        return r.text();
-      })
-      .then((text) => {
-        if (!cancelled) setHtml(text);
-      })
-      .catch(() => {
-        if (!cancelled) setError(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    const controller = new AbortController();
+    fetchProtectedReport('body', controller.signal)
+      .then(response => response.text())
+      .then(text => { if (!controller.signal.aborted) setHtml(text); })
+      .catch(err => { if (!controller.signal.aborted) setError(err instanceof Error ? err.message : 'Report unavailable.'); });
+    return () => controller.abort();
+  }, [retry]);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || !html) return;
-    const cleanup = enhanceStaticContent(el, { navigate, reduce });
-    return cleanup;
+    if (!ref.current || !html) return;
+    return enhanceStaticContent(ref.current, { navigate, reduce });
   }, [html, navigate, reduce]);
 
-  return (
-    <div className="page page--report">
-      <Seo
-        title="Helicyn Thesis | ML for Data Center Energy Coordination"
-        description="Helicyn's technical report: a hierarchical coordination framework for AI data center energy, evaluated across seven scheduling policies and six scenarios."
-        canonicalPath="/report"
-        ogType="article"
-        jsonLd={REPORT_JSONLD}
-      />
-      {!html && !error && (
-        <div className="route-fallback" role="status" aria-live="polite">
-          <span className="route-fallback__spinner" aria-hidden="true" />
-          <span className="mono">Loading report…</span>
-        </div>
-      )}
-      {error && (
-        <div className="notfound">
-          <h1>Report unavailable</h1>
-          <p style={{ color: 'var(--text-dim)' }}>
-            The report could not be loaded. You can{' '}
-            <a href="/helicyn-report.pdf">download the PDF</a> instead.
-          </p>
-        </div>
-      )}
-      {html && (
-        <div
-          ref={ref}
-          className="static-content report-static"
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
-      )}
+  async function download() {
+    setDownloading(true); setDownloadError('');
+    try {
+      const response = await fetchProtectedReport('pdf');
+      const url = URL.createObjectURL(await response.blob());
+      const anchor = document.createElement('a');
+      anchor.href = url; anchor.download = 'helicyn-report.pdf';
+      document.body.appendChild(anchor); anchor.click(); anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+    } catch (err) { setDownloadError(err instanceof Error ? err.message : 'Download failed.'); }
+    finally { setDownloading(false); }
+  }
+
+  return <div className="page page--report">
+    <Seo title="Helicyn · Technical report" canonicalPath="/report" noindex openGraph={false} />
+    <div className="wrap" id="download" style={{ paddingBlock: '2rem' }}>
+      <button type="button" className="marketing-button primary" onClick={download} disabled={downloading}>{downloading ? 'Downloading…' : 'Download PDF ↓'}</button>
+      {downloadError && <p role="alert">{downloadError}</p>}
     </div>
-  );
+    {!html && !error && <div className="route-fallback" role="status" aria-live="polite"><span className="route-fallback__spinner" aria-hidden="true" /><span className="mono">Loading report…</span></div>}
+    {error && <div className="notfound"><h1>Report unavailable</h1><p role="alert">{error}</p><button className="btn" onClick={() => { setError(''); setRetry(n => n + 1); }}>Try again</button></div>}
+    {html && <div ref={ref} className="static-content report-static" dangerouslySetInnerHTML={{ __html: html }} />}
+  </div>;
 }
