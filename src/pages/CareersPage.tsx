@@ -6,49 +6,23 @@ import { getMyJobApplications, submitJobApplication } from '@/services/auth';
 
 import { useAsyncData } from '@/hooks/useAsyncData';
 
-interface Role {
-  key: string;
-  title: string;
-  desc: string;
-  q1: string;
-  q2: string;
-  resumeLabel: string;
+import { CAREER_SECTORS, type CareerRole as Role } from '@/services/careerRoles';
+import '@/styles/careers.css';
+
+/** Provide a direct application path if account services are unavailable. */
+function applicationEmail(role: Role): string {
+  const subject = 'Helicyn careers | ' + role.title;
+  const body = [
+    'Role: ' + role.title, 'Full name:', 'Email:', 'LinkedIn / resume / portfolio:',
+    'Availability (hours per week and start date):', 'Based in the San Francisco Bay Area (yes/no):',
+    '', role.q1, '', role.q2, '',
+  ].join('\n');
+  return 'mailto:jerry@helicyn.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 }
 
-const ROLES: Role[] = [
-  {
-    key: 'cto',
-    title: 'Chief Technology Officer',
-    desc: 'Own the simulator, ML prototype, and technical roadmap end to end.',
-    q1: "What's the most technically complex system or project you've built, and what was the hardest part?",
-    q2: 'Why does treating ML as a coordination layer, rather than isolated optimization, interest you technically?',
-    resumeLabel: 'Resume / GitHub / portfolio link',
-  },
-  {
-    key: 'coo',
-    title: 'Chief Operating Officer',
-    desc: 'Keep a small team, its partners, and its timelines on track.',
-    q1: 'Describe a time you kept a small team or project on track under ambiguity.',
-    q2: 'How would you prioritize the first 90 days of operations at a 4-person, pre-seed startup?',
-    resumeLabel: 'Resume / portfolio link',
-  },
-  {
-    key: 'cmo',
-    title: 'Chief Marketing Officer',
-    desc: "Shape how Helicyn's coordination-first thesis reaches operators and partners.",
-    q1: "Pitch Helicyn's positioning in three or four sentences, as if to a technical data center operator.",
-    q2: "What's a growth or content channel you'd bet on first for a deep-tech, pre-commercial startup, and why?",
-    resumeLabel: 'Resume / portfolio link',
-  },
-  {
-    key: 'cfo',
-    title: 'Chief Financial Officer',
-    desc: 'Own the model, the runway, and the eventual pricing mechanics.',
-    q1: "What's your experience with financial modeling, fundraising, or startup accounting?",
-    q2: 'How would you think about runway and pricing for a pre-commercial company that only charges on verified savings later?',
-    resumeLabel: 'Resume / portfolio link',
-  },
-];
+function EmailApplication({ role }: { role: Role }) {
+  return <a className="careers-email" href={applicationEmail(role)}>Apply by email <span aria-hidden="true">↗</span></a>;
+}
 
 function RoleForm({ role, applied }: { role: Role; applied: boolean }) {
   const [busy, setBusy] = useState(false);
@@ -70,8 +44,8 @@ function RoleForm({ role, applied }: { role: Role; applied: boolean }) {
     if (busy) return;
     setError(null);
     const fd = new FormData(e.currentTarget);
-    if (!fd.get('eligible')) {
-      setError('Please confirm your UC Berkeley / SF Bay Area eligibility.');
+    if (!fd.get('is_sf_based')) {
+      setError('Please confirm that you are based in the San Francisco Bay Area.');
       return;
     }
     setBusy(true);
@@ -85,7 +59,7 @@ function RoleForm({ role, applied }: { role: Role; applied: boolean }) {
         availability: fd.get('availability'),
         q1: fd.get('q1'),
         q2: fd.get('q2'),
-        eligible: true,
+        is_sf_based: true,
       });
       setDone(true);
     } catch (err) {
@@ -110,7 +84,7 @@ function RoleForm({ role, applied }: { role: Role; applied: boolean }) {
         <input type="url" name="linkedin" placeholder="https://linkedin.com/in/..." />
       </label>
       <label className="field">
-        <span className="field__label">{role.resumeLabel}</span>
+        <span className="field__label">Resume / GitHub / portfolio link</span>
         <input type="url" name="resume_url" placeholder="https://" />
       </label>
       <label className="field">
@@ -126,9 +100,9 @@ function RoleForm({ role, applied }: { role: Role; applied: boolean }) {
         <textarea name="q2" required />
       </label>
       <label className="field--check">
-        <input type="checkbox" name="eligible" required />
+        <input type="checkbox" name="is_sf_based" required />
         <span>
-          I&apos;m a current UC Berkeley student and based in the San Francisco Bay Area. *
+          I&apos;m based in the San Francisco Bay Area. *
         </span>
       </label>
       {error && (
@@ -136,27 +110,49 @@ function RoleForm({ role, applied }: { role: Role; applied: boolean }) {
           {error}
         </p>
       )}
-      <button className="navlink navlink--cta" type="submit" disabled={busy}>
-        {busy ? 'Submitting…' : `Apply for ${role.title}`} <span className="arr" aria-hidden="true">→</span>
-      </button>
+      <div className="careers-form-actions">
+        <button className="navlink navlink--cta" type="submit" disabled={busy}>
+          {busy ? 'Submitting…' : 'Submit application'} <span className="arr" aria-hidden="true">→</span>
+        </button>
+        <EmailApplication role={role} />
+      </div>
     </form>
   );
 }
 
 function RoleListings({ body }: { body: (role: Role) => ReactNode }) {
+  const [filter, setFilter] = useState('all');
+  const selected = filter === 'all' ? CAREER_SECTORS : CAREER_SECTORS.filter(sector => sector.key === filter);
   return (
-    <div className="hirecards">
-      {ROLES.map((role) => (
-        <details key={role.key} className="hirecard" data-role-card={role.key}>
-          <summary className="hirecard__summary">
-            <div>
-              <span className="hirecard__role">{role.title}</span>
-              <p className="hirecard__desc">{role.desc}</p>
-            </div>
-            <span className="hirecard__toggle" aria-hidden="true">+</span>
-          </summary>
-          <div className="hirecard__body">{body(role)}</div>
-        </details>
+    <div className="careers-board">
+      <div className="careers-filter" role="group" aria-label="Filter roles by team">
+        {[{ key: 'all', title: 'All teams' }, ...CAREER_SECTORS].map(sector =>
+          <button type="button" key={sector.key} aria-pressed={filter === sector.key}
+            className={filter === sector.key ? 'careers-filter__active' : ''}
+            onClick={() => setFilter(sector.key)}>{sector.title}</button>
+        )}
+      </div>
+      {selected.map(sector => (
+        <section className="careers-sector" key={sector.key} aria-labelledby={'team-' + sector.key}>
+          <div className="careers-sector__heading">
+            <h2 id={'team-' + sector.key}>{sector.title}</h2>
+            <p>{sector.desc}</p>
+          </div>
+          <div className="hirecards">
+            {sector.roles.map(role => (
+              <details key={role.key} className="hirecard" data-role-card={role.key}>
+                <summary className="hirecard__summary">
+                  <div>
+                    <span className="hirecard__role">{role.title}</span>
+                    <p className="hirecard__desc">{role.desc}</p>
+                  </div>
+                  <span className="hirecard__toggle" aria-hidden="true">+</span>
+                </summary>
+                <div className="hirecard__body">{body(role)}</div>
+              </details>
+            ))}
+          </div>
+        </section>
       ))}
     </div>
   );
@@ -170,7 +166,7 @@ function CareersBoard() {
       {loading && <p className="account-intro" role="status">Loading your applications…</p>}
       {error && <div className="authnotice account-careers-error"><p className="form-note err" role="alert">{error}</p><button type="button" className="navlink" onClick={retry}>Try again</button></div>}
       <RoleListings body={(role) => loading || error
-        ? <p className="hirecard__desc">Application forms will be available when your application history is loaded.</p>
+        ? <div className="hirecard__signed-out"><p>Apply by email if your application history cannot be loaded.</p><EmailApplication role={role} /></div>
         : <RoleForm role={role} applied={applied.has(role.key)} />} />
     </>
   );
@@ -179,17 +175,17 @@ function CareersBoard() {
 function CareersAccess() {
   const { user, loading } = useAuth();
   if (user && !loading) return <CareersBoard />;
-  return <RoleListings body={() => loading
-    ? <p role="status">Checking your session…</p>
-    : <div className="hirecard__signed-out"><p>Sign in or create an account to apply for this role.</p><Link className="navlink navlink--cta" to="/login?next=%2Fcareers">Sign in to apply <span aria-hidden="true">↗</span></Link></div>} />;
+  return <RoleListings body={(role) => loading
+    ? <div className="hirecard__signed-out"><p role="status">Checking your session…</p><EmailApplication role={role} /></div>
+    : <div className="hirecard__signed-out"><p>Sign in or create an account to submit an application, or apply directly by email.</p><div className="careers-form-actions"><Link className="navlink navlink--cta" to="/login?next=%2Fcareers">Sign in to apply <span aria-hidden="true">↗</span></Link><EmailApplication role={role} /></div></div>} />;
 }
 
 export default function CareersPage() {
   return (
     <div className="page page--careers">
       <Seo
-        title="Helicyn · We're Hiring"
-        description="Helicyn is hiring a founding CTO, COO, CMO, and CFO to build an AI coordination layer for data center energy. Open to UC Berkeley students in the Bay Area."
+        title="Helicyn · Careers"
+        description="Explore opportunities across engineering, machine learning, energy systems, product, business development, marketing, operations and finance at Helicyn."
         canonicalPath="/careers"
         ogType="website"
         noindex
@@ -200,14 +196,11 @@ export default function CareersPage() {
           <span className="eyebrow mono" data-reveal>
             We&apos;re hiring
           </span>
-          <h1>Join the founding team</h1>
+          <h1>Build with Helicyn.</h1>
           <p style={{ color: 'var(--text-dim)', maxWidth: '60ch' }}>
-            We&apos;re looking for a small founding team to help build Helicyn: a CTO, COO, CMO, and CFO.
-            This round is open only to current UC Berkeley students based in the San Francisco Bay
-            Area.
+            Help us build software for more efficient AI infrastructure. Explore opportunities across our technical, product and commercial teams. We welcome students, recent graduates and experienced professionals from all academic and professional backgrounds. Responsibilities and availability are discussed individually.
           </p>
           <div className="pagehead__meta">
-            <span className="chip">UC Berkeley students</span>
             <span className="chip">SF Bay Area</span>
           </div>
           <CareersAccess />

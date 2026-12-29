@@ -1,3 +1,5 @@
+import { CAREER_ROLE_KEYS } from './careerRoles';
+
 /** Whitelist browser input into the columns defined by the application schema. */
 function text(fields: Record<string, unknown>, key: string, required = false): string {
   const value = typeof fields[key] === 'string' ? fields[key].trim() : '';
@@ -19,13 +21,13 @@ function url(fields: Record<string, unknown>, key: string): string {
 }
 export function jobApplicationPayload(fields: Record<string, unknown>) {
   const role = text(fields, 'role', true);
-  if (!['cto', 'coo', 'cmo', 'cfo'].includes(role)) throw new Error('Choose an available role.');
-  if (fields.eligible !== true) throw new Error('Please confirm your eligibility.');
+  if (!CAREER_ROLE_KEYS.has(role)) throw new Error('Choose an available role.');
+  if (fields.is_sf_based !== true) throw new Error('Please confirm that you are based in the San Francisco Bay Area.');
   return {
     role, full_name: text(fields, 'full_name', true), email: email(fields),
     linkedin: url(fields, 'linkedin'), resume_url: url(fields, 'resume_url'),
     availability: text(fields, 'availability'),
-    is_berkeley_student: true, is_sf_based: true,
+    is_sf_based: true,
     answers: { q1: text(fields, 'q1', true), q2: text(fields, 'q2', true) },
   };
 }
