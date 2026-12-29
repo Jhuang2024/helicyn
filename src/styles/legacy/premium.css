@@ -220,14 +220,16 @@
 }
 @keyframes pglow-pulse { 0% { opacity: 0.7; transform: scale(0.98); } 100% { opacity: 0; transform: scale(1.12); } }
 
-/* ---- 19. Animated nav underline (magic-ui Hover Underline) ----- */
-.nav__right .navlink { position: relative; }
-.nav__right .navlink::before {
-  content: ""; position: absolute; left: 0.1rem; right: 0.1rem; bottom: -2px; height: 1.5px;
-  background: linear-gradient(90deg, var(--signal), transparent); transform: scaleX(0); transform-origin: left;
+/* ---- 19. Animated nav underline ------------------------------- */
+/* Reuse the base ::after underline so hover and active state share one line. */
+.navlink:not(.navlink--cta)::after {
+  left: 0.1rem; right: 0.1rem; bottom: -2px; width: auto; height: 1.5px;
+  background: linear-gradient(90deg, var(--signal), transparent);
   transition: transform 0.35s var(--ease);
 }
-.nav__right .navlink:hover::before, .nav__right .navlink:focus-visible::before { transform: scaleX(1); }
+.navlink:not(.navlink--cta):focus-visible::after {
+  transform: scaleX(1); transform-origin: left;
+}
 
 /* ---- 20. Blur-fade reveal (magic-ui BlurFade) -------------------
    Opt-in variant of the existing [data-reveal] system: add
