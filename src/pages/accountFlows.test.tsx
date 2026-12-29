@@ -48,8 +48,7 @@ describe('account flow regressions', () => {
     const form = document.querySelector('form.hireform')!;
     expect(form).not.toHaveAttribute('novalidate');
     for (const [name, value] of Object.entries({ full_name: 'Ada', email: 'ada@example.com', q1: 'A scheduler', q2: 'Coordination' })) fireEvent.change(form.querySelector(`[name="${name}"]`)!, { target: { value } });
-    fireEvent.click(form.querySelector('[name="is_sf_based"]')!);
     fireEvent.submit(form);
-    await waitFor(() => expect(mocks.submitJobApplication).toHaveBeenCalledWith(expect.objectContaining({ role: 'software_engineer', is_sf_based: true, q1: 'A scheduler' })));
+    await waitFor(() => expect(mocks.submitJobApplication).toHaveBeenCalledWith(expect.objectContaining({ role: 'software_engineer', q1: 'A scheduler' })));
   });
 });

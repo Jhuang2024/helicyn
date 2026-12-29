@@ -14,7 +14,7 @@ function applicationEmail(role: Role): string {
   const subject = 'Helicyn careers | ' + role.title;
   const body = [
     'Role: ' + role.title, 'Full name:', 'Email:', 'LinkedIn / resume / portfolio:',
-    'Availability (hours per week and start date):', 'Based in the San Francisco Bay Area (yes/no):',
+    'Availability (hours per week and start date):', 'Location / time zone (optional):',
     '', role.q1, '', role.q2, '',
   ].join('\n');
   return 'mailto:jerry@helicyn.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
@@ -44,10 +44,6 @@ function RoleForm({ role, applied }: { role: Role; applied: boolean }) {
     if (busy) return;
     setError(null);
     const fd = new FormData(e.currentTarget);
-    if (!fd.get('is_sf_based')) {
-      setError('Please confirm that you are based in the San Francisco Bay Area.');
-      return;
-    }
     setBusy(true);
     try {
       await submitJobApplication({
@@ -59,7 +55,7 @@ function RoleForm({ role, applied }: { role: Role; applied: boolean }) {
         availability: fd.get('availability'),
         q1: fd.get('q1'),
         q2: fd.get('q2'),
-        is_sf_based: true,
+        location: fd.get('location'),
       });
       setDone(true);
     } catch (err) {
@@ -92,18 +88,16 @@ function RoleForm({ role, applied }: { role: Role; applied: boolean }) {
         <input type="text" name="availability" placeholder="Hours/week and earliest start date" />
       </label>
       <label className="field">
+        <span className="field__label">Location / time zone (optional)</span>
+        <input type="text" name="location" placeholder="City, country or time zone" />
+      </label>
+      <label className="field">
         <span className="field__label">{role.q1} *</span>
         <textarea name="q1" required />
       </label>
       <label className="field">
         <span className="field__label">{role.q2} *</span>
         <textarea name="q2" required />
-      </label>
-      <label className="field--check">
-        <input type="checkbox" name="is_sf_based" required />
-        <span>
-          I&apos;m based in the San Francisco Bay Area. *
-        </span>
       </label>
       {error && (
         <p className="form-note err" role="alert">
@@ -198,10 +192,10 @@ export default function CareersPage() {
           </span>
           <h1>Build with Helicyn.</h1>
           <p style={{ color: 'var(--text-dim)', maxWidth: '60ch' }}>
-            Help us build software for more efficient AI infrastructure. Explore opportunities across our technical, product and commercial teams. We welcome students, recent graduates and experienced professionals from all academic and professional backgrounds. Responsibilities and availability are discussed individually.
+            Help us build software for more efficient AI infrastructure. Explore opportunities across our technical, product and commercial teams. We welcome students, recent graduates and experienced professionals from all academic and professional backgrounds. Applicants from any location are welcome. Responsibilities, availability and working arrangements are discussed individually.
           </p>
           <div className="pagehead__meta">
-            <span className="chip">SF Bay Area</span>
+            <span className="chip">Open to applicants worldwide</span>
           </div>
           <CareersAccess />
         </div>
