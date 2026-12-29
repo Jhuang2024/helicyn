@@ -10,6 +10,7 @@ import { PlatformGate } from '@/components/common/PlatformGate';
 const PartnerDetailsPage = lazy(() => import('@/pages/PartnerDetailsPage'));
 const PlatformPage = lazy(() => import('@/pages/PlatformPage'));
 const TechnicalOverviewPage = lazy(() => import('@/pages/TechnicalOverviewPage'));
+const ModelValidationPage = lazy(() => import('@/pages/ModelValidationPage'));
 const ResearchPage = lazy(() => import('@/pages/ResearchPage'));
 const ReportPage = lazy(() => import('@/pages/ReportPage'));
 const PatchNotesPage = lazy(() => import('@/pages/PatchNotesPage'));
@@ -32,6 +33,7 @@ export function App() {
         <Route path="platform" element={<PlatformGate><PlatformPage /></PlatformGate>} />
         <Route path="partner-details" element={<PlatformGate><PartnerDetailsPage /></PlatformGate>} />
         <Route path="technical-overview" element={<PlatformGate><TechnicalOverviewPage /></PlatformGate>} />
+        <Route path="model-validation" element={<PlatformGate><ModelValidationPage /></PlatformGate>} />
         <Route path="research" element={<PlatformGate><ResearchPage /></PlatformGate>} />
         <Route path="report" element={<PlatformGate><ReportPage /></PlatformGate>} />
         <Route path="patch-notes" element={<PlatformGate><PatchNotesPage /></PlatformGate>} />

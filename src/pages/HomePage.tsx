@@ -27,7 +27,7 @@ const pillars = [
 const questions = [
   { question: 'Who is Helicyn for?', answer: 'Data center operators, GPU infrastructure providers, and teams managing the growing demands of AI compute.' },
   { question: 'Does Helicyn replace existing infrastructure?', answer: 'No. The aim is to improve decisions using the infrastructure operators already have, while respecting their existing safeguards.' },
-  { question: 'Is Helicyn deployed in production today?', answer: 'Our current prototype is simulation-backed. We are seeking pilot partners to validate the approach under real operating constraints, rather than claiming production savings today.' },
+  { question: 'Is Helicyn deployed in production today?', answer: 'We have trained and evaluated an offline machine learning prototype on synthetic data. We are seeking pilot partners to evaluate it on real hardware. We have not established production savings.' },
   { question: 'Where can I explore the technology?', answer: 'Sign in or create an account to enter the Helicyn workspace, including our interactive product and research.' },
 ];
 
@@ -51,7 +51,7 @@ export function HomePage() {
               <a className="marketing-button primary" href={DEMO_EMAIL}>Request a demo <span aria-hidden="true">↗</span></a>
               <Link className="marketing-button secondary" to="/#solution">Discover Helicyn <span aria-hidden="true">↓</span></Link>
             </div>
-            <p className="marketing-qualifier"><span /> Research-backed prototype · Seeking pilot partners</p>
+            <p className="marketing-qualifier"><span /> Trained ML prototype · Seeking pilot partners</p>
           </div>
           <div className="marketing-hero__visual">
             <img className="marketing-hero__photo" src="/images/server-aisle.webp" alt="Rows of server racks inside a data center" fetchPriority="high" />
@@ -103,7 +103,7 @@ export function HomePage() {
           <div className="marketing-pilot__copy">
             <p className="marketing-kicker">For data center operators</p>
             <h2>Start with a pilot.<br />Measure the opportunity.</h2>
-            <p>We're looking for operators and infrastructure teams to validate the approach against real operating constraints. Together, we'll define a baseline and explore where Helicyn can deliver measurable value.</p>
+            <p>We're looking for operators with different server types and repeatable workloads. We'll compare workload placement against the operator's existing policy in a controlled evaluation, starting with a read-only assessment.</p>
             <Link className="marketing-button primary" to="/partners">Explore the pilot program <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
@@ -118,9 +118,12 @@ export function HomePage() {
         </div>
         <aside className="marketing-stage">
           <h3>Where we are today</h3>
-          <div><span className="marketing-stage__dot" /><div><strong>Research-backed prototype</strong><p>Simulation-backed development and evaluation.</p></div></div>
-          <div><span className="marketing-stage__dot" /><div><strong>Seeking pilot partners</strong><p>Validating the opportunity against real operational needs.</p></div></div>
-          <div><span className="marketing-stage__dot next" /><div><strong>Production validation</strong><p>A future milestone after pilot validation.</p></div></div>
+          <div><span className="marketing-stage__dot" /><div><strong>Research & simulation</strong><p>Completed initial coordination research and interactive simulator.</p></div></div>
+          <div><span className="marketing-stage__dot" /><div><strong>Trained ML prototype</strong><p>Predicts workload electricity use, completion time and peak power to compare placement options.</p></div></div>
+          <div><span className="marketing-stage__dot" /><div><strong>Offline model validation</strong><p>Evaluated predictions on unseen synthetic test configurations and replayed competing job arrivals.</p></div></div>
+          <div><span className="marketing-stage__dot next" /><div><strong>Real-hardware pilot · Next milestone</strong><p>Seeking operators to compare recommendations with their actual scheduling policy.</p></div></div>
+          <div><span className="marketing-stage__dot next" /><div><strong>Production validation · Planned</strong><p>Future milestone, subject to successful pilot results.</p></div></div>
+          <Link className="marketing-stage__link" to={user ? '/model-validation' : '/login?next=%2Fmodel-validation'}>View model progress and validation charts <span aria-hidden="true">↗</span></Link>
         </aside>
       </section>
 

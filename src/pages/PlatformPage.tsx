@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Seo } from '@/components/common/Seo';
 
 const tools = [
+  { title: 'Model validation', copy: 'Explore our trained V3 placement prototype, held-out prediction accuracy, uncertainty evaluation and scheduling replay.', to: '/model-validation', label: 'View latest results' },
   { title: 'Control plane', copy: 'Explore scenarios, simulated infrastructure, recommendations and operator decisions.', to: '/control-plane', label: 'Launch simulation' },
   { title: 'Technical overview', copy: 'See the full coordination architecture, system signals and product concept.', to: '/technical-overview', label: 'Explore architecture' },
   { title: 'Research', copy: 'Review methodology, assumptions, comparative findings and limitations.', to: '/research', label: 'View research' },

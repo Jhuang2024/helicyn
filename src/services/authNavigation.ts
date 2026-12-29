@@ -1,4 +1,4 @@
-const AUTH_DESTINATIONS = new Set(['/onboarding', '/careers', '/profile', '/partner-portal', '/platform', '/control-plane', '/technical-overview', '/partner-details', '/research', '/report', '/patch-notes']);
+const AUTH_DESTINATIONS = new Set(['/onboarding', '/careers', '/profile', '/partner-portal', '/platform', '/control-plane', '/technical-overview', '/partner-details', '/research', '/model-validation', '/report', '/patch-notes']);
 /** Only known local account destinations may receive an authentication redirect. */
 export function safeReturnTo(value: string | null | undefined): string {
   if (!value || !value.startsWith('/') || value.startsWith('//') || (value.includes('\\') || Array.from(value).some((char) => char.charCodeAt(0) < 32))) return '/platform';

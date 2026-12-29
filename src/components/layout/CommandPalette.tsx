@@ -22,6 +22,7 @@ const PUBLIC_COMMANDS: Command[] = [
 const WORKSPACE_COMMANDS: Command[] = [
   { label: 'Workspace', path: '/platform', hint: 'Product and research' },
   { label: 'Technical overview', path: '/technical-overview', hint: 'Architecture' },
+  { label: 'Model validation', path: '/model-validation', hint: 'V3 ML capabilities and validation charts' },
   { label: 'Research', path: '/research', hint: 'Thesis summary' },
   { label: 'Technical report', path: '/report', hint: 'Full thesis' },
   { label: 'Release notes', path: '/patch-notes', hint: 'Changelog' },
