@@ -10,8 +10,7 @@ export function RegionsView() {
   return (
     <div className="cps-view cps-view--regions">
       <p className="cp-caption">
-        Helicyn moves work between data centers around the world — away from sites that are
-        stressed, toward sites with room to spare. Select a region to see its details.
+        Helicyn moves work between data centers around the world, shifting workloads from stressed sites to sites with room to spare. Select a region to see its details.
       </p>
       <Topology />
       <RegionGrid />

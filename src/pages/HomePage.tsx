@@ -44,7 +44,7 @@ export function HomePage() {
           <div className="marketing-hero__copy">
             <p className="marketing-kicker">AI data center optimization</p>
             <h1>More AI.<br /><em>Less wasted energy.</em></h1>
-            <p className="marketing-lead">Helicyn is building software to help data centers get more out of their existing AI infrastructure — coordinating compute, energy, and cooling decisions in one place.</p>
+            <p className="marketing-lead">Helicyn is building software to help data centers get more out of their existing AI infrastructure by coordinating compute, energy, and cooling decisions in one place.</p>
             <div className="marketing-actions">
               <a className="marketing-button primary" href={DEMO_EMAIL}>Request a demo <span aria-hidden="true">↗</span></a>
               <Link className="marketing-button secondary" to="/#solution">Discover Helicyn <span aria-hidden="true">↓</span></Link>
