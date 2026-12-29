@@ -35,11 +35,11 @@ export function Nav() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Close the mobile menu on route change.
+  // Close the mobile menu on navigation, including same-page anchor changes.
   useEffect(() => {
     setOpen(false);
     setMenuOpen(false);
-  }, [location.pathname]);
+  }, [location.key]);
 
   // Sticky nav "scrolled" state.
   useEffect(() => {
@@ -149,7 +149,7 @@ export function Nav() {
         </button>
 
         {LINKS.map((l) => (
-          <Link key={l.to} className="navlink" to={l.to}>
+          <Link key={l.to} className="navlink" to={l.to} onClick={() => setOpen(false)}>
             {l.label}
           </Link>
         ))}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Seo } from '@/components/common/Seo';
 import { AuthGate } from '@/components/common/AuthGate';
 import { useAuth } from '@/app/auth/AuthProvider';
@@ -50,13 +50,16 @@ function ProfileForm() {
   const onAvatar = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    setFileName(file.name);
+    setNotice(null);
+    setError(null);
     if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
       setError('Avatar must be a PNG, JPEG, or WebP image.');
+      e.target.value = '';
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
       setError('Avatar must be 5 MB or smaller.');
+      e.target.value = '';
       return;
     }
     setBusy(true);
@@ -65,6 +68,7 @@ function ProfileForm() {
       const data = await uploadAvatar(file);
       const url = (data.user?.user_metadata?.avatar_url as string) ?? '';
       if (url) setAvatar(url);
+      setFileName(file.name);
       setNotice('Profile picture updated.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not upload the picture.');
@@ -157,10 +161,12 @@ export default function ProfilePage() {
       <Seo title="Helicyn · Profile" canonicalPath="/profile" noindex openGraph={false} />
       <section className="section">
         <div className="wrap">
+          <Link className="account-inline-link account-back" to="/partner-portal">← Partner portal</Link>
           <span className="eyebrow mono" data-reveal>
             Account
           </span>
           <h1>Your profile</h1>
+          <p className="account-intro">Manage your contact details, profile picture, and communication preferences.</p>
           <AuthGate title="Sign in to manage your profile">
             <ProfileForm />
           </AuthGate>

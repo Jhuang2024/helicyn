@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Seo } from '@/components/common/Seo';
 import { AuthGate } from '@/components/common/AuthGate';
 import { CustomSelect } from '@/components/common/CustomSelect';
@@ -64,6 +65,7 @@ function OnboardingForm() {
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (busy || loading || loadError) return;
     setError(null);
     const fd = new FormData(e.currentTarget);
     if (!fd.get('consent_precommercial')) {
@@ -103,6 +105,7 @@ function OnboardingForm() {
       <div className="authnotice authnotice--ok">
         <h2>Application received</h2>
         <p>Thanks. Your founding-partner application is in. We&apos;ll follow up with next steps.</p>
+        <div className="formsubmit"><Link className="navlink navlink--cta" to="/partner-portal">View application status <span aria-hidden="true">↗</span></Link></div>
       </div>
     );
   }
@@ -114,7 +117,7 @@ function OnboardingForm() {
       {alreadySubmitted && (
         <div className="authnotice authnotice--ok" style={{ marginBottom: '2rem' }}>
           You&apos;ve already submitted a founding-partner application. Submitting again will add a new
-          entry.
+          entry. <Link className="account-inline-link" to="/partner-portal">View your latest application.</Link>
         </div>
       )}
       <form className="onboarding-form" onSubmit={onSubmit}>
@@ -229,7 +232,7 @@ function OnboardingForm() {
         )}
 
         <div className="formsubmit">
-          <button className="navlink navlink--cta" type="submit" disabled={busy}>
+          <button className="navlink navlink--cta" type="submit" disabled={busy || loading || Boolean(loadError)}>
             {busy ? 'Submitting…' : 'Submit application'} <span className="arr" aria-hidden="true">→</span>
           </button>
         </div>

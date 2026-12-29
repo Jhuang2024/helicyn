@@ -22,20 +22,18 @@ export function AuthGate({ children, title }: { children: ReactNode; title?: str
 
   if (!user) {
     return (
-      <section className="section">
-        <div className="wrap authgate">
-          <span className="eyebrow mono">Sign in required</span>
-          <h2>{title ?? 'Please sign in'}</h2>
-          <p style={{ color: 'var(--text-dim)', maxWidth: '54ch' }}>
-            You need a Helicyn account to view this page. Sign in or create one to continue.
-          </p>
-          <div className="authgate__actions">
-            <Link className="navlink navlink--cta" to={`/login?next=${encodeURIComponent(location.pathname + location.search + location.hash)}`}>
-              Sign in <span className="arr" aria-hidden="true">↗</span>
-            </Link>
-          </div>
+      <div className="authgate">
+        <span className="eyebrow mono">Sign in required</span>
+        <h2>{title ?? 'Please sign in'}</h2>
+        <p style={{ color: 'var(--text-dim)', maxWidth: '54ch' }}>
+          You need a Helicyn account to view this page. Sign in or create one to continue.
+        </p>
+        <div className="authgate__actions">
+          <Link className="navlink navlink--cta" to={`/login?next=${encodeURIComponent(location.pathname + location.search + location.hash)}`}>
+            Sign in <span className="arr" aria-hidden="true">↗</span>
+          </Link>
         </div>
-      </section>
+      </div>
     );
   }
 

@@ -854,3 +854,78 @@ button.navlink:not(.navlink--cta) {
 @media (max-width: 1180px) {
   .navtoggle { position: relative; z-index: 100; }
 }
+
+/* Account pages: do not put a second full-width section and gutter inside
+   an existing page section. Keep access prompts at the same content width. */
+.authgate {
+  width: min(100%, 660px);
+  padding: clamp(20px, 4vw, 32px);
+  margin-top: 26px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-md);
+  background: var(--bg-1);
+}
+.authgate h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin-block: 10px 8px; }
+.page--login .authpage { padding-top: max(96px, calc(var(--nav-h) + 24px)); }
+.page--login .authpage__intro h1 { line-height: 1.06; }
+.page--login .authpage__layout > * { min-width: 0; }
+:is(.page--profile, .page--onboarding, .page--careers) > .section { padding-top: clamp(100px, 10vw, 140px); padding-bottom: clamp(48px, 7vw, 88px); }
+:is(.page--profile, .page--onboarding, .page--careers) h1 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.12; margin-block: 10px; }
+.account-intro { color: var(--text-dim); margin-block: 10px 22px; max-width: 65ch; }
+.account-inline-link { color: var(--signal); text-decoration: underline; text-underline-offset: 3px; }
+.account-back { display: block; width: fit-content; font-size: .88rem; margin-bottom: 16px; }
+.page--profile .profile-form { width: min(100%, 700px); max-width: none; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--bg-1); padding: clamp(18px, 4vw, 32px); margin-top: 26px; }
+.profile-avatar .field { min-width: 0; flex: 1; margin-bottom: 0; }
+.profile-form .field .fileupload { position: relative; min-width: 0; flex-wrap: wrap; }
+.profile-form .field .fileupload__input { width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; }
+.fileupload__name { min-width: 0; overflow-wrap: anywhere; }
+.fileupload__btn { flex-shrink: 0; }
+.onboarding-form { margin-top: 26px; }
+.formsection { min-inline-size: 0; }
+.checkgroup { grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.hirecard__summary > div { min-width: 0; }
+.hirecard[open] .hirecard__toggle { transform: rotate(45deg); }
+.hirecard__toggle { flex-shrink: 0; transition: transform .2s var(--ease); }
+.hirecard__signed-out { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.hirecard__signed-out p { font-size: .91rem; color: var(--text-dim); }
+.account-careers-error { margin-top: 20px; }
+@media (max-width: 1180px) {
+  /* Keep off-screen navigation out of keyboard focus and allow longer signed-in
+     menus to scroll on short phone displays. */
+  .nav__right { height: 100dvh; overflow-y: auto; visibility: hidden; transition: transform .4s var(--ease-io), visibility 0s .4s; }
+  .nav__right.is-open { visibility: visible; transition: transform .4s var(--ease-io), visibility 0s; }
+  .nav__right .navprofile { width: 100%; }
+  .nav__right .navprofile__menu { position: static; width: 100%; min-width: 0; margin-top: 8px; }
+}
+@media (max-width: 480px) {
+  .profile-avatar { align-items: flex-start; }
+  .profile-avatar__img { width: 48px; height: 48px; font-size: 1.1rem; }
+  .authgate { padding: 18px; }
+  .formsection { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hirecard__toggle { transition: none; }
+  .nav__right, .nav__right.is-open { transition: none; }
+}
+
+/* Form dropdowns must not inherit the legacy newsletter submit pill. */
+.onboarding-form .field .custom-select__trigger {
+  min-height: 2.75rem; color: var(--text); background: var(--bg-raise);
+  border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+  font: inherit; font-size: .92rem; letter-spacing: normal; padding: .62rem .75rem;
+}
+.onboarding-form .field .custom-select__trigger:hover,
+.onboarding-form .field .custom-select.is-open .custom-select__trigger {
+  background: var(--bg-raise); border-color: var(--signal-line); color: var(--text);
+}
+.onboarding-form .field .custom-select__option {
+  background: transparent; border: 0; color: var(--text-dim); border-radius: var(--radius-sm);
+  font: inherit; font-size: .88rem; letter-spacing: normal; padding: .62rem .7rem;
+}
+.onboarding-form .field .custom-select__option.is-active,
+.onboarding-form .field .custom-select__option:hover { background: var(--signal-soft); color: var(--text); }
+.onboarding-form .field .custom-select__option.is-selected { color: var(--signal); }
+:root[data-theme='light'] :is(.page--login, .page--profile, .page--onboarding, .page--careers) {
+  --signal: #006b58; --on-signal: #fff;
+  --signal-soft: #006b581a; --signal-line: #006b5880; --signal-glow: #006b5840;
+}

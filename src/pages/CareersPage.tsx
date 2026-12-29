@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { useAuth } from '@/app/auth/AuthProvider';
 import { Seo } from '@/components/common/Seo';
-import { AuthGate } from '@/components/common/AuthGate';
 import { getMyJobApplications, submitJobApplication } from '@/services/auth';
 
 import { useAsyncData } from '@/hooks/useAsyncData';
@@ -66,6 +67,7 @@ function RoleForm({ role, applied }: { role: Role; applied: boolean }) {
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (busy) return;
     setError(null);
     const fd = new FormData(e.currentTarget);
     if (!fd.get('eligible')) {
@@ -141,12 +143,7 @@ function RoleForm({ role, applied }: { role: Role; applied: boolean }) {
   );
 }
 
-function CareersBoard() {
-  const { data: apps, loading, error, retry } = useAsyncData(getMyJobApplications);
-  const applied = new Set((apps ?? []).map((app: { role?: string }) => app.role));
-  if (loading) return <p role="status">Loading your applications…</p>;
-  if (error) return <div><p className="form-note err" role="alert">{error}</p><button className="navlink" onClick={retry}>Try again</button></div>;
-
+function RoleListings({ body }: { body: (role: Role) => ReactNode }) {
   return (
     <div className="hirecards">
       {ROLES.map((role) => (
@@ -156,17 +153,35 @@ function CareersBoard() {
               <span className="hirecard__role">{role.title}</span>
               <p className="hirecard__desc">{role.desc}</p>
             </div>
-            <span className="hirecard__toggle" aria-hidden="true">
-              +
-            </span>
+            <span className="hirecard__toggle" aria-hidden="true">+</span>
           </summary>
-          <div className="hirecard__body">
-            <RoleForm role={role} applied={applied.has(role.key)} />
-          </div>
+          <div className="hirecard__body">{body(role)}</div>
         </details>
       ))}
     </div>
   );
+}
+
+function CareersBoard() {
+  const { data: apps, loading, error, retry } = useAsyncData(getMyJobApplications);
+  const applied = new Set((apps ?? []).map((app: { role?: string }) => app.role));
+  return (
+    <>
+      {loading && <p className="account-intro" role="status">Loading your applications…</p>}
+      {error && <div className="authnotice account-careers-error"><p className="form-note err" role="alert">{error}</p><button type="button" className="navlink" onClick={retry}>Try again</button></div>}
+      <RoleListings body={(role) => loading || error
+        ? <p className="hirecard__desc">Application forms will be available when your application history is loaded.</p>
+        : <RoleForm role={role} applied={applied.has(role.key)} />} />
+    </>
+  );
+}
+
+function CareersAccess() {
+  const { user, loading } = useAuth();
+  if (user && !loading) return <CareersBoard />;
+  return <RoleListings body={() => loading
+    ? <p role="status">Checking your session…</p>
+    : <div className="hirecard__signed-out"><p>Sign in or create an account to apply for this role.</p><Link className="navlink navlink--cta" to="/login?next=%2Fcareers">Sign in to apply <span aria-hidden="true">↗</span></Link></div>} />;
 }
 
 export default function CareersPage() {
@@ -195,9 +210,7 @@ export default function CareersPage() {
             <span className="chip">UC Berkeley students</span>
             <span className="chip">SF Bay Area</span>
           </div>
-          <AuthGate title="Sign in to apply">
-            <CareersBoard />
-          </AuthGate>
+          <CareersAccess />
         </div>
       </section>
     </div>

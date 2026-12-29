@@ -8,7 +8,9 @@ import { SitePointerGlow } from '@/components/common/SitePointerGlow';
 
 /** Resets scroll position on route change (except when navigating to an anchor). */
 function useScrollRestoration() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  // Repeated clicks on the same anchor must also scroll, without resetting query-only navigation.
+  const anchorKey = hash ? key : '';
   const previousPath = useRef(pathname);
   useEffect(() => {
     if (previousPath.current !== pathname) document.getElementById('main')?.focus({ preventScroll: true });
@@ -27,7 +29,7 @@ function useScrollRestoration() {
     const observer = new MutationObserver(() => { if (scrollToAnchor()) observer.disconnect(); });
     observer.observe(document.getElementById('main') ?? document.body, { childList: true, subtree: true });
     return () => observer.disconnect();
-  }, [pathname, hash]);
+  }, [pathname, hash, anchorKey]);
 }
 
 function RouteFallback() {
