@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Seo } from '@/components/common/Seo';
 import { useAuth } from '@/app/auth/AuthProvider';
+import { BrandMark } from '@/components/layout/BrandMark';
 import '@/styles/marketing.css';
 import '@/styles/marketing-public.css';
 
@@ -39,11 +40,12 @@ export function HomePage() {
         description="Helicyn is building intelligent software to help data centers get more from their AI infrastructure while managing energy and cooling constraints."
         canonicalPath="/" twitterCard jsonLd={organization} />
 
-      <section className="marketing-hero">
+      <section className="marketing-hero marketing-home-hero">
         <div className="marketing-container marketing-hero__inner">
           <div className="marketing-hero__copy">
+            <h1 className="marketing-hero__brand"><BrandMark /><span>Helicyn</span></h1>
             <p className="marketing-kicker">AI data center optimization</p>
-            <h1>More AI.<br /><em>Less wasted energy.</em></h1>
+            <h2 className="marketing-hero__motto">More AI.<br /><em>Less wasted energy.</em></h2>
             <p className="marketing-lead">Helicyn is building software to help data centers get more out of their existing AI infrastructure by coordinating compute, energy, and cooling decisions in one place.</p>
             <div className="marketing-actions">
               <a className="marketing-button primary" href={DEMO_EMAIL}>Request a demo <span aria-hidden="true">↗</span></a>
