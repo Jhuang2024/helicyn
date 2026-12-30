@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Seo } from '@/components/common/Seo';
 
 const tools = [
-  { title: 'Model validation', copy: 'See how V3 predicts workload performance and selects a server in simulated tests.', to: '/model-validation', label: 'View latest results' },
+  { title: 'Model validation', copy: 'See how Axiom 1.5 predicts workload performance and selects a server in simulated tests.', to: '/model-validation', label: 'View latest results' },
   { title: 'Control plane', copy: 'Move simulated workloads between regions and see how power, electricity costs and emissions change.', to: '/control-plane', label: 'Launch simulation' },
   { title: 'Research & technical report', copy: 'Explore the coordination framework, methodology, findings and limitations. Read or download the full research paper.', to: '/research', label: 'Explore research' },
   { title: 'Release notes', copy: 'See product, research and engineering changes over time.', to: '/patch-notes', label: 'View updates' },

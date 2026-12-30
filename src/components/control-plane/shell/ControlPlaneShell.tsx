@@ -248,7 +248,7 @@ export function ControlPlaneShell() {
     <details className="ops-method"><summary>How the simulation works</summary>
       <p>This browser demo uses a two-minute rolling window of synthetic demand, including a simulated background load. It runs at wall-clock speed. The chart compares your decisions with the original placement at the same time.</p>
       <p>When you apply a suggestion, the selected job moves immediately to the eligible site with the lowest hourly cost or emissions. Each new placement leaves at least 10% of the destination’s compute capacity free even as demand fluctuates. Regions with cooling limits cannot receive new jobs. It assumes no transfer delay or migration cost. Changes stay in this browser tab.</p>
-      <p>Facility power equals IT demand times the site’s overhead factor. Hourly cost and emissions use that power and illustrative local rates. The placement rules run independently of our offline model. <Link to="/model-validation">See V3 model validation ↗</Link></p>
+      <p>Facility power equals IT demand times the site’s overhead factor. Hourly cost and emissions use that power and illustrative local rates. The placement rules run independently of our offline model. <Link to="/model-validation">See Axiom 1.5 model validation ↗</Link></p>
     </details>
   </div>;
 }

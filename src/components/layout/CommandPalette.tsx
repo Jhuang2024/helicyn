@@ -21,7 +21,7 @@ const PUBLIC_COMMANDS: Command[] = [
 ];
 const WORKSPACE_COMMANDS: Command[] = [
   { label: 'Workspace', path: '/platform', hint: 'Product and research' },
-  { label: 'Model validation', path: '/model-validation', hint: 'V3 ML capabilities and validation charts' },
+  { label: 'Model validation', path: '/model-validation', hint: 'Axiom 1.5 ML capabilities and validation charts' },
   { label: 'Research & technical report', path: '/research', hint: 'Coordination framework, findings and full paper' },
   { label: 'Technical report', path: '/report', hint: 'Full thesis' },
   { label: 'Release notes', path: '/patch-notes', hint: 'Changelog' },

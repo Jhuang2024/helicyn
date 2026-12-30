@@ -27,7 +27,7 @@ const pillars = [
 const questions = [
   { question: 'Who is Helicyn for?', answer: 'Data center operators, GPU infrastructure providers, and teams managing the growing demands of AI compute.' },
   { question: 'Does Helicyn replace existing infrastructure?', answer: 'No. The aim is to improve decisions using the infrastructure operators already have, while respecting their existing safeguards.' },
-  { question: 'Is Helicyn deployed in production today?', answer: 'No. We trained and tested our V3 model offline using synthetic data. We are seeking pilot partners to test the model on real hardware and measure any savings.' },
+  { question: 'Is Helicyn deployed in production today?', answer: 'No. We trained and tested our Axiom 1.5 model offline using synthetic data. We are seeking pilot partners to test the model on real hardware and measure any savings.' },
   { question: 'Where can I explore the technology?', answer: 'See our model results on this page. Sign in or create an account to explore the interactive product, full research and detailed validation charts.' },
 ];
 
@@ -175,7 +175,7 @@ export function HomePage() {
         <aside className="marketing-stage">
           <h3>Where we are today</h3>
           <div><span className="marketing-stage__dot" /><div><strong>Research & simulation</strong><p>Completed initial coordination research and interactive simulator.</p></div></div>
-          <div><span className="marketing-stage__dot" /><div><strong>V3 workload model</strong><p>Predicts workload electricity use, completion time and peak power to compare placement options.</p></div></div>
+          <div><span className="marketing-stage__dot" /><div><strong>Axiom 1.5 workload model</strong><p>Predicts workload electricity use, completion time and peak power to compare placement options.</p></div></div>
           <div><span className="marketing-stage__dot" /><div><strong>Offline model validation</strong><p>Evaluated predictions on unseen synthetic test configurations and replayed competing job arrivals.</p></div></div>
           <div><span className="marketing-stage__dot next" /><div><strong>Real-hardware pilot · Next milestone</strong><p>Seeking operators to compare recommendations with their actual scheduling policy.</p></div></div>
           <div><span className="marketing-stage__dot next" /><div><strong>Production validation · Planned</strong><p>Future milestone, subject to successful pilot results.</p></div></div>

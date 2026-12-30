@@ -43,12 +43,12 @@ const figures = [
 
 export default function ModelValidationPage() {
   return <div className="page marketing model-validation">
-    <Seo title="Helicyn · V3 model validation" description="Offline model capabilities, synthetic holdout evaluation and scheduling replay." canonicalPath="/model-validation" noindex openGraph={false} />
+    <Seo title="Helicyn · Axiom 1.5 model validation" description="Offline model capabilities, synthetic holdout evaluation and scheduling replay." canonicalPath="/model-validation" noindex openGraph={false} />
     <section className="marketing-container marketing-section marketing-workspace model-validation__hero">
       <Link className="model-validation__back" to="/platform">← Workspace</Link>
       <p className="marketing-kicker">Research update · December 29, 2026</p>
       <h1>From simulation to trained models.</h1>
-      <p className="marketing-lead">V3 predicts how much a workload will cost and how long it will take on different servers. It recommends a server that meets the operator’s requirements.</p>
+      <p className="marketing-lead">Helicyn Axiom 1.5 predicts how much a workload will cost and how long it will take on different servers. It recommends a server that meets the operator’s requirements.</p>
       <div className="model-validation__notice"><strong>Evidence status: synthetic validation only.</strong> The training, calibration, holdout and replay data are synthetic. No real-hardware accuracy, GPU performance or customer savings have been established.</div>
       <dl className="model-validation__samples">
         <div><dt>Training observations</dt><dd>1,152</dd></div>
@@ -58,14 +58,14 @@ export default function ModelValidationPage() {
     </section>
     <section className="marketing-container marketing-section">
       <p className="marketing-kicker">Current capabilities</p>
-      <h2>What V3 can do</h2>
+      <h2>What Axiom 1.5 can do</h2>
       <div className="model-validation__capabilities">
         {capabilities.map(capability => <article key={capability.title}><h3>{capability.title}</h3><p>{capability.copy}</p></article>)}
       </div>
-      <p className="model-validation__note">The trained model feeds a deterministic placement algorithm. V3 runs offline. It does not control live infrastructure, distribute jobs across servers, optimize cooling or account for changing external loads. The Control Plane simulates workload placement using separate rules.</p>
+      <p className="model-validation__note">The trained model feeds a deterministic placement algorithm. Axiom 1.5 runs offline. It does not control live infrastructure, distribute jobs across servers, optimize cooling or account for changing external loads. The Control Plane simulates workload placement using separate rules.</p>
     </section>
     <section className="marketing-container marketing-section">
-      <p className="marketing-kicker">V3 evaluation</p>
+      <p className="marketing-kicker">Axiom 1.5 evaluation</p>
       <h2>Validation results</h2>
       <p className="model-validation__note">The three held-out mean absolute percentage errors below compare learned predictions with the same synthetic test outcomes. Lower is better.</p>
       <dl className="model-validation__metrics">
@@ -82,7 +82,7 @@ export default function ModelValidationPage() {
           <figcaption><p>{figure.takeaway}</p><a href={figure.src} target="_blank" rel="noreferrer">View full-size chart ↗</a></figcaption>
         </figure>)}
       </div>
-      <p className="model-validation__note">Source: Helicyn V3 synthetic validation report and portable-model held-out inference, December 2026. The four figures retain their original values.</p>
+      <p className="model-validation__note">Source: Helicyn Axiom 1.5 synthetic validation report and portable-model held-out inference, December 2026. The four figures retain their original values.</p>
     </section>
     <section className="marketing-container marketing-section">
       <p className="marketing-kicker">Next milestone</p>
