@@ -4,11 +4,8 @@ import { Seo } from '@/components/common/Seo';
 const tools = [
   { title: 'Model validation', copy: 'Explore our trained V3 placement prototype, held-out prediction accuracy, uncertainty evaluation and scheduling replay.', to: '/model-validation', label: 'View latest results' },
   { title: 'Control plane', copy: 'Explore scenarios, simulated infrastructure, recommendations and operator decisions.', to: '/control-plane', label: 'Launch simulation' },
-  { title: 'Technical overview', copy: 'See the full coordination architecture, system signals and product concept.', to: '/technical-overview', label: 'Explore architecture' },
-  { title: 'Research', copy: 'Review methodology, assumptions, comparative findings and limitations.', to: '/research', label: 'View research' },
-  { title: 'Technical report', copy: 'Read the full thesis, figures and evaluation, or download the PDF.', to: '/report', label: 'Read report' },
+  { title: 'Research & technical report', copy: 'Explore the coordination framework, methodology, findings and limitations. Read or download the full research paper.', to: '/research', label: 'Explore research' },
   { title: 'Release notes', copy: 'See product, research and engineering changes over time.', to: '/patch-notes', label: 'View updates' },
-  { title: 'Founding partner details', copy: 'Review the proposed partner benefits, engagement stages, and pricing approach.', to: '/partner-details', label: 'View program details' },
   { title: 'Partner portal', copy: 'Manage your founding partner application and account.', to: '/partner-portal', label: 'Open portal' },
 ];
 

@@ -21,13 +21,11 @@ const PUBLIC_COMMANDS: Command[] = [
 ];
 const WORKSPACE_COMMANDS: Command[] = [
   { label: 'Workspace', path: '/platform', hint: 'Product and research' },
-  { label: 'Technical overview', path: '/technical-overview', hint: 'Architecture' },
   { label: 'Model validation', path: '/model-validation', hint: 'V3 ML capabilities and validation charts' },
-  { label: 'Research', path: '/research', hint: 'Thesis summary' },
+  { label: 'Research & technical report', path: '/research', hint: 'Coordination framework, findings and full paper' },
   { label: 'Technical report', path: '/report', hint: 'Full thesis' },
   { label: 'Release notes', path: '/patch-notes', hint: 'Changelog' },
   { label: 'Control plane', path: '/control-plane', hint: 'Simulation' },
-  { label: 'Founding partner details', path: '/partner-details', hint: 'Program and proposed terms' },
   { label: 'Partner portal', path: '/partner-portal', hint: 'Application' },
   { label: 'Profile', path: '/profile', hint: 'Account' },
 ];

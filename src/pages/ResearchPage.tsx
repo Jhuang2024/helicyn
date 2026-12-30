@@ -8,7 +8,7 @@ export default function ResearchPage() {
   return (
     <div className="page page--research">
       <Seo
-        title="Helicyn · Research"
+        title="Helicyn · Research & technical report"
         description="Read Helicyn's published thesis on machine learning as a coordination layer for AI data center energy: methodology, simulator results, and figures."
         noindex
         canonicalPath="/research"

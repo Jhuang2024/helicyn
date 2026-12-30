@@ -34,9 +34,8 @@ const INTEREST_LABELS: Record<string, string> = {
 };
 
 const RESOURCES = [
-  { to: '/technical-overview', name: 'Technical overview', copy: 'Architecture and coordination approach.' },
-  { to: '/research', name: 'Thesis summary', copy: 'Research methodology and findings.' },
-  { to: '/report', name: 'Technical report', copy: 'Read the complete research report.' },
+  { to: '/model-validation', name: 'Model validation', copy: 'Latest trained prototype and evaluation.' },
+  { to: '/research', name: 'Research & technical report', copy: 'Coordination framework, findings and the complete paper.' },
   { to: '/control-plane', name: 'Control Plane demo', copy: 'Explore the interactive simulation.' },
   { to: '/patch-notes', name: 'Release notes', copy: 'Follow product and engineering updates.' },
 ];

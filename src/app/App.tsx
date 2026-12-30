@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { HomePage } from '@/pages/HomePage';
 import { PlatformGate } from '@/components/common/PlatformGate';
@@ -9,7 +9,6 @@ import { PlatformGate } from '@/components/common/PlatformGate';
 // simulation bundle.
 const PartnerDetailsPage = lazy(() => import('@/pages/PartnerDetailsPage'));
 const PlatformPage = lazy(() => import('@/pages/PlatformPage'));
-const TechnicalOverviewPage = lazy(() => import('@/pages/TechnicalOverviewPage'));
 const ModelValidationPage = lazy(() => import('@/pages/ModelValidationPage'));
 const ResearchPage = lazy(() => import('@/pages/ResearchPage'));
 const ReportPage = lazy(() => import('@/pages/ReportPage'));
@@ -32,7 +31,7 @@ export function App() {
         <Route index element={<HomePage />} />
         <Route path="platform" element={<PlatformGate><PlatformPage /></PlatformGate>} />
         <Route path="partner-details" element={<PlatformGate><PartnerDetailsPage /></PlatformGate>} />
-        <Route path="technical-overview" element={<PlatformGate><TechnicalOverviewPage /></PlatformGate>} />
+        <Route path="technical-overview" element={<Navigate to="/research" replace />} />
         <Route path="model-validation" element={<PlatformGate><ModelValidationPage /></PlatformGate>} />
         <Route path="research" element={<PlatformGate><ResearchPage /></PlatformGate>} />
         <Route path="report" element={<PlatformGate><ReportPage /></PlatformGate>} />
