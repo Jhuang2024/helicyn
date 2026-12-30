@@ -15,7 +15,7 @@ export default function PartnersPage() {
             <a className="marketing-button primary" href={DEMO_EMAIL}>Discuss a pilot <span aria-hidden="true">↗</span></a>
             <Link className="marketing-button secondary" to="/onboarding">Apply as a founding partner <span aria-hidden="true">↗</span></Link>
           </div>
-          <p className="marketing-qualifier"><span /> Simulation-backed prototype · Pilot scope agreed with each partner</p>
+          <p className="marketing-qualifier"><span /> We agree on the scope of each pilot with the operator.</p>
         </div>
         <div className="marketing-hero__visual marketing-partner-visual">
           <img className="marketing-hero__photo" src="/images/gpu-infrastructure.jpg" alt="Compute equipment inside AI infrastructure" fetchPriority="high" />

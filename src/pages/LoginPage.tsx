@@ -102,7 +102,7 @@ export default function LoginPage() {
               <div><span className="authpage__signal" />Product workspace</div>
               <div><span className="authpage__signal" />Technical research</div>
             </div>
-            <p className="authpage__foot mono">Pre-commercial prototype · Authorized access only</p>
+            <p className="authpage__foot mono">Helicyn workspace · Authorized access only</p>
           </div>
 
           <div className="authform">

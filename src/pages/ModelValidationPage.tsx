@@ -48,7 +48,7 @@ export default function ModelValidationPage() {
       <Link className="model-validation__back" to="/platform">← Workspace</Link>
       <p className="marketing-kicker">Research update · December 29, 2026</p>
       <h1>From simulation to trained models.</h1>
-      <p className="marketing-lead">V3 is an end-to-end offline prototype for predicting the cost and performance of a workload on different servers, and selecting a placement within operator-defined constraints.</p>
+      <p className="marketing-lead">V3 predicts how much a workload will cost and how long it will take on different servers. It recommends a server that meets the operator’s requirements.</p>
       <div className="model-validation__notice"><strong>Evidence status: synthetic validation only.</strong> The training, calibration, holdout and replay data are synthetic. No real-hardware accuracy, GPU performance or customer savings have been established.</div>
       <dl className="model-validation__samples">
         <div><dt>Training observations</dt><dd>1,152</dd></div>
@@ -58,11 +58,11 @@ export default function ModelValidationPage() {
     </section>
     <section className="marketing-container marketing-section">
       <p className="marketing-kicker">Current capabilities</p>
-      <h2>What the prototype can do</h2>
+      <h2>What V3 can do</h2>
       <div className="model-validation__capabilities">
         {capabilities.map(capability => <article key={capability.title}><h3>{capability.title}</h3><p>{capability.copy}</p></article>)}
       </div>
-      <p className="model-validation__note">The trained model feeds a deterministic placement algorithm. Live infrastructure control, distributed multi-server jobs, cooling optimization and changing external loads are not implemented in this V3 prototype. The separate Control Plane remains a simulation of the broader coordination concept.</p>
+      <p className="model-validation__note">The trained model feeds a deterministic placement algorithm. V3 runs offline. It does not control live infrastructure, distribute jobs across servers, optimize cooling or account for changing external loads. The Control Plane simulates workload placement using separate rules.</p>
     </section>
     <section className="marketing-container marketing-section">
       <p className="marketing-kicker">V3 evaluation</p>

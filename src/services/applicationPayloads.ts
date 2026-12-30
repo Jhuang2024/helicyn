@@ -30,7 +30,7 @@ export function jobApplicationPayload(fields: Record<string, unknown>) {
   };
 }
 export function partnerApplicationPayload(fields: Record<string, unknown>) {
-  if (fields.consent_precommercial !== true) throw new Error('Please confirm the pre-commercial acknowledgement.');
+  if (fields.consent_precommercial !== true) throw new Error('Please confirm your understanding of the pilot application.');
   return {
     company_name: text(fields, 'company_name', true), name: text(fields, 'name', true), email: email(fields),
     website: url(fields, 'website'), linkedin: url(fields, 'linkedin'),

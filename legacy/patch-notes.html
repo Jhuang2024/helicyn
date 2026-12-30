@@ -66,11 +66,10 @@
   <div class="wrap">
     <span class="eyebrow" data-reveal style="--i:0" data-decrypt>Patch notes</span>
     <h1 data-reveal="mask" style="--i:1">What's shipped on Helicyn.</h1>
-    <p data-reveal style="--i:2">Product updates, design changes, fixes, and notes from the team building Helicyn. This is a pre-commercial research preview.</p>
+    <p data-reveal style="--i:2">Product updates, design changes, fixes, and notes from the team building Helicyn.</p>
     <div class="pagehead__meta" data-reveal style="--i:2">
       <span class="chip"><span class="d" aria-hidden="true"></span>Changelog</span>
       <span class="chip">Build v1.0.1 · 2026.07</span>
-      <span class="chip">Research preview</span>
     </div>
   </div>
 </section>
@@ -97,10 +96,21 @@
           <span class="patchtag">Product</span><span class="patchtag">Fixes</span>
           <span class="pbadge pbadge--signal">Latest</span>
         </div>
+        <h3 class="patchcard__title">Company and pilot program information · v1.5.2</h3>
+        <ul class="patchcard__body">
+          <li>Updated company descriptions across the site and clarified how operators can apply for a pilot.</li>
+          <li>Explained which results come from offline model tests and which come from the Control Plane simulation.</li>
+        </ul>
+      </article>
+      <article class="patchcard pglow-ring" data-reveal data-tag="Product">
+        <div class="patchcard__meta">
+          <time class="mono patchcard__date" datetime="2026-12-30">December 30, 2026</time>
+          <span class="patchtag">Product</span><span class="patchtag">Fixes</span>
+        </div>
         <h3 class="patchcard__title">Updated Terms and Conditions · v1.5.1</h3>
         <ul class="patchcard__body">
-          <li>Updated the <a href="/terms">Terms and Conditions</a> to explain the trained V3 prototype, its synthetic test results and the separate Control Plane simulation.</li>
-          <li>Clarified how pilot applications work and aligned the sign-in and application wording with the current prototype.</li>
+          <li>Updated the <a href="/terms">Terms and Conditions</a> to explain the trained V3 model, its synthetic test results and the separate Control Plane simulation.</li>
+          <li>Clarified how pilot applications work and aligned the sign-in and application wording with the pilot program.</li>
         </ul>
       </article>
       <article class="patchcard pglow-ring" data-reveal data-tag="Product">
@@ -133,9 +143,9 @@
           <time class="mono patchcard__date" datetime="2026-12-30">December 30, 2026</time>
           <span class="patchtag">Research</span><span class="patchtag">Design</span>
         </div>
-        <h3 class="patchcard__title">Public prototype progress and performance · v1.4.5</h3>
+        <h3 class="patchcard__title">Public model results and performance · v1.4.5</h3>
         <ul class="patchcard__body">
-          <li>Added a plain-language prototype progress section near the top of the homepage, with accessible comparative charts and a link from the investor section.</li>
+          <li>Added a plain-language model performance section near the top of the homepage, with accessible comparative charts and a link from the investor section.</li>
           <li>Summarized the V3 synthetic scheduling replay in electricity cost per on-time job, on-time completions and queue time, alongside prediction accuracy within 10% of the synthetic test values.</li>
           <li>Kept detailed technical validation in the signed-in workspace. Public results distinguish synthetic evaluation from real-hardware accuracy or customer savings.</li>
         </ul>
@@ -172,9 +182,9 @@
           <time class="mono patchcard__date" datetime="2026-12-29">December 29, 2026</time>
           <span class="patchtag">Research</span><span class="patchtag">Product</span>
         </div>
-        <h3 class="patchcard__title">V3 ML prototype and validation results · v1.4.2</h3>
+        <h3 class="patchcard__title">V3 model and validation results · v1.4.2</h3>
         <ul class="patchcard__body">
-          <li>Published a dedicated model validation page in the signed-in workspace describing the trained offline prediction and constraint-aware placement prototype.</li>
+          <li>Published a dedicated model validation page in the signed-in workspace describing the trained offline model and its placement rules.</li>
           <li>Added four original validation figures covering prediction error, predicted versus synthetic test values, uncertainty coverage, and multi-job scheduling replay.</li>
           <li>Updated the public roadmap to reflect training and synthetic evaluation completed, with a controlled real-hardware comparison as the next milestone.</li>
           <li>Separated the new ML results from the earlier coordination simulator. Synthetic results do not establish real-world model accuracy or customer savings.</li>
@@ -206,7 +216,7 @@
         <ul class="patchcard__body">
           <li><strong>Public homepage.</strong> Redesigned the introduction to Helicyn around the business problem, our proposed solution, and the opportunities for investors and pilot partners.</li>
           <li><strong>Visual refresh.</strong> Introduced a midnight and mint palette, refined typography, responsive infrastructure imagery, and accessible light and dark themes while retaining existing interactive effects.</li>
-          <li><strong>Pilot program and investor access.</strong> Added clearer paths to discuss a pilot, contact the founders, and learn about prototype progress without overstating production readiness.</li>
+          <li><strong>Pilot program and investor access.</strong> Added clearer paths to discuss a pilot, contact the founders, and review model progress without overstating production readiness.</li>
           <li><strong>Technical workspace.</strong> Moved the detailed research, interactive Control Plane, technical report, and release notes behind account access. Report downloads now require a verified Supabase session.</li>
           <li><strong>Navigation fixes.</strong> Improved mobile menu dismissal, refined the Investors section scroll position, and unified navigation hover and active state underlines. Removed em dashes from website copy.</li>
           <li><strong>Account services.</strong> The existing Supabase project must be active for live sign-in, account creation, and application submission.</li>
@@ -487,7 +497,7 @@
         <ul class="patchcard__body">
           <li>Helicyn's public website is live: homepage, research/thesis overview, and founding partner program pages.</li>
           <li>Set up the initial static site infrastructure, favicon and metadata, and analytics.</li>
-          <li>This is a pre-commercial research preview; nothing on the site represents a shipped production platform yet.</li>
+          <li>This release demonstrated workload placement in simulation without connecting to live infrastructure.</li>
         </ul>
       </article>
 
@@ -529,7 +539,7 @@
     </div>
     <div class="footer__base">
       <span class="mono">© 2026 Helicyn · All rights reserved</span>
-      <span class="statusband__item"><span class="statusdot" aria-hidden="true"></span><span class="mono">Research preview · Build v1.0.1</span></span>
+      <span class="statusband__item"><span class="statusdot" aria-hidden="true"></span><span class="mono">Helicyn · Build v1.0.1</span></span>
       <span class="mono">v1.0.1 / build 2026.07.10</span>
     </div>
   </div>

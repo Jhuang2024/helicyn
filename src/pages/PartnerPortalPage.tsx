@@ -34,7 +34,7 @@ const INTEREST_LABELS: Record<string, string> = {
 };
 
 const RESOURCES = [
-  { to: '/model-validation', name: 'Model validation', copy: 'Latest trained prototype and evaluation.' },
+  { to: '/model-validation', name: 'Model validation', copy: 'V3 model capabilities and test results.' },
   { to: '/research', name: 'Research & technical report', copy: 'Coordination framework, findings and the complete paper.' },
   { to: '/control-plane', name: 'Control Plane demo', copy: 'Explore the interactive simulation.' },
   { to: '/patch-notes', name: 'Release notes', copy: 'Follow product and engineering updates.' },
@@ -166,7 +166,7 @@ function Portal() {
         <section className="portalcard partner-dashboard__stages" aria-labelledby="portal-stages-heading">
           <h2 id="portal-stages-heading">Product stages</h2>
           <ol>
-            <li className="is-current"><strong>Research preview</strong><p>Current pre-commercial stage</p></li>
+            <li className="is-current"><strong>Pilot program</strong><p>Accepting applications from operators</p></li>
             <li><strong>Platform launch</strong><p>Planned subscription model</p></li>
             <li><strong>Verified savings</strong><p>Planned performance-based pricing</p></li>
           </ol>

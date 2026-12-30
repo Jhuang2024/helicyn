@@ -14,7 +14,7 @@ const organization = {
   name: 'Helicyn',
   url: 'https://helicyn.com/',
   logo: 'https://helicyn.com/favicon-180.png',
-  description: 'Helicyn is building intelligent software for more efficient AI data center operations.',
+  description: 'Helicyn is a software company that helps data center operators decide where to run AI workloads based on electricity costs, available computing capacity and cooling limits.',
   sameAs: ['https://www.linkedin.com/company/helicyn/'],
 };
 
@@ -27,8 +27,8 @@ const pillars = [
 const questions = [
   { question: 'Who is Helicyn for?', answer: 'Data center operators, GPU infrastructure providers, and teams managing the growing demands of AI compute.' },
   { question: 'Does Helicyn replace existing infrastructure?', answer: 'No. The aim is to improve decisions using the infrastructure operators already have, while respecting their existing safeguards.' },
-  { question: 'Is Helicyn deployed in production today?', answer: 'We have trained and evaluated an offline machine learning prototype on synthetic data. We are seeking pilot partners to evaluate it on real hardware. We have not established production savings.' },
-  { question: 'Where can I explore the technology?', answer: 'See our prototype results on this page. Sign in or create an account to explore the interactive product, full research and detailed validation charts.' },
+  { question: 'Is Helicyn deployed in production today?', answer: 'No. We trained and tested our V3 model offline using synthetic data. We are seeking pilot partners to test the model on real hardware and measure any savings.' },
+  { question: 'Where can I explore the technology?', answer: 'See our model results on this page. Sign in or create an account to explore the interactive product, full research and detailed validation charts.' },
 ];
 
 export function HomePage() {
@@ -46,12 +46,12 @@ export function HomePage() {
             <h1 className="marketing-hero__brand"><BrandMark /><span>Helicyn</span></h1>
             <p className="marketing-kicker">AI data center optimization</p>
             <h2 className="marketing-hero__motto">More AI.<br /><em>Less wasted energy.</em></h2>
-            <p className="marketing-lead">Helicyn is building software to help data centers get more out of their existing AI infrastructure by coordinating compute, energy, and cooling decisions in one place.</p>
+            <p className="marketing-lead">Helicyn builds software to help data centers run AI workloads more efficiently on existing hardware while managing electricity costs and cooling limits.</p>
             <div className="marketing-actions">
               <a className="marketing-button primary" href={DEMO_EMAIL}>Request a demo <span aria-hidden="true">↗</span></a>
               <Link className="marketing-button secondary" to="/#solution">Discover Helicyn <span aria-hidden="true">↓</span></Link>
             </div>
-            <p className="marketing-qualifier"><span /> Trained ML prototype · Seeking pilot partners</p>
+            <p className="marketing-qualifier"><span /> Seeking pilot partners</p>
           </div>
           <div className="marketing-hero__visual">
             <img className="marketing-hero__photo" src="/images/server-aisle.webp" alt="Rows of server racks inside a data center" fetchPriority="high" />
@@ -67,7 +67,7 @@ export function HomePage() {
       <section className="marketing-container marketing-section" id="progress" aria-labelledby="progress-heading">
         <div className="marketing-section-heading">
           <div>
-            <p className="marketing-kicker">Prototype progress</p>
+            <p className="marketing-kicker">Model performance</p>
             <h2 id="progress-heading">What Helicyn can do today.</h2>
           </div>
           <p>Our trained model estimates how much electricity, time and peak power a job needs on different servers. It recommends the least expensive eligible option within the predicted operating limits.</p>
@@ -112,7 +112,7 @@ export function HomePage() {
         </div>
 
         <div className="marketing-evidence-bottom">
-          <div><strong>What comes next</strong><p>Compare Helicyn with an operator’s existing scheduling policy on real servers. These results establish prototype progress, not real-world accuracy or verified customer savings.</p></div>
+          <div><strong>What comes next</strong><p>Compare Helicyn with an operator’s existing scheduling policy on real servers. The simulation cannot establish accuracy on real hardware or savings for customers.</p></div>
           <Link className="marketing-button secondary" to={user ? '/model-validation' : '/login?next=%2Fmodel-validation'}>Detailed validation <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
@@ -169,13 +169,13 @@ export function HomePage() {
           <p>We're building at the intersection of AI compute, energy, and data center operations. Speak directly with our founding team about the opportunity, product roadmap, and pilot strategy.</p>
           <div className="marketing-actions">
             <a className="marketing-button primary" href={INVESTOR_EMAIL}>Contact the founders <span aria-hidden="true">↗</span></a>
-            <Link className="marketing-button secondary" to="/#progress">View prototype results <span aria-hidden="true">↑</span></Link>
+            <Link className="marketing-button secondary" to="/#progress">View model results <span aria-hidden="true">↑</span></Link>
           </div>
         </div>
         <aside className="marketing-stage">
           <h3>Where we are today</h3>
           <div><span className="marketing-stage__dot" /><div><strong>Research & simulation</strong><p>Completed initial coordination research and interactive simulator.</p></div></div>
-          <div><span className="marketing-stage__dot" /><div><strong>Trained ML prototype</strong><p>Predicts workload electricity use, completion time and peak power to compare placement options.</p></div></div>
+          <div><span className="marketing-stage__dot" /><div><strong>V3 workload model</strong><p>Predicts workload electricity use, completion time and peak power to compare placement options.</p></div></div>
           <div><span className="marketing-stage__dot" /><div><strong>Offline model validation</strong><p>Evaluated predictions on unseen synthetic test configurations and replayed competing job arrivals.</p></div></div>
           <div><span className="marketing-stage__dot next" /><div><strong>Real-hardware pilot · Next milestone</strong><p>Seeking operators to compare recommendations with their actual scheduling policy.</p></div></div>
           <div><span className="marketing-stage__dot next" /><div><strong>Production validation · Planned</strong><p>Future milestone, subject to successful pilot results.</p></div></div>

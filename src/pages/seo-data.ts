@@ -29,7 +29,7 @@ export const HOME_JSONLD = {
           name: 'What is Helicyn?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Helicyn is a coordination layer for AI infrastructure: a research-backed simulation and control-plane prototype that coordinates compute placement, power availability, cooling capacity, and carbon-aware scheduling across a fleet of data centers, instead of optimizing each system in isolation.',
+            text: 'Helicyn is a software company that helps data center operators decide where to run AI workloads based on electricity costs, available computing capacity and cooling limits.',
           },
         },
         {

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { BrandMark } from './BrandMark';
 import { RevealOnScroll } from '@/components/common/RevealOnScroll';
 import { useAuth } from '@/app/auth/AuthProvider';
-import { FOOTER_BUILD_LABEL, RESEARCH_PREVIEW_LABEL } from '@/app/version';
+import { FOOTER_BUILD_LABEL } from '@/app/version';
 
 /** Assemble the contact address at runtime (anti-scrape, matches the original). */
 function emailHref(): string {
@@ -53,7 +53,7 @@ export function Footer() {
           <span className="mono">© 2026 Helicyn · All rights reserved</span>
           <span className="statusband__item">
             <span className="statusdot" aria-hidden="true" />
-            <span className="mono">{user ? RESEARCH_PREVIEW_LABEL : 'Research-backed prototype'}</span>
+            <span className="mono">Accepting pilot applications</span>
           </span>
           {user && <span className="mono">{FOOTER_BUILD_LABEL}</span>}
         </div>

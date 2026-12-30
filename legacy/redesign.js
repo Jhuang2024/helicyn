@@ -27,7 +27,7 @@
   /* ---- 2 · footer: compact system-status block -------------
      Injected on every page so the ten footers stay in sync.
      Content mirrors labels already in the static footer
-     (research preview build string): no new claims. */
+     (site build string). */
   (function footerSys() {
     var base = $('.footer__base');
     if (!base || $('.footer__sys')) return;
@@ -37,7 +37,7 @@
       '<span class="sysmark" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none">' +
       '<circle class="ring" cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1" opacity="0.85"></circle>' +
       '<circle class="dot" cx="9" cy="9" r="2" fill="currentColor"></circle></svg></span>' +
-      '<span class="sysitem"><span class="k">Status</span><span class="v">Research preview</span></span>' +
+      '<span class="sysitem"><span class="k">Status</span><span class="v">Pilot applications open</span></span>' +
       '<span class="sysitem"><span class="k">Build</span><span class="v">v1.0.1 &middot; 2026.07</span></span>' +
       '<span class="sysitem"><span class="k">Clock</span><span class="v" data-clock>00:00:00 UTC</span></span>';
     base.parentNode.insertBefore(sys, base);

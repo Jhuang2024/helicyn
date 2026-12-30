@@ -11,7 +11,7 @@ test('public homepage explains the product and offers clear paths for pilots and
   await expect(page.getByRole('link', { name: 'Contact the founders' })).toHaveAttribute('href', /investor/);
   const question = page.getByText('Is Helicyn deployed in production today?', { exact: true });
   await question.click();
-  await expect(page.getByText(/Our current prototype is simulation-backed/)).toBeVisible();
+  await expect(page.getByText(/We trained and tested our V3 model offline using synthetic data/)).toBeVisible();
   await page.getByRole('link', { name: 'Explore the pilot program' }).click();
   await expect(page.getByRole('heading', { name: 'How a pilot would work' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Apply as a founding partner' })).toHaveAttribute('href', '/onboarding');
