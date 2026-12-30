@@ -32,7 +32,7 @@ export function App() {
         <Route path="platform" element={<PlatformGate><PlatformPage /></PlatformGate>} />
         <Route path="partner-details" element={<PlatformGate><PartnerDetailsPage /></PlatformGate>} />
         <Route path="technical-overview" element={<Navigate to="/research" replace />} />
-        <Route path="model-validation" element={<PlatformGate><ModelValidationPage /></PlatformGate>} />
+        <Route path="model-validation" element={<ModelValidationPage />} />
         <Route path="research" element={<PlatformGate><ResearchPage /></PlatformGate>} />
         <Route path="report" element={<PlatformGate><ReportPage /></PlatformGate>} />
         <Route path="patch-notes" element={<PlatformGate><PatchNotesPage /></PlatformGate>} />

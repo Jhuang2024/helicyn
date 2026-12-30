@@ -28,7 +28,7 @@ const questions = [
   { question: 'Who is Helicyn for?', answer: 'Data center operators, GPU infrastructure providers, and teams managing the growing demands of AI compute.' },
   { question: 'Does Helicyn replace existing infrastructure?', answer: 'No. The aim is to improve decisions using the infrastructure operators already have, while respecting their existing safeguards.' },
   { question: 'Is Helicyn deployed in production today?', answer: 'No. We trained and tested our Axiom 1.5 model offline using synthetic data. We are seeking pilot partners to test the model on real hardware and measure any savings.' },
-  { question: 'Where can I explore the technology?', answer: 'See our model results on this page. Sign in or create an account to explore the interactive product, full research and detailed validation charts.' },
+  { question: 'Where can I explore the technology?', answer: 'View Axiom 1.5 results and detailed validation charts without an account. Sign in to explore the interactive product and full technical research.' },
 ];
 
 export function HomePage() {
@@ -113,7 +113,7 @@ export function HomePage() {
 
         <div className="marketing-evidence-bottom">
           <div><strong>What comes next</strong><p>Compare Helicyn with an operator’s existing scheduling policy on real servers. The simulation cannot establish accuracy on real hardware or savings for customers.</p></div>
-          <Link className="marketing-button secondary" to={user ? '/model-validation' : '/login?next=%2Fmodel-validation'}>Detailed validation <span aria-hidden="true">↗</span></Link>
+          <Link className="marketing-button secondary" to="/model-validation">Detailed validation <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
 
@@ -179,7 +179,7 @@ export function HomePage() {
           <div><span className="marketing-stage__dot" /><div><strong>Offline model validation</strong><p>Evaluated predictions on unseen synthetic test configurations and replayed competing job arrivals.</p></div></div>
           <div><span className="marketing-stage__dot next" /><div><strong>Real-hardware pilot · Next milestone</strong><p>Seeking operators to compare recommendations with their actual scheduling policy.</p></div></div>
           <div><span className="marketing-stage__dot next" /><div><strong>Production validation · Planned</strong><p>Future milestone, subject to successful pilot results.</p></div></div>
-          <Link className="marketing-stage__link" to={user ? '/model-validation' : '/login?next=%2Fmodel-validation'}>View model progress and validation charts <span aria-hidden="true">↗</span></Link>
+          <Link className="marketing-stage__link" to="/model-validation">View model progress and validation charts <span aria-hidden="true">↗</span></Link>
         </aside>
       </section>
 

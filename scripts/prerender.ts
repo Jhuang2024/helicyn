@@ -20,6 +20,7 @@ const PORT = 4199;
 const ROUTES: { path: string; title: string }[] = [
   { path: '/', title: 'Make AI infrastructure more efficient' },
   { path: '/partners', title: 'Pilot program' },
+  { path: '/model-validation', title: 'Axiom 1.5 model validation' },
   { path: '/terms', title: 'Terms and Conditions' },
 ];
 const REQUIRED = process.env.REQUIRE_PRERENDER === '1';

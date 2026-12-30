@@ -31,6 +31,7 @@ export function Footer() {
             <Link to="/#solution">Solution</Link>
             <Link to="/partners">Pilot program</Link>
             <Link to="/#investors">Investors</Link>
+            <Link to="/model-validation">Axiom 1.5 validation</Link>
             <Link to="/careers">Careers</Link>
             <Link to={user ? '/platform' : '/login?next=%2Fplatform'}>{user ? 'Workspace' : 'Product access'}</Link>
           </RevealOnScroll>

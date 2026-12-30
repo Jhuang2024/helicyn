@@ -43,9 +43,9 @@ const figures = [
 
 export default function ModelValidationPage() {
   return <div className="page marketing model-validation">
-    <Seo title="Helicyn · Axiom 1.5 model validation" description="Offline model capabilities, synthetic holdout evaluation and scheduling replay." canonicalPath="/model-validation" noindex openGraph={false} />
+    <Seo title="Helicyn · Axiom 1.5 model validation" description="Public Axiom 1.5 synthetic validation results, prediction error, uncertainty calibration and scheduling replay." canonicalPath="/model-validation" ogType="article" twitterCard />
     <section className="marketing-container marketing-section marketing-workspace model-validation__hero">
-      <Link className="model-validation__back" to="/platform">← Workspace</Link>
+      <Link className="model-validation__back" to="/">← Helicyn home</Link>
       <p className="marketing-kicker">Research update · December 29, 2026</p>
       <h1>From simulation to trained models.</h1>
       <p className="marketing-lead">Helicyn Axiom 1.5 predicts how much a workload will cost and how long it will take on different servers. It recommends a server that meets the operator’s requirements.</p>
@@ -90,7 +90,7 @@ export default function ModelValidationPage() {
       <p className="marketing-lead">The next step is a controlled comparison on two different servers running an equivalent repeatable workload, using measured runtime, incremental electricity and peak power. We will compare against the operator's current scheduling policy, with no production access required for the initial evaluation.</p>
       <div className="marketing-actions">
         <Link className="marketing-button primary" to="/partners">Explore a pilot ↗</Link>
-        <Link className="marketing-button secondary" to="/research">Read earlier coordination research</Link>
+        <Link className="marketing-button secondary" to="/research">Access technical research (sign in)</Link>
       </div>
     </section>
   </div>;

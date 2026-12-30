@@ -15,13 +15,13 @@ const PUBLIC_COMMANDS: Command[] = [
   { label: 'Solution', path: '/#solution', hint: 'What Helicyn does' },
   { label: 'Pilot program', path: '/partners', hint: 'Partner with us' },
   { label: 'Investors', path: '/#investors', hint: 'Talk to the founders' },
+  { label: 'Model validation', path: '/model-validation', hint: 'Axiom 1.5 capabilities and public validation charts' },
   { label: 'Careers', path: '/careers', hint: 'Join the team' },
   { label: 'Product access', path: '/login?next=%2Fplatform', hint: 'Sign in or create an account' },
   { label: 'Terms and Conditions', path: '/terms', hint: 'Legal' },
 ];
 const WORKSPACE_COMMANDS: Command[] = [
   { label: 'Workspace', path: '/platform', hint: 'Product and research' },
-  { label: 'Model validation', path: '/model-validation', hint: 'Axiom 1.5 ML capabilities and validation charts' },
   { label: 'Research & technical report', path: '/research', hint: 'Coordination framework, findings and full paper' },
   { label: 'Technical report', path: '/report', hint: 'Full thesis' },
   { label: 'Release notes', path: '/patch-notes', hint: 'Changelog' },

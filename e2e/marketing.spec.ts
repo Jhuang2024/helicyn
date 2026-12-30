@@ -33,3 +33,17 @@ test('public marketing fits mobile and respects existing theme and access contro
   await page.getByRole('link', { name: 'Sign in or create an account' }).click();
   await expect(page).toHaveURL(/\/login\?next=%2Fplatform/);
 });
+
+
+test('Axiom 1.5 validation is public while the Control Plane remains gated', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => performance.getEntriesByName('helicyn:nav-ready').length > 0);
+  await page.getByRole('link', { name: 'Detailed validation' }).click();
+  await expect(page).toHaveURL(/\/model-validation\/?$/);
+  await expect(page.getByRole('heading', { name: 'What Axiom 1.5 can do' })).toBeVisible();
+  await expect(page.locator('.model-validation__figures img')).toHaveCount(4);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Validation results' })).toBeVisible();
+  await page.goto('/control-plane');
+  await expect(page.getByRole('heading', { name: 'Sign in to continue.' })).toBeVisible();
+});
