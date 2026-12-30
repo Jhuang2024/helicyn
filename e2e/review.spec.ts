@@ -56,13 +56,13 @@ test('search handles empty results and traps keyboard focus', async ({ page }) =
 test('scenario selector supports arrow keys and Enter', async ({ page }) => {
   await authenticate(page);
   await page.goto('/control-plane');
-  const button = page.getByRole('button', { name: 'Operating scenario' });
-  await button.focus();
-  await button.press('ArrowDown');
-  await expect(page.getByRole('listbox', { name: 'Operating scenario' })).toBeVisible();
-  await page.keyboard.press('Enter');
-  await expect(button).toBeFocused();
-  await expect(button).toContainText('Training Surge');
+  const scenario = page.getByRole('combobox', { name: 'Operating scenario' });
+  await scenario.focus();
+  await scenario.press('ArrowDown');
+  await scenario.press('Enter');
+  await expect(scenario).toBeFocused();
+  await expect(scenario).toHaveValue('surge');
+  await expect(page.locator('.ops-regions')).toContainText('High load');
 });
 
 test('patch notes show the release in each applicable category', async ({ page }) => {
@@ -110,9 +110,7 @@ test('shared motion runs across routes and inside the workspace', async ({ page 
   await page.goto('/partners');
   await expect(page.getByRole('heading', { name: 'How a pilot would work' })).toBeVisible();
   await page.goto('/control-plane');
-  const nav = page.getByRole('navigation', { name: 'Control Plane views' });
-  await nav.getByRole('button', { name: 'Workloads', exact: true }).click();
-  await expect(page.locator('.cps-view--workloads')).toHaveAttribute('data-scene-entrance', '');
+  await expect(page.locator('.ops')).toBeVisible();
   await page.getByRole('link', { name: 'Helicyn home' }).first().click();
   await expect(page.locator('.site-motion-tunnel')).toBeAttached();
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -120,7 +118,7 @@ test('shared motion runs across routes and inside the workspace', async ({ page 
   await expect(page.locator('main > .page')).toHaveCSS('animation-name', 'none');
 });
 
-test('supporting pages reveal imagery and the demo acknowledges view clicks', async ({ page }) => {
+test('supporting pages reveal imagery and the chart follows the selected metric', async ({ page }) => {
   await authenticate(page);
   await page.goto('/partners');
   await expect(page.getByRole('heading', { name: 'How a pilot would work' })).toBeVisible();
@@ -129,11 +127,10 @@ test('supporting pages reveal imagery and the demo acknowledges view clicks', as
   await figure.scrollIntoViewIfNeeded();
   await expect.poll(() => figure.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await page.goto('/control-plane');
-  const nav = page.getByRole('navigation', { name: 'Control Plane views' });
-  const workloads = nav.getByRole('button', { name: 'Workloads', exact: true });
-  await workloads.click();
-  await expect(workloads).toHaveAttribute('aria-current', 'page');
-  await expect(page).toHaveURL(/view=workloads/);
+  const metric = page.getByRole('button', { name: /Compute load/ });
+  await metric.click();
+  await expect(metric).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('region', { name: 'Compute load history' })).toBeVisible();
 });
 
 test('server preserves legacy redirects and rejects missing assets', async ({ request }) => {
@@ -156,7 +153,7 @@ test.describe('public prerender', () => {
 });
 
 
-test('timeline seeks forward after midnight and pause preserves activity', async ({ page }) => {
+test('the dashboard ignores old paused clocks and has no playback controls', async ({ page }) => {
   await authenticate(page);
   const sim = createInitialSimulationState();
   sim.clock.seconds = 90000;
@@ -165,19 +162,17 @@ test('timeline seeks forward after midnight and pause preserves activity', async
     localStorage.setItem('helicyn.control-plane', JSON.stringify({ state: { sim: snapshot }, version: 3 }));
   }, sim);
   await page.goto('/control-plane');
-  await page.locator('.cps-stream__toggle').click();
-  const count = await page.locator('.cps-event__title').count();
-  await page.waitForTimeout(8500);
-  await expect(page.locator('.cps-event__title')).toHaveCount(count);
-  await page.getByRole('slider', { name: 'Timeline position (forward seek only)' }).press('End');
-  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('helicyn.control-plane')!).state.sim.clock.seconds)).toBe(172800);
+  const clock = page.locator('.ops-source time');
+  await expect(clock).toBeVisible();
+  const initial = await clock.innerText();
+  await expect(clock).not.toHaveText(initial);
+  await expect(page.locator('.ops').getByRole('slider')).toHaveCount(0);
 });
 
-test('invalid snapshot is rejected without replacing the active scenario', async ({ page }) => {
+test('invalid saved decisions fall back to a clean run', async ({ page }) => {
   await authenticate(page);
+  await page.addInitScript(() => sessionStorage.setItem('helicyn.routing.session.v1', '{"scenario":"bad"}'));
   await page.goto('/control-plane');
-  await page.getByRole('button', { name: 'More controls' }).click();
-  await page.getByLabel('Import simulation snapshot').setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{"schemaVersion":3,"controls":{},"clock":{"seconds":"invalid"}}') });
-  await expect(page.getByRole('status').filter({ hasText: 'Invalid snapshot file' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Operating scenario' })).toContainText('Normal Operations');
+  await expect(page.getByRole('combobox', { name: 'Operating scenario' })).toHaveValue('normal');
+  await expect(page.getByRole('button', { name: 'Reset', exact: true })).toBeDisabled();
 });

@@ -3,7 +3,7 @@ import { Seo } from '@/components/common/Seo';
 
 const tools = [
   { title: 'Model validation', copy: 'Explore our trained V3 placement prototype, held-out prediction accuracy, uncertainty evaluation and scheduling replay.', to: '/model-validation', label: 'View latest results' },
-  { title: 'Control plane', copy: 'Explore scenarios, simulated infrastructure, recommendations and operator decisions.', to: '/control-plane', label: 'Launch simulation' },
+  { title: 'Control plane', copy: 'Move simulated workloads between regions and see how power, electricity costs and emissions change.', to: '/control-plane', label: 'Launch simulation' },
   { title: 'Research & technical report', copy: 'Explore the coordination framework, methodology, findings and limitations. Read or download the full research paper.', to: '/research', label: 'Explore research' },
   { title: 'Release notes', copy: 'See product, research and engineering changes over time.', to: '/patch-notes', label: 'View updates' },
   { title: 'Partner portal', copy: 'Manage your founding partner application and account.', to: '/partner-portal', label: 'Open portal' },

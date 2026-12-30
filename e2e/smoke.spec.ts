@@ -108,72 +108,48 @@ test('pointer backdrop exists on report and follows the pointer', async ({ page 
   expect(x.trim().length).toBeGreaterThan(0);
 });
 
-test('control plane: app shell renders and scenario switch updates every module', async ({ page }) => {
+test('control plane: scenario and region scope update the same dashboard', async ({ page }) => {
   const errors = trackConsole(page);
   await authenticate(page);
   await page.goto('/control-plane');
-  await expect(page.getByRole('heading', { name: 'Helicyn Control Plane' })).toBeVisible();
-  // Shell regions: control bar, view nav, canvas, details panel (on demand), activity log.
-  await expect(page.locator('.cps-bar')).toBeVisible();
-  await expect(page.getByRole('navigation', { name: 'Control Plane views' })).toBeVisible();
-  await expect(page.locator('.cps-canvas')).toBeVisible();
-  await page.locator('.cps-inspectorbtn').click();
-  await expect(page.locator('.cps-inspector')).toBeVisible();
-  await expect(page.locator('.cps-stream')).toBeVisible();
-
-  // The default scenario alert (Overview pulse).
-  await expect(page.locator('.cp-alert').first()).toContainText('All systems normal');
-
-  // Switch scenario → alert, inspector trace, and event stream all update.
-  await page.getByRole('button', { name: 'Operating scenario' }).click();
-  await page.getByRole('option', { name: /Cooling Constraint/ }).click();
-  await expect(page.locator('.cp-alert').first()).toContainText('Cooling constraint');
-  await expect(page.locator('.cp-trace__action')).toContainText('ACTION #233');
-  // The switch is recorded exactly once in the activity log (expand it first).
-  await page.locator('.cps-stream__toggle').click();
-  await expect(page.locator('.cps-event__title', { hasText: 'Scenario loaded' })).toHaveCount(1);
+  await expect(page.getByRole('heading', { name: 'Control plane', exact: true })).toBeVisible();
+  await page.getByRole('combobox', { name: 'Operating scenario' }).selectOption('cooling');
+  await page.locator('.ops-region').filter({ hasText: 'Cooling limit' }).click();
+  await expect(page.locator('.ops-scope')).toContainText('Asia Pacific');
+  await expect(page.locator('button.ops-row')).toHaveCount(1);
+  await expect(page.locator('.ops-review')).toContainText('Recsys Retrain');
+  await page.getByRole('button', { name: /Show all regions/ }).click();
+  await expect(page.locator('button.ops-row')).toHaveCount(8);
   expect(errors).toEqual([]);
 });
 
-test('control plane: approve → simulate flows through queue and verification', async ({ page }) => {
+test('control plane: apply, refresh and undo a suggested move', async ({ page }) => {
   const errors = trackConsole(page);
   await authenticate(page);
-  await page.goto('/control-plane?view=recommendations');
-  const firstRec = page.locator('.cp-rec').first();
-  await firstRec.getByRole('button', { name: 'Approve in simulation' }).click();
-  // Approval propagates to the shared status pill and the activity log.
-  await expect(page.locator('.cps-status')).toContainText('Action staged');
-  await page.locator('.cps-stream__toggle').click();
-  await expect(page.locator('.cps-event__title', { hasText: 'Operator approved' })).toHaveCount(1);
-  await page.locator('.cps-stream__toggle').click();
-  await firstRec.getByRole('button', { name: 'Simulate' }).click();
-
-  // Same state, different view: switching views never resets the simulation.
-  await page.getByRole('navigation', { name: 'Control Plane views' }).getByRole('button', { name: 'Results' }).click();
-  await expect(page.locator('.cp-verify__body')).toBeVisible();
-  await expect(page.locator('.cp-verify__status').first()).toContainText('Verified in simulation');
-  await expect(page.locator('.cp-queue__col').nth(1)).not.toContainText('No actions approved yet');
+  await page.goto('/control-plane');
+  await page.getByRole('button', { name: /suggestions/ }).click();
+  await page.getByRole('button', { name: 'Apply in simulation' }).click();
+  await expect(page.locator('.ops-log')).toContainText('US West → US Central');
+  await expect(page.locator('.ops-stats')).toContainText('vs. original');
+  await expect(page.locator('.ops-legend')).toContainText('Original placement');
+  await page.reload();
+  await expect(page.locator('button.ops-row').first()).toContainText('Moved');
+  await page.getByRole('button', { name: 'Undo last decision' }).click();
+  await expect(page.locator('.ops-log')).toContainText('Undone');
+  await expect(page.locator('button.ops-row').first()).toContainText('US West');
+  await expect(page.locator('.ops-stats')).not.toContainText('vs. original');
   expect(errors).toEqual([]);
 });
 
-test('control plane: selecting a region synchronizes the inspector', async ({ page }) => {
-  await authenticate(page);
-  await page.goto('/control-plane?view=regions');
-  await page.locator('.cp-region').first().click();
-  await expect(page.locator('.cps-inspector')).toContainText('OREGON');
-  await expect(page.locator('.cps-inspector')).toContainText('Available capacity');
-});
-
-test('control plane: changing a control recomputes metrics', async ({ page }) => {
+test('control plane: switching goals changes the proposed destination', async ({ page }) => {
   await authenticate(page);
   await page.goto('/control-plane');
-  const energy = page.locator('.cp-metric').first().locator('.cp-metric__value');
-  const before = await energy.textContent();
-  const nav = page.getByRole('navigation', { name: 'Control Plane views' });
-  await nav.getByRole('button', { name: 'Actions' }).click();
-  await page.getByRole('button', { name: 'Aggressive' }).click();
-  await nav.getByRole('button', { name: 'Overview' }).click();
-  await expect(energy).not.toHaveText(before ?? '');
+  await expect(page.locator('.ops-route')).toContainText('US Central');
+  await page.getByLabel('Optimize for').selectOption('carbon');
+  await expect(page.locator('.ops-route')).toContainText('EU West');
+  await page.getByRole('button', { name: 'Keep here' }).click();
+  await expect(page.locator('.ops-log')).toContainText('Kept in US West');
+  await expect(page.locator('.ops-stats')).not.toContainText('vs. original');
 });
 
 test('mobile: control plane has no horizontal overflow', async ({ page }) => {
