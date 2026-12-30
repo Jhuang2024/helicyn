@@ -28,7 +28,7 @@ const questions = [
   { question: 'Who is Helicyn for?', answer: 'Data center operators, GPU infrastructure providers, and teams managing the growing demands of AI compute.' },
   { question: 'Does Helicyn replace existing infrastructure?', answer: 'No. The aim is to improve decisions using the infrastructure operators already have, while respecting their existing safeguards.' },
   { question: 'Is Helicyn deployed in production today?', answer: 'We have trained and evaluated an offline machine learning prototype on synthetic data. We are seeking pilot partners to evaluate it on real hardware. We have not established production savings.' },
-  { question: 'Where can I explore the technology?', answer: 'Sign in or create an account to enter the Helicyn workspace, including our interactive product and research.' },
+  { question: 'Where can I explore the technology?', answer: 'See our prototype results on this page. Sign in or create an account to explore the interactive product, full research and detailed validation charts.' },
 ];
 
 export function HomePage() {
@@ -61,6 +61,59 @@ export function HomePage() {
               <div className="marketing-visual-tags"><span>Compute</span><span>Energy</span><span>Cooling</span></div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="marketing-container marketing-section" id="progress" aria-labelledby="progress-heading">
+        <div className="marketing-section-heading">
+          <div>
+            <p className="marketing-kicker">Prototype progress</p>
+            <h2 id="progress-heading">What Helicyn can do today.</h2>
+          </div>
+          <p>Our trained model estimates how much electricity, time and peak power a job needs on different servers. It recommends the least expensive eligible option within the predicted operating limits.</p>
+        </div>
+        <div className="marketing-evidence-status"><span aria-hidden="true" /> <strong>Model trained and tested in simulation.</strong> Next: validation on real hardware.</div>
+
+        <div className="marketing-evidence-grid">
+          <article className="marketing-evidence-card marketing-evidence-card--cost">
+            <p className="marketing-evidence-card__label">Scheduling results · 12 simulated jobs</p>
+            <h3 className="marketing-evidence-headline"><strong>8.3%</strong> lower electricity cost per job finished on time</h3>
+            <div className="marketing-cost-comparison" role="group" aria-label="Electricity cost per on-time job: fastest eligible policy, 2.28 cents; Helicyn, 2.09 cents.">
+              <div className="marketing-cost-row">
+                <div><span>Fastest eligible server</span><strong>2.28¢</strong></div>
+                <span className="marketing-evidence-track" aria-hidden="true"><span className="marketing-evidence-fill baseline" style={{ width: '100%' }} /></span>
+              </div>
+              <div className="marketing-cost-row">
+                <div><span>Helicyn</span><strong>2.09¢</strong></div>
+                <span className="marketing-evidence-track" aria-hidden="true"><span className="marketing-evidence-fill" style={{ width: '91.67%' }} /></span>
+              </div>
+            </div>
+            <div className="marketing-evidence-results">
+              <div><strong>10/12</strong><span>Jobs finished on time</span><small>vs. 9/12 with fastest eligible</small></div>
+              <div><strong>3.5 min</strong><span>Average queue time</span><small>vs. 7.5 min with fastest eligible</small></div>
+            </div>
+            <p className="marketing-evidence-caption">Cost includes electricity for all attempted jobs, divided by the number completed on time. Queue averages are among placed jobs. Total electricity was slightly higher (1.046 vs. 1.027 kWh), and the completed job mix differed.</p>
+          </article>
+
+          <article className="marketing-evidence-card marketing-evidence-card--predictions">
+            <p className="marketing-evidence-card__label">Prediction results · 288 unseen synthetic test cases</p>
+            <h3>How close are our estimates?</h3>
+            <p className="marketing-evidence-intro">Share of estimates within 10% of the synthetic test value. Higher is better.</p>
+            <div className="marketing-prediction-chart" role="group" aria-label="Share of model estimates within 10 percent of test values: energy 85 percent, time 89 percent, peak power 98 percent, rounded.">
+              {[{ label: 'Electricity consumption', value: 84.7 }, { label: 'Job completion time', value: 88.9 }, { label: 'Peak electricity demand', value: 98.3 }].map(metric =>
+                <div className="marketing-prediction-row" key={metric.label}>
+                  <div><span>{metric.label}</span><strong>{Math.round(metric.value)}%</strong></div>
+                  <span className="marketing-evidence-track" aria-hidden="true"><span className="marketing-evidence-fill" style={{ width: metric.value + '%' }} /></span>
+                </div>
+              )}
+            </div>
+            <p className="marketing-evidence-caption">Results are rounded to whole percentages. The model was evaluated on synthetic configurations it had not seen in training.</p>
+          </article>
+        </div>
+
+        <div className="marketing-evidence-bottom">
+          <div><strong>What comes next</strong><p>Compare Helicyn with an operator’s existing scheduling policy on real servers. These results establish prototype progress, not real-world accuracy or verified customer savings.</p></div>
+          <Link className="marketing-button secondary" to={user ? '/model-validation' : '/login?next=%2Fmodel-validation'}>Detailed validation <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
 
@@ -114,7 +167,10 @@ export function HomePage() {
           <p className="marketing-kicker">For investors</p>
           <h2>The next era of AI needs smarter infrastructure.</h2>
           <p>We're building at the intersection of AI compute, energy, and data center operations. Speak directly with our founding team about the opportunity, product roadmap, and pilot strategy.</p>
-          <a className="marketing-button primary" href={INVESTOR_EMAIL}>Contact the founders <span aria-hidden="true">↗</span></a>
+          <div className="marketing-actions">
+            <a className="marketing-button primary" href={INVESTOR_EMAIL}>Contact the founders <span aria-hidden="true">↗</span></a>
+            <Link className="marketing-button secondary" to="/#progress">View prototype results <span aria-hidden="true">↑</span></Link>
+          </div>
         </div>
         <aside className="marketing-stage">
           <h3>Where we are today</h3>
