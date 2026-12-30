@@ -126,6 +126,13 @@
 .marketing-stage > div:last-child { padding-bottom: 0; }
 .marketing-stage__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--m-accent); margin-top: 7px; }
 .marketing-stage__dot.next { background: transparent; border: 1px solid var(--m-muted); }
+@keyframes marketing-stage-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .18; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marketing-stage__dot.current { animation: marketing-stage-blink 1.6s ease-in-out infinite; }
+}
 .marketing-stage strong { color: var(--m-text); font-size: .98rem; }
 .marketing-public .marketing-stage p:not(.marketing-kicker) { font-size: .89rem; margin-top: 5px; line-height: 1.55; }
 .marketing-faq { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(24px, 5vw, 64px); }

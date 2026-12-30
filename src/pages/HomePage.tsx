@@ -177,7 +177,7 @@ export function HomePage() {
           <div><span className="marketing-stage__dot" /><div><strong>Research & simulation</strong><p>Completed initial coordination research and interactive simulator.</p></div></div>
           <div><span className="marketing-stage__dot" /><div><strong>Axiom 1.5 workload model</strong><p>Predicts workload electricity use, completion time and peak power to compare placement options.</p></div></div>
           <div><span className="marketing-stage__dot" /><div><strong>Offline model validation</strong><p>Evaluated predictions on unseen synthetic test configurations and replayed competing job arrivals.</p></div></div>
-          <div><span className="marketing-stage__dot next" /><div><strong>Real-hardware pilot · Next milestone</strong><p>Seeking operators to compare recommendations with their actual scheduling policy.</p></div></div>
+          <div><span className="marketing-stage__dot current" aria-hidden="true" /><div><strong>Real-hardware pilot · Current</strong><p>Seeking operators to compare recommendations with their actual scheduling policy.</p></div></div>
           <div><span className="marketing-stage__dot next" /><div><strong>Production validation · Planned</strong><p>Future milestone, subject to successful pilot results.</p></div></div>
           <Link className="marketing-stage__link" to="/model-validation">View model progress and validation charts <span aria-hidden="true">↗</span></Link>
         </aside>
