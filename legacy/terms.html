@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a0a0c" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>Helicyn · Terms and Conditions</title>
-<meta name="description" content="Terms and Conditions for creating a Helicyn account and using the Helicyn website during its pre-commercial research preview." />
+<meta name="description" content="Terms for using Helicyn’s website and workspace, including model validation results, the Control Plane simulation and pilot applications." />
 <meta name="robots" content="noindex" />
 <link rel="canonical" href="https://helicyn.com/terms" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -60,7 +60,7 @@
   <div class="wrap">
     <span class="eyebrow" data-reveal style="--i:0" data-decrypt>Legal</span>
     <h1 data-reveal="mask" style="--i:1">Terms and Conditions</h1>
-    <p data-reveal style="--i:2">Last updated July 3, 2026. These terms cover creating a Helicyn account and using this website. Helicyn is a pre-commercial research preview; these terms will be revised as the product and business model develop.</p>
+    <p data-reveal style="--i:2">Last updated <time datetime="2026-12-30">December 30, 2026</time>. These terms cover your use of Helicyn’s website, accounts and workspace, including model results, the Control Plane simulation and pilot applications.</p>
   </div>
 </section>
 
@@ -68,8 +68,8 @@
   <div class="wrap">
     <div class="centerwrap">
       <div class="authnotice authnotice--info" style="margin-bottom:2.4rem;">
-        <span class="authnotice__title">Draft, not final legal advice</span>
-        <p>This is a working draft written for a pre-commercial research preview, not a substitute for review by a qualified lawyer. It will be replaced with counsel-reviewed terms before any commercial launch.</p>
+        <span class="authnotice__title">Draft terms</span>
+        <p>Helicyn is developing a pre-commercial prototype. These terms are a working draft. We will replace them with terms reviewed by legal counsel before any commercial launch.</p>
       </div>
 
       <hr class="psep psep--fade" />
@@ -81,23 +81,28 @@
         </details>
 
         <details class="paccordion" data-reveal open>
-          <summary class="paccordion__summary">2. What Helicyn is today<svg class="paccordion__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
-          <div class="paccordion__body">Helicyn is a pre-commercial research preview: a public website, a research thesis and simulator, an interactive Control Plane demo, and a founding partner program. It is not a live production system managing any real data center, and nothing on this site should be read as a guarantee of specific savings, performance, or delivery timelines.</div>
+          <summary class="paccordion__summary">2. Model results and the Control Plane<svg class="paccordion__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+          <div class="paccordion__body">
+            <p><strong>Workload placement.</strong> Helicyn has trained and tested an offline prototype called V3. It estimates how much electricity a job will use, how long it will take and how much power it will draw at its peak. V3 compares eligible servers by estimated electricity cost and can decline to recommend a server if none meets the job’s requirements.</p>
+            <p><strong>Model results.</strong> We trained and evaluated V3 using synthetic data. The workspace reports how V3 performed on examples held out of training and how scheduling policies compared in simulated runs. These tests do not establish performance on physical hardware or savings at a customer facility.</p>
+            <p><strong>Control Plane.</strong> The dashboard uses its own placement rules and simulated demand. It runs independently of V3. Applying or undoing a move changes only the simulation in your browser. The dashboard receives no live data from a facility and cannot move real workloads or control equipment.</p>
+            <p>The website also provides research materials and access to our pilot program. We do not guarantee specific savings, performance or delivery dates.</p>
+          </div>
         </details>
 
         <details class="paccordion" data-reveal open>
           <summary class="paccordion__summary">3. Accounts<svg class="paccordion__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
-          <div class="paccordion__body">You must provide accurate information when creating an account (including your name and, if given, your job title) and keep your login credentials confidential. You're responsible for activity under your account. Account authentication is handled by Supabase Auth; Helicyn does not see or store your password.</div>
+          <div class="paccordion__body">You must provide accurate information when creating an account (including your name and, if given, your job title) and keep your login credentials confidential. You're responsible for activity under your account. Supabase Auth handles account authentication. Helicyn does not see or store your password.</div>
         </details>
 
         <details class="paccordion" data-reveal open>
           <summary class="paccordion__summary">4. Acceptable use<svg class="paccordion__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
-          <div class="paccordion__body">You agree not to misuse the site or the Control Plane demo: no attempting to access another user's account or application data, no interfering with normal operation of the site, and no reverse engineering or scraping beyond what's needed for ordinary, individual use of the site.</div>
+          <div class="paccordion__body">You agree not to misuse the site or the Control Plane simulation. You may not attempt to access another user’s account or application data, interfere with normal site operations, or reverse engineer or scrape the site beyond what is needed for ordinary, individual use.</div>
         </details>
 
         <details class="paccordion" data-reveal open>
-          <summary class="paccordion__summary">5. Founding partner applications<svg class="paccordion__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
-          <div class="paccordion__body">Submitting a founding partner application is an expression of interest, not a binding contract or a guarantee of acceptance. Founding partner benefits, pricing, and the staged business model described on this site are proposed and subject to change before commercial launch.</div>
+          <summary class="paccordion__summary">5. Pilot and founding partner applications<svg class="paccordion__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+          <div class="paccordion__body">A founding partner application expresses interest in a pilot. It does not create a binding contract or guarantee acceptance. Helicyn and each participating partner agree on the scope of their pilot separately. Proposed benefits, pricing and commercial arrangements may change before launch.</div>
         </details>
 
         <details class="paccordion" data-reveal open>
@@ -112,12 +117,12 @@
 
         <details class="paccordion" data-reveal open>
           <summary class="paccordion__summary">8. No warranty<svg class="paccordion__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
-          <div class="paccordion__body">The site, the Control Plane demo, and the founding partner program are provided "as is," as a research preview, without warranties of any kind, express or implied, including fitness for a particular purpose or non-infringement.</div>
+          <div class="paccordion__body">Helicyn provides the website, including the workspace, model results, Control Plane simulation and founding partner program, “as is” without warranties of any kind, express or implied, including fitness for a particular purpose or non-infringement.</div>
         </details>
 
         <details class="paccordion" data-reveal open>
           <summary class="paccordion__summary">9. Limitation of liability<svg class="paccordion__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
-          <div class="paccordion__body">To the fullest extent permitted by law, Helicyn is not liable for indirect, incidental, or consequential damages arising from your use of the site or an account, including any reliance on illustrative or simulated figures shown in the Control Plane demo or research materials.</div>
+          <div class="paccordion__body">To the fullest extent permitted by law, Helicyn is not liable for indirect, incidental, or consequential damages arising from your use of the site or an account, including any reliance on illustrative or simulated figures in model evaluations, the Control Plane or research materials.</div>
         </details>
 
         <details class="paccordion" data-reveal open>
@@ -173,7 +178,7 @@
     </div>
     <div class="footer__base">
       <span class="mono">© 2026 Helicyn · All rights reserved</span>
-      <span class="statusband__item"><span class="statusdot" aria-hidden="true"></span><span class="mono">Research preview · Build v1.0.1</span></span>
+      <span class="statusband__item"><span class="statusdot" aria-hidden="true"></span><span class="mono">Pre-commercial prototype · Build v1.0.1</span></span>
       <span class="mono">v1.0.1 / build 2026.07.10</span>
     </div>
   </div>

@@ -69,7 +69,7 @@ function OnboardingForm() {
     setError(null);
     const fd = new FormData(e.currentTarget);
     if (!fd.get('consent_precommercial')) {
-      setError('Please confirm you understand Helicyn is a pre-commercial research project.');
+      setError('Please confirm that you understand Helicyn is a pre-commercial prototype.');
       return;
     }
     const payload = {
@@ -220,7 +220,7 @@ function OnboardingForm() {
           <label className="field--check">
             <input type="checkbox" name="consent_precommercial" required />
             <span>
-              I understand Helicyn is currently a pre-commercial research/prototype project. *
+              I understand that Helicyn is a pre-commercial prototype. *
             </span>
           </label>
         </fieldset>
