@@ -52,7 +52,7 @@ export function Footer() {
         </div>
 
         <div className="footer__base">
-          <span className="mono">© 2026 Helicyn · All rights reserved</span>
+          <span className="mono">© 2027 Helicyn · All rights reserved</span>
           <span className="statusband__item">
             <span className="statusdot" aria-hidden="true" />
             <span className="mono">Accepting pilot applications</span>

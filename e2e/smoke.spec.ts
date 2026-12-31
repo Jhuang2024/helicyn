@@ -29,7 +29,7 @@ test('homepage renders with nav, headings, and footer', async ({ page }) => {
   // Key homepage headings are present (content parity).
   await expect(page.getByRole('heading', { name: 'More AI. Less wasted energy.' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Explore the pilot program' })).toBeVisible();
-  await expect(page.locator('footer.footer')).toContainText('© 2026 Helicyn');
+  await expect(page.locator('footer.footer')).toContainText('© 2027 Helicyn');
   expect(errors).toEqual([]);
 });
 

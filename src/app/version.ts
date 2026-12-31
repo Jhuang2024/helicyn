@@ -8,7 +8,7 @@
 
 export const VERSION = '1.5.3';
 /** Build date in the site's YYYY.MM.DD convention. */
-export const BUILD_DATE = '2026.12.31';
+export const BUILD_DATE = '2027.01.01';
 /** Short build label (YYYY.MM) used in compact status strips. */
 export const BUILD_SHORT = BUILD_DATE.slice(0, 7);
 
@@ -22,7 +22,7 @@ export const STATUS_BUILD_LABEL = `${VERSION_LABEL} · ${BUILD_SHORT}`;
 /** Keep ported page labels current; never apply this to historical patch notes. */
 export function syncVersionStrings(html: string): string {
   return html
-    .replace(/v(?:1\.0\.1|1\.1\.0) · 2026\.07/g, STATUS_BUILD_LABEL)
-    .replace(/build 2026\.07\.(?:10|11|13)/g, `build ${BUILD_DATE}`)
-    .replace(/Build v(?:1\.0\.1|1\.1\.0)/g, `Build ${VERSION_LABEL}`);
+    .replace(/v\d+\.\d+\.\d+ · \d{4}\.\d{2}/g, STATUS_BUILD_LABEL)
+    .replace(/build \d{4}\.\d{2}\.\d{2}/g, `build ${BUILD_DATE}`)
+    .replace(/Build v\d+\.\d+\.\d+/g, `Build ${VERSION_LABEL}`);
 }
