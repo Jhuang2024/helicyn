@@ -13,7 +13,7 @@ type Founder = {
 
 const founders: Founder[] = [
   { name: 'Jerry Huang', role: 'Founder & CEO', portrait: '/images/team/jerry-huang.webp', linkedin: 'https://www.linkedin.com/in/jerryhuang08/' },
-  { name: 'Guannan Du', role: 'Co-founder' },
+  { name: 'Guannan Du', role: 'Co-founder', portrait: '/images/team/guannan-du.webp', linkedin: 'https://www.linkedin.com/in/guannan-du-5a7a45305' },
   { name: 'Xingrui Chen', role: 'Co-founder', portrait: '/images/team/xingrui-chen.webp', linkedin: 'https://www.linkedin.com/in/xingruichen2' },
   { name: 'Sangyun Shin', role: 'Co-founder', portrait: '/images/team/sangyun-shin.webp' },
 ];
@@ -40,7 +40,7 @@ export default function AboutPage() {
           <h1 id="about-heading">About Helicyn.</h1>
         </div>
         <div className="marketing-prose about-intro__copy">
-          <p>Helicyn started in 2026 with research into how compute, power and cooling could be managed together rather than in isolation.</p>
+          <p>Helicyn started in May 2026 with research into how compute, power and cooling could be managed together rather than in isolation.</p>
           <p>That work developed into a company focused on bringing intelligent optimization to AI infrastructure. Today, our founding team is advancing the Axiom model and working toward validation with data center operators.</p>
         </div>
       </section>
