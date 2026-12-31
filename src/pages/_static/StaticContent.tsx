@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { enhanceStaticContent } from './enhanceStaticContent';
+import { localizeHtml } from '@/app/i18n/locale';
 
 /** Extract the inner HTML of the <main> element from a full legacy page. */
 export function extractMain(html: string): string {
@@ -27,20 +28,21 @@ export function StaticContent({ html, className }: StaticContentProps) {
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const reduce = usePrefersReducedMotion();
+  const localized = useMemo(() => localizeHtml(html), [html]);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const cleanup = enhanceStaticContent(el, { navigate, reduce });
     return cleanup;
-  }, [navigate, reduce, html]);
+  }, [navigate, reduce, localized]);
 
   return (
     <div
       ref={ref}
       className={['static-content', className].filter(Boolean).join(' ')}
       // Content is our own trusted, build-time legacy markup: not user input.
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={{ __html: localized }}
     />
   );
 }

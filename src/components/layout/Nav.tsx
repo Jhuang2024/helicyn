@@ -5,6 +5,7 @@ import { CommandPalette } from './CommandPalette';
 import { useTheme } from '@/app/theme/ThemeProvider';
 import { useAuth } from '@/app/auth/AuthProvider';
 import { signOut } from '@/services/auth';
+import { isChinese, switchLocale } from '@/app/i18n/locale';
 
 const LINKS = [
   { to: '/#solution', label: 'Solution' },
@@ -146,6 +147,13 @@ export function Nav() {
           <svg className="themetoggle__icon themetoggle__moon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
           </svg>
+        </button>
+
+        <button type="button" className="navcmdk navlang" onClick={switchLocale}
+          aria-label={isChinese ? 'Switch website to English' : '切换至简体中文'}
+          title={isChinese ? 'English' : '简体中文'} lang={isChinese ? 'en' : 'zh-CN'}>
+          <span className="navlang__globe" aria-hidden="true">◎</span>
+          <span>{isChinese ? 'EN' : '中文'}</span>
         </button>
 
         {LINKS.map((l) => (

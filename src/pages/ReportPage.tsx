@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Seo } from '@/components/common/Seo';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { enhanceStaticContent } from './_static/enhanceStaticContent';
+import { isChinese } from '@/app/i18n/locale';
 import { fetchProtectedReport } from '@/services/protectedReport';
 
 export default function ReportPage() {
@@ -45,7 +46,8 @@ export default function ReportPage() {
   return <div className="page page--report">
     <Seo title="Helicyn · Technical report" canonicalPath="/report" noindex openGraph={false} />
     <div className="wrap" id="download" style={{ paddingBlock: '2rem' }}>
-      <button type="button" className="marketing-button primary" onClick={download} disabled={downloading}>{downloading ? 'Downloading…' : 'Download PDF ↓'}</button>
+      <button type="button" className="marketing-button primary" onClick={download} disabled={downloading}>{downloading ? 'Downloading…' : isChinese ? '下载英文 PDF ↓' : 'Download PDF ↓'}</button>
+      {isChinese && <p lang="zh-CN">中文版报告已完成翻译，但暂未发布至工作区。以下为英文原版。</p>}
       {downloadError && <p role="alert">{downloadError}</p>}
     </div>
     {!html && !error && <div className="route-fallback" role="status" aria-live="polite"><span className="route-fallback__spinner" aria-hidden="true" /><span className="mono">Loading report…</span></div>}

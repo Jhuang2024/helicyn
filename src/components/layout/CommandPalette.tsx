@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { useAuth } from '@/app/auth/AuthProvider';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
+import { translate } from '@/app/i18n/locale';
 
 interface Command {
   label: string;
@@ -49,7 +50,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     const q = query.trim().toLowerCase();
     const commands = user ? [...WORKSPACE_COMMANDS, ...PUBLIC_COMMANDS.filter(c => !c.path.startsWith("/login"))] : PUBLIC_COMMANDS;
     if (!q) return commands;
-    return commands.filter((c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
+    return commands.filter((c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q) || translate(c.label).toLowerCase().includes(q) || translate(c.hint).toLowerCase().includes(q));
   }, [query, user]);
 
   useEffect(() => {

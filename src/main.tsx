@@ -6,11 +6,12 @@ import { App } from '@/app/App';
 import { ThemeProvider } from '@/app/theme/ThemeProvider';
 import { AuthProvider } from '@/app/auth/AuthProvider';
 import '@/styles/global.css';
+import { initializeLocale, isChinese } from '@/app/i18n/locale';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Root element #root not found');
 
-createRoot(container).render(
+function render() { createRoot(container!).render(
   <StrictMode>
     <HelmetProvider>
       <ThemeProvider>
@@ -23,3 +24,9 @@ createRoot(container).render(
     </HelmetProvider>
   </StrictMode>,
 );
+}
+if (isChinese) void initializeLocale().then(render).catch((error: unknown) => {
+  console.error('Unable to load the Chinese edition', error);
+  render();
+});
+else render();

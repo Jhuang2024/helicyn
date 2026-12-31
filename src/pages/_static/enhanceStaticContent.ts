@@ -16,6 +16,7 @@
 import { enhanceHomeMotion } from './enhanceHomeMotion';
 import { enhanceImageWipes } from './enhanceImageWipes';
 import { enhanceResearchFindings } from './enhanceResearchFindings';
+import { translate } from '@/app/i18n/locale';
 
 type NavigateFn = (path: string) => void;
 
@@ -288,15 +289,15 @@ export function enhanceStaticContent(root: HTMLElement, options: EnhanceOptions)
       const d = ARCH_DATA[id];
       if (!d) return;
       if (idxEl) idxEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(ARCH_ORDER.length).padStart(2, '0')}`;
-      if (tagEl) tagEl.textContent = d.tag;
+      if (tagEl) tagEl.textContent = translate(d.tag);
       if (textEl) {
         window.clearTimeout(swapTimer);
         if (reduce) {
-          textEl.textContent = d.text;
+          textEl.textContent = translate(d.text);
         } else {
           textEl.classList.add('is-swapping');
           swapTimer = window.setTimeout(() => {
-            textEl.textContent = d.text;
+            textEl.textContent = translate(d.text);
             textEl.classList.remove('is-swapping');
           }, 140);
         }
@@ -527,7 +528,7 @@ export function enhanceStaticContent(root: HTMLElement, options: EnhanceOptions)
   if (chapters.length > 1) {
     const rail = document.createElement('nav');
     rail.className = 'chapterail';
-    rail.setAttribute('aria-label', 'Page chapters');
+    rail.setAttribute('aria-label', translate('Page chapters'));
     const buttons = chapters.map((section, i) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -709,7 +710,7 @@ export function enhanceStaticContent(root: HTMLElement, options: EnhanceOptions)
   const backToTop = document.createElement('button');
   backToTop.type = 'button';
   backToTop.className = 'backtotop';
-  backToTop.setAttribute('aria-label', 'Back to top');
+  backToTop.setAttribute('aria-label', translate('Back to top'));
   backToTop.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   document.body.appendChild(backToTop);
   const updateBackToTop = () => backToTop.classList.toggle('is-visible', window.scrollY > 480);
@@ -761,7 +762,7 @@ export function enhanceStaticContent(root: HTMLElement, options: EnhanceOptions)
       const v = (input?.value ?? '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
         if (note) {
-          note.textContent = '// enter a valid email address';
+          note.textContent = translate('// enter a valid email address');
           note.classList.add('err');
         }
         return;
@@ -772,7 +773,7 @@ export function enhanceStaticContent(root: HTMLElement, options: EnhanceOptions)
       const body = encodeURIComponent('Access request from: ' + v + '\nRole: ' + role);
       window.location.href = 'mailto:' + dest + '?subject=' + subject + '&body=' + body;
       if (note) {
-        note.textContent = '// email draft opened. Send it in your email app to contact us.';
+        note.textContent = translate('// email draft opened. Send it in your email app to contact us.');
         note.setAttribute('role', 'status');
         note.classList.remove('err');
         note.classList.add('ok');
@@ -792,7 +793,7 @@ export function enhanceStaticContent(root: HTMLElement, options: EnhanceOptions)
       const tag = btn.getAttribute('data-filter-tag') ?? 'all';
       tabButtons.forEach((b) => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
       cards.forEach((c) => {
-        const tags = [c.getAttribute('data-tag'), ...Array.from(c.querySelectorAll('.patchtag')).map((label) => label.textContent?.trim())];
+        const tags = [c.getAttribute('data-tag'), ...Array.from(c.querySelectorAll('.patchtag')).map((label) => (label.getAttribute('data-original-label') ?? label.textContent)?.trim())];
         const match = tag === 'all' || tags.includes(tag);
         (c as HTMLElement).style.display = match ? '' : 'none';
       });

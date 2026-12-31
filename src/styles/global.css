@@ -18,3 +18,12 @@
 @import './page-motion.css';
 @import './site-motion.css';
 @import './brand.css';
+
+/* Compact persistent language selector, available on desktop and mobile. */
+.navlang { gap: 0.35rem; white-space: nowrap; }
+.navlang__globe { font-size: 1.05em; line-height: 1; }
+html[lang="zh-CN"] { font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+html[lang="zh-CN"] .marketing h1,
+html[lang="zh-CN"] .marketing h2,
+html[lang="zh-CN"] .pagehead h1,
+html[lang="zh-CN"] .report-doc { overflow-wrap: anywhere; }

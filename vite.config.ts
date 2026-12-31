@@ -1,6 +1,7 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+import { localizeJsx } from './scripts/localize-jsx';
 import { fileURLToPath, URL } from 'node:url';
 import { Readable } from 'node:stream';
 // The same server-side function is mounted for local development.
@@ -9,7 +10,7 @@ import reportHandler from './netlify/functions/technical-report.mjs';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), {
+  plugins: [localizeJsx(), react(), {
     name: 'helicyn-protected-report-dev',
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {

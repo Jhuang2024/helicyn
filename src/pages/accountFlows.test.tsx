@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import PortalPage from './PartnerPortalPage';
 import AuthCallbackPage from './AuthCallbackPage';
 import CareersPage from './CareersPage';
+import { CAREER_SECTORS } from '@/services/careerRoles';
 const mocks = vi.hoisted(() => ({ getSession: vi.fn(), getMyFoundingPartnerApplication: vi.fn(), getMyJobApplications: vi.fn(), signOut: vi.fn(), updatePassword: vi.fn(), resendSignupEmail: vi.fn(), requestPasswordReset: vi.fn(), signInWithMagicLink: vi.fn(), submitJobApplication: vi.fn() }));
 vi.mock('@/services/auth', () => mocks);
 vi.mock('@/services/supabase', () => ({ initialAuthCallback: { type: 'recovery', error: null, returnTo: '/careers' } }));
@@ -44,7 +45,7 @@ describe('account flow regressions', () => {
     mocks.getMyJobApplications.mockResolvedValue([]);
     mocks.submitJobApplication.mockResolvedValue({ id: 'example' });
     show(<CareersPage />);
-    await waitFor(() => expect(screen.getAllByLabelText('Full name *').length).toBe(4));
+    await waitFor(() => expect(screen.getAllByLabelText('Full name *').length).toBe(CAREER_SECTORS.reduce((n, sector) => n + sector.roles.length, 0)));
     const form = document.querySelector('form.hireform')!;
     expect(form).not.toHaveAttribute('novalidate');
     for (const [name, value] of Object.entries({ full_name: 'Ada', email: 'ada@example.com', q1: 'A scheduler', q2: 'Coordination' })) fireEvent.change(form.querySelector(`[name="${name}"]`)!, { target: { value } });
