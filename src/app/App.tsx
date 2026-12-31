@@ -1,4 +1,5 @@
 import { lazy } from 'react';
+import { useLocale } from '@/app/i18n/locale';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { HomePage } from '@/pages/HomePage';
@@ -26,6 +27,7 @@ const ControlPlanePage = lazy(() => import('@/pages/ControlPlanePage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 export function App() {
+  useLocale();
   return (
     <Routes>
       <Route element={<Layout />}>

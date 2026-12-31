@@ -5,7 +5,7 @@ import { CommandPalette } from './CommandPalette';
 import { useTheme } from '@/app/theme/ThemeProvider';
 import { useAuth } from '@/app/auth/AuthProvider';
 import { signOut } from '@/services/auth';
-import { isChinese, switchLocale } from '@/app/i18n/locale';
+import { useLocale, switchLocale } from '@/app/i18n/locale';
 
 const LINKS = [
   { to: '/#solution', label: 'Solution' },
@@ -20,6 +20,15 @@ const LINKS = [
  * used across every route for cross-page consistency.
  */
 export function Nav() {
+  const isChinese = useLocale() === 'zh-CN';
+  const [changingLanguage, setChangingLanguage] = useState(false);
+  const [languageError, setLanguageError] = useState(false);
+  async function handleLanguage() {
+    setChangingLanguage(true); setLanguageError(false);
+    try { await switchLocale(); }
+    catch { setLanguageError(true); }
+    finally { setChangingLanguage(false); }
+  }
   const toggleRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
@@ -149,9 +158,9 @@ export function Nav() {
           </svg>
         </button>
 
-        <button type="button" className="navcmdk navlang" onClick={switchLocale}
+        <button type="button" className="navcmdk navlang" onClick={handleLanguage} disabled={changingLanguage} aria-busy={changingLanguage}
           aria-label={isChinese ? 'Switch website to English' : '切换至简体中文'}
-          title={isChinese ? 'English' : '简体中文'} lang={isChinese ? 'en' : 'zh-CN'}>
+          title={languageError ? 'Could not switch language. Try again.' : isChinese ? 'English' : '简体中文'} lang={isChinese ? 'en' : 'zh-CN'}>
           <span className="navlang__globe" aria-hidden="true">◎</span>
           <span>{isChinese ? 'EN' : '中文'}</span>
         </button>

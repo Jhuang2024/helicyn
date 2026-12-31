@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { enhanceStaticContent } from './enhanceStaticContent';
-import { localizeHtml } from '@/app/i18n/locale';
+import { localizeHtml, useLocale } from '@/app/i18n/locale';
 
 /** Extract the inner HTML of the <main> element from a full legacy page. */
 export function extractMain(html: string): string {
@@ -28,7 +28,8 @@ export function StaticContent({ html, className }: StaticContentProps) {
   const ref = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const reduce = usePrefersReducedMotion();
-  const localized = useMemo(() => localizeHtml(html), [html]);
+  const language = useLocale();
+  const localized = useMemo(() => localizeHtml(html), [html, language]);
 
   useEffect(() => {
     const el = ref.current;

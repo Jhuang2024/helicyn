@@ -831,6 +831,12 @@ button.navlink:not(.navlink--cta) {
   color: var(--text-dim);
 }
 
+/* The report is a protected lazy route; its toolbar starts beneath the fixed nav. */
+.report-toolbar {
+  padding-block: calc(var(--nav-h, 4.25rem) + 1.5rem) 1.25rem;
+  scroll-margin-top: 0.75rem;
+}
+
 /* Static report page: keep figures legible */
 .report-static .report-fig,
 .report-static figure {

@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useRef } from 'react';
+import { useLocale } from '@/app/i18n/locale';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Nav } from './Nav';
 import { Footer } from './Footer';
@@ -59,6 +60,7 @@ function RouteFallback() {
  * here exactly once so a single global pointer listener serves all routes.
  */
 export function Layout() {
+  useLocale();
   useScrollRestoration();
   return (
     <>

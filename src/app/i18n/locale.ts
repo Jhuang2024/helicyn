@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from 'react';
+
 export type Locale = 'en' | 'zh-CN';
 const STORAGE_KEY = 'helicyn-language';
 let dictionary: Record<string,string> = {};
@@ -13,16 +15,35 @@ function readLocale(): Locale {
   try { return window.localStorage.getItem(STORAGE_KEY) === 'zh-CN' ? 'zh-CN' : 'en'; }
   catch { return 'en'; }
 }
-export const locale: Locale = readLocale();
-export const isChinese = locale === 'zh-CN';
+export let locale: Locale = readLocale();
+export let isChinese = locale === 'zh-CN';
 if (typeof document !== 'undefined') document.documentElement.lang = locale;
 
-export function switchLocale() {
+const listeners = new Set<() => void>();
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
+function getLocale() { return locale; }
+export function useLocale(): Locale {
+  return useSyncExternalStore(subscribe, getLocale, getLocale);
+}
+
+export async function switchLocale(): Promise<void> {
   const next: Locale = isChinese ? 'en' : 'zh-CN';
-  try { window.localStorage.setItem(STORAGE_KEY,next); } catch { /* URL still works */ }
-  const url=new URL(window.location.href);
-  url.searchParams.set('lang',next);
-  window.location.assign(url.href);
+  // Finish loading translations before changing the visible language.
+  if (next === 'zh-CN') await loadChineseDictionary();
+  if (next === locale) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set('lang', next);
+  // Preserve the active router entry, including its key, anchor and state.
+  // A full navigation would briefly display Netlify's prerendered homepage.
+  window.history.replaceState(window.history.state, '', url.href);
+  try { window.localStorage.setItem(STORAGE_KEY, next); } catch { /* URL still works */ }
+  locale = next;
+  isChinese = next === 'zh-CN';
+  document.documentElement.lang = next;
+  listeners.forEach(listener => listener());
 }
 
 const norm = (value: string) => value.replace(/\s+/gu,' ').trim();
@@ -41,12 +62,14 @@ function compileTemplates(templates: readonly string[]) { return templates.filte
 let loading: Promise<void> | undefined;
 /** The default English experience never downloads the Chinese dictionary. */
 export function initializeLocale(): Promise<void> {
-  if (!isChinese) return Promise.resolve();
+  return isChinese ? loadChineseDictionary() : Promise.resolve();
+}
+function loadChineseDictionary(): Promise<void> {
   return loading ??= Promise.all([import('./zh-CN.json'), import('./zh-CN-templates.json')])
     .then(([words, patterns]) => {
       dictionary = words.default;
       compiled = compileTemplates(patterns.default);
-    });
+    }).catch(error => { loading = undefined; throw error; });
 }
 /** Pure presentation-layer lookup. Non-text React values pass through unchanged. */
 export function translate<T>(value: T): T {

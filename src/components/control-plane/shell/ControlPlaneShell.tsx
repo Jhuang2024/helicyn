@@ -7,6 +7,7 @@ import {
   type Decision, type Goal, type Job, type Metric, type Run, type ScenarioKey, type Scope, type Snapshot,
 } from '@/simulation/routing';
 import { Trend } from '../Trend';
+import { translate } from '@/app/i18n/locale';
 
 const seconds = () => Math.floor(Date.now() / 1000);
 const clock = (t: number) => new Date(t * 1000).toISOString().slice(11, 19);
@@ -17,8 +18,11 @@ const formatMetric = (m: Metric, n: number) => ({
   power: number(n, 2) + ' MW', cost: '$' + number(n) + '/h', load: number(n, 1) + '%', carbon: number(n) + ' kg/h',
 })[m];
 const metricKeys: Metric[] = ['power', 'cost', 'load', 'carbon'];
+const formatted = (template: string, values: Record<string, string>) =>
+  Object.entries(values).reduce((result, [key, value]) => result.replaceAll('__' + key + '__', translate(value)), translate(template));
 const describe = (d: Decision, job: Job) => d.to === job.home
-  ? 'Kept in ' + labels[job.home] : labels[job.home] + ' → ' + labels[d.to];
+  ? formatted('Kept in __REGION__', { REGION: labels[job.home] }) : translate(labels[job.home]) + ' → ' + translate(labels[d.to]);
+type Notice = string | { template: string; value: string };
 const risk = (r: Snapshot['regions'][number]) => r.blocked ? 'Cooling limit' : r.load >= ceiling ? 'High load' : r.upper * 100 >= r.capacity * ceiling ? 'Near limit' : 'Available';
 
 function readSession(): Run {
@@ -45,10 +49,10 @@ function useClock() {
   return now;
 }
 
-function Impact({ label, value }: { label: string; value: number }) {
+function Impact({ label, value, unit }: { label: string; value: number; unit: 'currency' | 'MW' }) {
   const sign = value > 0 ? '−' : value < 0 ? '+' : '';
   return <div><span>{label}</span><b className={value > 0 ? 'ops-good' : value < 0 ? 'ops-warn' : ''}>
-    {sign}{label === 'Cost / hour' ? dollars(Math.abs(value)) : number(Math.abs(value), 2) + ' MW'}
+    {sign}{unit === 'currency' ? dollars(Math.abs(value)) : number(Math.abs(value), 2) + ' MW'}
   </b></div>;
 }
 
@@ -65,11 +69,11 @@ function Review({ job, run, frame, goal, act, next }: {
     {offer ? <>
       <div className="ops-route"><div><small>Current</small><strong>{labels[job.home]}</strong></div>
         <span aria-hidden="true">→</span><div><small>Suggested</small><strong>{labels[offer.to.id]}</strong></div></div>
-      <p>{goal === 'cost' ? 'This move gives the largest cost saving for this job.' : 'This move cuts the most emissions for this job.'} Load in {labels[offer.to.id]} would rise from {number(offer.to.load, 1)}% to {number(offer.to.load + 100 * job.mw / offer.to.capacity, 1)}%, within the {ceiling}% limit.</p>
+      <p>{goal === 'cost' ? 'This move gives the largest cost saving for this job.' : 'This move cuts the most emissions for this job.'} {formatted('Load in __REGION__ would rise from __FROM__% to __TO__%, within the __LIMIT__% limit.', { REGION: labels[offer.to.id], FROM: number(offer.to.load, 1), TO: number(offer.to.load + 100 * job.mw / offer.to.capacity, 1), LIMIT: String(ceiling) })}</p>
       <h4 className="ops-estimate">Estimated change across all regions</h4>
       <div className="ops-impact">
-        <Impact label="Cost / hour" value={offer.cost} />
-        <Impact label="Power" value={offer.power} />
+        <Impact unit="currency" label="Cost / hour" value={offer.cost} />
+        <Impact unit="MW" label="Power" value={offer.power} />
         <div><span>CO₂e / hour</span><b className={offer.carbon > 0 ? 'ops-good' : 'ops-warn'}>{offer.carbon > 0 ? '−' : '+'}{number(Math.abs(offer.carbon), 1)} kg</b></div>
       </div>
       <div className="ops-actions">
@@ -78,8 +82,8 @@ function Review({ job, run, frame, goal, act, next }: {
       </div>
     </> : <>
       <p>{choice ? describe(choice, job) + ' · ' + clock(choice.at) + ' UTC' :
-        !job.flexible ? 'This workload is pinned to ' + labels[job.home] + '. Only flexible workloads can move.' :
-        'No eligible destination improves ' + (goal === 'cost' ? 'cost' : 'emissions') + ' within the load and cooling limits.'}</p>
+        !job.flexible ? formatted('This workload is pinned to __REGION__. Only flexible workloads can move.', { REGION: labels[job.home] }) :
+        goal === 'cost' ? 'No eligible destination reduces cost within the load and cooling limits.' : 'No eligible destination reduces emissions within the load and cooling limits.'}</p>
       {next && <button className="ops-primary" onClick={next}>Review next suggestion →</button>}
     </>}
   </section>;
@@ -102,7 +106,7 @@ export function ControlPlaneShell() {
     try { return sessionStorage.getItem(storageKey + '.goal') === 'carbon' ? 'carbon' : 'cost'; }
     catch { return 'cost'; }
   });
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState<Notice>('');
   const [pending, setPending] = useState<ScenarioKey | null>(null);
   useEffect(() => {
     try {
@@ -146,13 +150,13 @@ export function ControlPlaneShell() {
     const saving = decision.goal === 'cost'
       ? dollars(before.cost - after.cost) + ' per hour'
       : number(before.carbon - after.carbon, 1) + ' kg CO₂e per hour';
-    setNotice(decision.to === job.home ? 'Placement unchanged.' : 'Estimated fleet savings of ' + saving + '.');
+    setNotice(decision.to === job.home ? 'Placement unchanged.' : { template: 'Estimated fleet savings of __VALUE__.', value: saving });
   }
   function revert() {
     if (!last) return;
     const job = jobs.find(j => j.id === last.job)!;
     setRun(undo(run, seconds())); setScope('all'); setFocus(job.id);
-    setNotice('Undid the last decision for ' + job.name + '.');
+    setNotice({ template: 'Undid the last decision for __VALUE__.', value: job.name });
   }
 
   return <div className="ops">
@@ -174,7 +178,7 @@ export function ControlPlaneShell() {
       </div>
     </header>
     {pending && <div className="ops-confirm" role="alert">
-      <span>{pending === run.scenario ? 'Reset this scenario' : 'Switch to ' + SCENARIO_META[pending].name} and clear this run’s decisions?</span>
+      <span>{pending === run.scenario ? 'Reset this scenario and clear this run’s decisions?' : formatted('Switch to __SCENARIO__ and clear this run’s decisions?', { SCENARIO: SCENARIO_META[pending].name })}</span>
       <button className="ops-primary" onClick={() => start(pending)}>Confirm</button>
       <button onClick={() => setPending(null)}>Cancel</button>
     </div>}
@@ -196,7 +200,7 @@ export function ControlPlaneShell() {
           <strong>{formatMetric(key, metrics[key])}</strong>
           <small>{Math.abs(delta) < 0.0001 ? ({
             power: 'Includes cooling', load: 'Of compute capacity', cost: 'At current rates', carbon: 'CO₂ equivalent',
-          })[key] : (delta > 0 ? '+' : '−') + (key === 'load' ? number(Math.abs(delta), 1) + ' pts' : formatMetric(key, Math.abs(delta))) + ' vs. original'}</small>
+          })[key] : (delta > 0 ? '+' : '−') + (key === 'load' ? number(Math.abs(delta), 1) + ' pts' : formatMetric(key, Math.abs(delta))) + ' ' + translate('vs. original')}</small>
         </button>;
       })}
     </div>
@@ -231,7 +235,7 @@ export function ControlPlaneShell() {
       <div className="ops-right" ref={review} tabIndex={-1}>
         <Review job={selected} frame={frame} run={run} goal={goal} act={act}
           next={next ? () => { setFocus(next.id); setNotice(''); } : undefined} />
-        <div className="ops-feedback" role="status">{notice}</div>
+        <div className="ops-feedback" role="status">{typeof notice === 'string' ? notice : formatted(notice.template, { VALUE: notice.value })}</div>
         <section className="ops-panel ops-log">
           <div className="ops-heading"><h2>Activity</h2>{last && <button className="ops-link" onClick={revert}>Undo last decision</button>}</div>
           {!run.decisions.length && <p>Choose a workload to review a move. Only changes you apply affect this simulation.</p>}

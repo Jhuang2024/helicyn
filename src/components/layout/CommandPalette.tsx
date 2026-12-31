@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { useAuth } from '@/app/auth/AuthProvider';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
-import { translate } from '@/app/i18n/locale';
+import { translate, useLocale } from '@/app/i18n/locale';
 
 interface Command {
   label: string;
@@ -37,6 +37,7 @@ const WORKSPACE_COMMANDS: Command[] = [
  * affordance rather than leaving a dead button.
  */
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const language = useLocale();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -51,7 +52,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     const commands = user ? [...WORKSPACE_COMMANDS, ...PUBLIC_COMMANDS.filter(c => !c.path.startsWith("/login"))] : PUBLIC_COMMANDS;
     if (!q) return commands;
     return commands.filter((c) => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q) || translate(c.label).toLowerCase().includes(q) || translate(c.hint).toLowerCase().includes(q));
-  }, [query, user]);
+  }, [query, user, language]);
 
   useEffect(() => {
     if (open) {

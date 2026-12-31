@@ -13,6 +13,26 @@ describe('site locale', () => {
     expect(translate('Sign in')).toBe('Sign in');
     expect(localizeHtml('<p>Sign in</p>')).toBe('<p>Sign in</p>');
   });
+  it('switches language in the same history entry without changing route, query, or anchor', async () => {
+    const state = { key: 'test-route', idx: 2, usr: { test: true } };
+    window.history.replaceState(state, '', '/report?next=example#download');
+    const originalLength = window.history.length;
+    const i18n = await import('./locale');
+    await i18n.switchLocale();
+    expect(i18n.locale).toBe('zh-CN');
+    expect(document.documentElement.lang).toBe('zh-CN');
+    expect(i18n.translate('Sign in')).toBe('登录');
+    expect(window.location.pathname).toBe('/report');
+    expect(window.location.hash).toBe('#download');
+    expect(new URLSearchParams(window.location.search).get('next')).toBe('example');
+    expect(new URLSearchParams(window.location.search).get('lang')).toBe('zh-CN');
+    expect(window.history.state).toEqual(state);
+    expect(window.history.length).toBe(originalLength);
+    await i18n.switchLocale();
+    expect(i18n.translate('Sign in')).toBe('Sign in');
+    expect(window.localStorage.getItem('helicyn-language')).toBe('en');
+    expect(window.location.pathname).toBe('/report');
+  });
   it('loads Simplified Chinese, preserves data and localizes template variables', async () => {
     window.history.replaceState(null, '', '/?lang=zh-CN');
     vi.resetModules();
