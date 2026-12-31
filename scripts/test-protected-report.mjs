@@ -31,3 +31,21 @@ test('serves private report and PDF only to verified users', async () => {
   assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0, 4).toString(), '%PDF');
   assert.equal((await handler(request('../package.json', 'test-token'))).status, 404);
 });
+
+test('Chinese report and PDF retain verified-account access controls', async () => {
+  const handler = makeReportHandler({ fetchUser: async () => Response.json(verified) });
+  for (const variant of ['body-zh', 'pdf-zh']) {
+    assert.equal((await handler(request(variant))).status, 401);
+  }
+  const body = await handler(request('body-zh', 'test-token'));
+  assert.equal(body.status, 200);
+  assert.match(body.headers.get('cache-control'), /no-store/);
+  const contents = await body.text();
+  assert.match(contents, /机器学习作为 AI 基础设施的协同层/);
+  assert.match(contents, /7\. 对比分析/);
+  assert.equal((contents.match(/data:image\/png;base64,/g) || []).length, 17);
+  const pdf = await handler(request('pdf-zh', 'test-token'));
+  assert.equal(pdf.status, 200);
+  assert.match(pdf.headers.get('content-disposition'), /helicyn-report-zh-CN\.pdf/);
+  assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0, 4).toString(), '%PDF');
+});

@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <script>(function(){try{var t=localStorage.getItem('helicyn-theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
+  <script>document.documentElement.className += ' js';</script>
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0c">
+  <title>机器学习作为 AI 基础设施的协同层 · Helicyn</title>
+  <meta name="description" content="Helicyn's technical report: a hierarchical coordination framework for AI data center energy, evaluated across seven scheduling policies and six scenarios.">
+  <link rel="canonical" href="https://helicyn.com/report">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Helicyn">
+  <meta property="og:url" content="https://helicyn.com/report">
+  <meta property="og:title" content="Helicyn Thesis | ML for Data Center Energy Coordination">
+  <meta property="og:description" content="Helicyn's technical report: a hierarchical coordination framework for AI data center energy, evaluated across seven scheduling policies and six scenarios.">
+  <meta property="og:image" content="https://helicyn.com/og-image.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="favicon-180.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Machine Learning as a Coordination Layer for AI Infrastructure",
+  "description": "Helicyn's technical report: a hierarchical coordination framework for AI data center energy, evaluated across seven scheduling policies and six scenarios.",
+  "url": "https://helicyn.com/report",
+  "datePublished": "2026-07-03",
+  "dateModified": "2026-07-04",
+  "author": { "@type": "Organization", "name": "Helicyn", "url": "https://helicyn.com/" },
+  "publisher": { "@type": "Organization", "name": "Helicyn", "url": "https://helicyn.com/", "logo": "https://helicyn.com/favicon-180.png" },
+  "image": "https://helicyn.com/og-image.png",
+  "mainEntityOfPage": "https://helicyn.com/report"
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;family=Inter+Tight:wght@500..800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="partner.css">
+  <link rel="stylesheet" href="premium.css">
+  <link rel="stylesheet" href="redesign.css">
+  <link rel="stylesheet" href="modern.css">
+  <style>
+/* ============================================================
+   REPORT — built like a Helicyn page.
+   report.html loads the full site CSS/JS and the shared nav. The
+   long-form document lives in .report-doc, split into
+   <section class="report-sec"> blocks that reveal on scroll via
+   the same main.js [data-reveal] system as every other page.
+   Inter + site tokens throughout; figures keep their white plot
+   backing but sit inside premium cards. Everything is scoped to
+   .report-doc so the marketing CSS and the document never fight.
+   ============================================================ */
+.report-doc { max-width: var(--maxw); margin-inline: auto; padding: 0 var(--gutter) clamp(4rem, 10vh, 7rem); font-family: var(--font-sans); color: var(--text); overflow-x: clip; }
+.report-sec { padding-block: clamp(2.6rem, 6vh, 4.4rem); border-top: 1px solid var(--line); min-width: 0; }
+.report-sec:first-child { border-top: 0; padding-top: clamp(1.5rem, 4vh, 2.6rem); }
+
+.report-doc h2, .report-doc h3, .report-doc p, .report-doc ul,
+.report-doc ol, .report-doc blockquote, .report-doc .report-figcap { max-width: 760px; }
+
+.report-doc p { margin: 0 0 1.1em; line-height: 1.75; color: var(--text-dim); font-size: 1.05rem; letter-spacing: -0.003em; }
+.report-doc h2 { font-family: var(--font-display); font-weight: 640; letter-spacing: -0.03em; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.12; margin: 0 0 1rem; color: var(--text); }
+.report-doc h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.14rem, 1.9vw, 1.35rem); margin: 2em 0 0.55em; color: var(--text); }
+.report-doc a { color: var(--signal); text-decoration: none; word-break: break-word; }
+.report-doc a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.report-doc strong { color: var(--text); font-weight: 650; }
+.report-doc em { font-style: italic; }
+.report-doc sub, .report-doc sup { font-size: 0.72em; line-height: 0; }
+.report-doc ul, .report-doc ol { margin: 0 0 1.2em; padding-left: 1.4em; }
+.report-doc li { margin: 0.35em 0; line-height: 1.7; color: var(--text-dim); }
+.report-doc li > ol, .report-doc li > ul { margin-top: 0.35em; }
+.report-doc blockquote { margin: 1.4em 0; padding: 0.2em 0 0.2em 1.2em; border-left: 2px solid var(--signal-line); color: var(--text-dim); font-style: italic; }
+.report-doc hr { border: 0; height: 1px; background: var(--line); margin: 2em 0; }
+.report-doc code { font-family: var(--font-mono); font-size: 0.85em; background: var(--bg-2); padding: 0.1em 0.35em; border-radius: 4px; white-space: pre-wrap; }
+.report-doc pre { margin: 1.2em 0; overflow: auto; background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--rad-md); padding: 1rem 1.1rem; }
+.report-doc pre code { background: none; padding: 0; white-space: pre; }
+
+/* figures — premium card; white plot backing preserved */
+.report-doc .report-fig { max-width: 920px; margin: 1.9em 0 0.7em; padding: clamp(0.8rem, 1.6vw, 1.2rem); background: #fff; border: 1px solid var(--line); border-radius: var(--rad-md); box-shadow: var(--shadow-1); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .report-doc .report-fig:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); } }
+.report-doc .report-fig img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: none; padding: 0; border: 0; border-radius: 4px; }
+.report-doc .report-figcap { font-size: 0.86rem; color: var(--text-faint); line-height: 1.55; margin: 0 0 2.2em; }
+.report-doc .report-figcap strong { color: var(--signal); font-weight: 600; }
+
+/* tables — premium hairline grid, mono headers */
+.report-doc table { border-collapse: collapse; margin: 1.7em 0; width: 100%; max-width: min(920px, 100%); font-family: var(--font-sans); font-size: 0.86rem; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: var(--rad-md); font-variant-numeric: lining-nums tabular-nums; }
+.report-doc caption { margin-bottom: 0.7em; color: var(--text-faint); font-size: 0.86rem; text-align: left; }
+.report-doc th, .report-doc td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0.6em 0.85em; vertical-align: top; text-align: left; }
+.report-doc tr > *:last-child { border-right: 0; }
+.report-doc thead th { background: var(--bg-2); color: var(--text); font-weight: 600; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.report-doc tbody tr:last-child > * { border-bottom: 0; }
+.report-doc tbody tr:hover { background: color-mix(in srgb, var(--signal) 6%, transparent); }
+.report-doc td { color: var(--text-dim); }
+
+/* references + misc */
+.report-doc .references p { padding-left: 2em; text-indent: -2em; margin-bottom: 0.6em; font-size: 0.95rem; color: var(--text-dim); }
+.report-doc .smallcaps { font-variant: small-caps; }
+.report-doc .display.math { display: block; text-align: center; margin: 0.5rem auto; }
+.report-doc p.eq { text-align: center; font-family: var(--font-mono); font-style: normal; margin: 1.2em 0; font-size: 0.98em; color: var(--text); }
+
+@media (max-width: 600px) {
+  .report-doc p, .report-doc li { font-size: 1rem; }
+}
+@media print {
+  .nav, .progress, .backtotop, .skip, .pagehead__cta, .orbfield, .constellation { display: none !important; }
+  .report-doc, .report-sec { max-width: none; }
+  .report-doc { padding: 0; }
+  .report-sec { border-top: 0; padding-block: 0.6rem; }
+  .report-doc p, .report-doc li, .report-doc td { color: #000; }
+  .report-doc .report-fig { box-shadow: none; }
+  html, body { background: #fff; color: #000; }
+}
+  </style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress"></div>
+
+<header class="nav" data-screen-label="nav">
+  <a class="brand" href="/" aria-label="Helicyn home" data-magnetic="0.18">
+    <svg class="brand__mark" viewbox="0 0 18 18" fill="none" aria-hidden="true">
+      <circle class="ring" cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1" opacity="0.85"></circle>
+      <circle class="dot" cx="9" cy="9" r="2" fill="currentColor"></circle>
+    </svg>
+    <span class="brand__name">Helicyn</span>
+  </a>
+  <button class="navtoggle" type="button" aria-expanded="false" aria-controls="navmenu" data-nav-toggle aria-label="Toggle menu">
+    <span class="navtoggle__bar"></span><span class="navtoggle__bar"></span><span class="navtoggle__bar"></span>
+  </button>
+  <nav class="nav__right" id="navmenu" data-nav-menu>
+    <button type="button" class="navcmdk" data-cmdk-open aria-label="Search (Ctrl+K)"><svg class="navcmdk__icon" width="14" height="14" viewbox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"></circle><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg><span class="navcmdk__lbl">Search</span></button><button type="button" class="navcmdk themetoggle" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"><svg class="themetoggle__icon themetoggle__sun" width="14" height="14" viewbox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg><svg class="themetoggle__icon themetoggle__moon" width="14" height="14" viewbox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg></button>
+    <span class="nav__meta">
+      <span class="statusdot" aria-hidden="true"></span>
+      <span class="mono" data-clock>00:00:00 UTC</span>
+    </span>
+    <a class="navlink" href="research">Research</a>
+    <a class="navlink" href="patch-notes">Patch notes</a>
+    <a class="navlink" href="partners">Founding Partners</a>
+    <a class="navlink" href="careers">Careers</a>
+    <a class="navlink" href="control-plane"><span class="lbl-full">Control plane</span><span class="lbl-short">Demo</span></a>
+    <a class="navlink" href="login" data-nav-auth>Login</a>
+    <a class="navlink navlink--cta" href="onboarding"><span class="lbl-full">Apply as partner</span><span class="lbl-short">Apply</span> <span class="arr" aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="section pagehead">
+  <div class="orbfield" aria-hidden="true"><span class="orb orb--a"></span><span class="orb orb--b"></span></div>
+  <svg class="constellation notranslate" aria-hidden="true" viewbox="0 0 360 300" preserveaspectratio="xMidYMid meet" translate="no">
+    <g class="constellation__link"><path d="M40,50 L160,110"></path></g>
+    <g class="constellation__link is-signal"><path d="M160,110 L300,60" style="animation-delay:-0.4s"></path></g>
+    <g class="constellation__link"><path d="M160,110 L120,230"></path></g>
+    <g class="constellation__link is-signal"><path d="M120,230 L280,250" style="animation-delay:-1.2s"></path></g>
+    <g class="constellation__node" transform="translate(40,50)"><circle class="ring" r="6"></circle><circle class="dot" r="2"></circle></g>
+    <g class="constellation__node is-signal" transform="translate(160,110)"><circle class="ring" r="8"></circle><circle class="dot" r="2.5" style="animation-delay:-0.6s"></circle></g>
+    <g class="constellation__node" transform="translate(300,60)"><circle class="ring" r="6"></circle><circle class="dot" r="2"></circle></g>
+    <g class="constellation__node" transform="translate(120,230)"><circle class="ring" r="6"></circle><circle class="dot" r="2"></circle></g>
+    <g class="constellation__node is-signal" transform="translate(280,250)"><circle class="ring" r="7"></circle><circle class="dot" r="2.5" style="animation-delay:-1.8s"></circle></g>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow" data-reveal style="--i:0" data-decrypt>· 已发布的技术报告</span>
+    <h1 data-reveal="mask" style="--i:1">机器学习作为 AI 基础设施的协同层</h1>
+    <p data-reveal style="--i:2">Helicyn 完整技术报告：协同框架、仿真器方法、六种场景下的七种调度策略，以及研究结果、图表和讨论。所有研究结论均基于<strong>仿真、研究原型与假设</strong>。</p>
+    <div class="pagehead__meta" data-reveal style="--i:2">
+      <span class="chip"><span class="d" aria-hidden="true"></span>· 2026 年 7 月</span>
+      <span class="chip">仿真评估</span>
+      <span class="chip chip--warn"><span class="d" aria-hidden="true"></span>仿真结果 · 尚未在真实硬件上验证</span>
+    </div>
+    <div class="pagehead__cta" data-reveal style="--i:3">
+      <a class="btn" href="helicyn-report.pdf" download data-magnetic="0.2">下载 PDF <span class="arr" aria-hidden="true">↓</span></a>
+      <a class="btn" href="control-plane" data-magnetic="0.2">查看 Control Plane <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn-ghost" href="research" data-magnetic="0.15"><span class="dot" aria-hidden="true"></span> 研究概览</a>
+    </div>
+  </div>
+</section>
+<div class="report-doc">
+<section class="report-sec" data-reveal>
+<h2 id="abstract">1. 摘要</h2>
+<p>人工智能发展的下一项制约因素，可能并非模型能力，而是支撑大规模计算所需的供电、散热及运行等物理基础设施之间的协同。随着云计算、AI 训练和大规模推理日益普及，数据中心已不再是被动的后端设施，而逐渐成为更广泛基础设施系统中的主动节点，其运行持续受到工作负载需求、GPU 可用性、热裕量、电价、碳强度、冷却能力及区域电网状况的影响。仅在美国，数据中心 2023 年的用电量就达到 176 TWh，预计到 2028 年将增至 325–580 TWh。这一增长一方面源于 GPU 加速 AI 服务器的快速部署，另一方面也受到未来运行方式不确定性的影响（Shehabi et al., 2024）。现有研究表明，机器学习能够改善这一系统的各个环节：神经网络可以根据运行传感器数据建立冷却性能模型，基于学习的资源管理器能够预测需求并指导资源配置，采用 Reinforcement Learning（RL）思想的控制器则可以在工作负载和热环境不断变化的情况下改善序贯决策（Gao, n.d.; Ilager &amp; Buyya, 2021; Ilager &amp; Buyya, 2024）。这些方法的核心局限在于，它们通常作为彼此独立的优化工具发挥作用，而非同一协同系统中相互连接的层级。实际上，工作负载预测、调度、整合、功耗管理、热感知部署、冷却控制和液冷并不是相互独立的问题，而是同一运行层级中相互耦合、相互依赖的决策。本文认为，能效、热稳定性和资源利用率是工作负载、区域、设施及本地控制系统协同运行所产生的系统性结果。因此，在这一领域，机器学习不应仅被理解为一种优化方法，更应被视为日益互联的 AI 基础设施中的协同层。为论证这一观点，本文提出一个包含检测、协同、优化和验证四个阶段的分层框架。在该框架中，运维人员始终保有控制权，机器学习系统先评估约束，再建议行动方案、开展跨层协同，并最终验证结果。为具体检验这一论点，本文将该框架与可复现的仿真实验相结合，利用公开的工作负载、电网、碳排放及气象数据，在六种运行场景和五个随机种子下评估七种调度策略。实验结论有意保持审慎且具体：不存在在所有目标上均占优的单一策略。工作负载整合通过回收空闲服务器容量获得了最大的能效收益，使设施能耗、碳排放和成本均降低约 8%；相比之下，集成式多目标策略并未直接降低能耗，而是使系统运行点向较低碳排放和热风险的方向移动，代价是更高的能耗及更多未能满足截止时间的任务。综合来看，这些结果恰恰揭示了孤立优化所掩盖的权衡关系，从而支持本文提出的协同视角。本文的四项贡献包括：提出分层框架，将 AI 基础设施中的机器学习重新定义为协同而非孤立优化；系统梳理整个技术体系中的各项机制；建立基于公开数据、可复现的跨层策略评估方法；提供对比证据，表明协同的价值在于管理权衡，而非消除权衡。本文所评估的集成策略是在支持 ML 的架构中运行的固定权重启发式控制器，并非经过生产环境验证的自主系统。</p>
+</section>
+<section class="report-sec" data-reveal>
+<h2 id="introduction">2. 引言</h2>
+<h3 data-reveal id="problem-context">2.1 问题背景</h3>
+<p>数据中心正迅速成为现代数字生活的物理基础。搜索引擎、云存储、视频流媒体、企业软件、移动应用，以及如今的大规模人工智能，都依赖持续运行的设施。过去被视为后台技术基础设施的数据中心，如今已成为关注焦点。AI 工作负载的增长推动了对服务器、加速器、网络、冷却、供电和电网容量的需求，使数据中心成为能源战略与系统协同的重要议题。Barroso et al. (2019) 通过仓库级计算机（Warehouse-Scale Computer）的概念描述了这一转变：数据中心不应被视为一组机器的集合，而应被视为一台由硬件、软件、网络、供电系统和冷却系统共同运行的巨型计算机。</p>
+<p>随着 AI 重塑数据中心需求结构，这种系统层面的视角愈发重要。传统云计算工作负载本就需要大规模基础设施，但 AI 训练与推理进一步提高了计算密度和计算需求的波动性。GPU 加速服务器消耗大量电力，并产生更大量的集中热量，因此工作负载部署、网络、热约束和冷却能力之间需要更加紧密的协同。Lawrence Berkeley National Laboratory 于 2024 年发布的报告指出，在能效提升使增长长期相对平缓之后，美国数据中心 2023 年用电量达到 176 TWh，占美国用电总量的 4.4%（Shehabi et al., 2024）。同一报告预计，到 2028 年，美国数据中心用电量可能达到 325–580 TWh，占全国总用电量的 6.7%–12.0%，具体取决于 GPU 出货量、AI 服务器利用率、运行方式和冷却效率（Shehabi et al., 2024）。</p>
+<p>因此，问题并不仅仅在于数据中心耗电量过高或冷却系统效率不足。更深层次的挑战是，AI 基础设施正演变为一个约束相互关联的系统。AI 工作负载具有不同程度的灵活性：某些推理任务对延迟敏感，必须立即运行，而训练、批处理和模型评估通常可以调整执行时间或地点。各区域的电价、电网条件、可再生能源可用性及碳强度各不相同；各设施的可用容量、热裕量、冷却效率、硬件构成和运行风险也有所差异。冷却系统的响应时间尺度还慢于计算系统：工作负载可以快速迁移或重新调度，但热环境、冷冻水回路和设施级冷却状态的变化更加缓慢。</p>
+<p>这些层级相互作用。将工作负载从一个集群迁移到另一个集群，并不只是调度决策，还会改变 GPU 利用率、机架级发热量、局部热点风险、设施电力需求和冷却负荷，也可能改变所对应的电价或碳强度。提高冷却设定温度（Setpoint）可能降低冷水机组能耗，却同时缩小热安全裕量，并限制后续工作负载的部署位置。整合工作负载可能提高服务器利用率，但也可能产生局部高热密度，从而增加冷却需求或硬件风险。分散工作负载或许能减少热点，但会增加处于运行状态的服务器数量。某项决策在单个子系统中看似高效，在整个基础设施体系中却可能造成低效。</p>
+<p>机器学习在此具备应用潜力，因为这些关系过于复杂，难以单靠静态规则处理。Gao (n.d.) 指出，现代数据中心包含大量机械、电气及控制系统，其非线性关系很难通过传统工程公式加以优化。他在 Google 开展的研究表明，基于运行数据训练的神经网络能够以较低误差预测 PUE（Power Usage Effectiveness），证明机器学习可以利用现有传感器数据对数据中心性能建模，并指导能效提升。Ilager and Buyya (2021, 2024) 将这一论点拓展至冷却以外的领域，将云数据中心视为复杂的 Cyber-Physical System（CPS），其中资源管理涉及资源配置、调度、工作负载部署、功耗管理、冷却控制及监测。</p>
+<p>然而，机器学习的价值并不局限于优化单个系统，其更大的贡献在于跨层决策协同。在 AI 基础设施中，工作负载是首要的控制对象。在设施调整冷却设定温度、切换功耗状态或改变本地热控制之前，系统首先应该确定工作负载究竟应当在哪里、何时运行。这与传统的思路相反。本地优化仍然必要，但它应位于更广泛的层级体系末端，而非起点。能效不仅来自冷却系统本身的改善，也来自工作负载需求、区域容量、设施约束及本地控制行动之间的协同。</p>
+<h3 data-reveal id="research-gap">2.2 研究空白</h3>
+<p>现有文献为机器学习改善数据中心能效提供了有力依据，但多数现有方法仍较为零散。冷却优化、热感知调度、资源配置、工作负载预测、工作负载整合、功耗上限控制（Power Capping）、DVFS、可再生能源感知调度及液冷通常被作为独立技术领域开展研究。这种划分便于评估研究成果，却并不符合 AI 基础设施的实际运行情况。在实践中，这些机制并非相互独立的解决方案，而是同一协同系统中彼此连接的层级。</p>
+<p>Ilager and Buyya (2021) 明确指出，实现集成式能耗及热感知资源管理具有必要性，因为计算和冷却虽然相互影响显著，传统上却分别管理。他们的综述表明，孤立优化某个子系统可能在其他环节产生意外后果。例如，提高计算资源利用率可能改善服务器效率，却造成热点并增加冷却能耗成本。2024 年的综述从机器学习角度得出类似结论：由于云数据中心涉及复杂的相互作用、异构工作负载、非线性参数及大量可能的配置，仅靠人工调参已不足以应对，因此需要数据驱动的资源管理（Ilager &amp; Buyya, 2024）。</p>
+<p>因此，当前研究同时说明了两点。首先，机器学习对于特定优化任务确实具有技术价值。冷却领域拥有部分最有力的实际部署证据，尤其是 Google 基于神经网络的 PUE 建模研究（Gao, n.d.）。工作负载预测、调度、整合、DVFS、功耗感知控制和热感知部署同样展现出显著的技术潜力。其次，现有文献仍存在局限，因为许多方法仅在单一领域或单一设施内部进行优化。模型可能预测了工作负载需求，却未与电价协同；调度器可能部署了工作负载，却未考虑区域碳强度；冷却控制器可能调整了设定值，却不知道可灵活调整的任务是否本可迁出热受限设施；功耗感知系统可能降低了服务器能耗，却未考虑下游冷却影响。</p>
+<p>缺失的正是协同层。现有研究已对部分机制进行了两两集成，例如将 DVFS 与工作负载整合相结合、将工作负载部署与冷却相结合，或将工作流调度与可再生能源的可用性相结合。然而，仍少有面向运维人员的分层体系，能够在统一框架中连接工作负载灵活性、集群群组（Fleet）级区域协同、设施热及功率约束、本地冷却及功耗控制，以及行动后的结果验证。鲜有研究将工作负载、Fleet、区域、电力条件、热行为和设施级控制作为具备验证闭环的统一分层系统的组成部分。由于优化对象的尺度不断扩大，这一空白对 AI 基础设施尤为重要。相关系统不再总是单个数据中心，而越来越多地由跨设施的 AI 基础设施群组构成，各数据中心作为节点运行于更广泛的容量、能源和热约束网络之中。因此，工作负载部署、区域负载平衡、设施响应和本地冷却行为必须统筹考虑。</p>
+<p>本文针对这一研究空白提出：机器学习不仅应被视为局部优化工具，还应被视为 AI 基础设施的协同层。本文并非旨在取代运维人员或宣称实现了完全自主控制。在生产环境中，运维人员必须始终掌握控制权，因为停机、过热、违反 SLA（Service-Level Agreement）以及不安全的控制行为都可能带来极其高昂的成本。就近期而言，机器学习更具实际意义的作用是检测约束、协同可能的应对方案、建议行动并验证行动是否达到预期结果。在这一视角下，机器学习成为面向运维人员的智能层，而非取代设施或基础设施团队的黑盒系统。</p>
+<p>这一转变也改变了研究问题的评估方式。关键并不仅在于模型能否孤立地降低冷却能耗、预测工作负载需求或改善调度，而更在于这些能力能否连接成一个产生更优系统级结果的层级体系。能效、热稳定性和资源利用率不应被视为相互独立的目标，而应被视为工作负载、区域、设施及本地控制跨层协同决策所产生的系统性结果。</p>
+<h3 data-reveal id="proposed-framework">2.3 所提框架</h3>
+<p>本文提出一个 AI 基础设施分层协同框架，遵循一项核心原则：优先协同，全面优化（Coordinate First, Optimize Everywhere）。工作负载位于层级体系顶端，因为它是首要控制对象。本地优化位于底端，因为冷却、热控制、DVFS 和硬件级调节在完成协同的系统内才能更有效地发挥作用。</p>
+<p>第一层是工作负载协同。系统依据灵活性、紧迫程度、资源需求及服务等级约束对工作负载需求进行分类。对延迟敏感的推理任务可能需要在靠近用户的位置立即执行，而训练任务、评估任务、批量推理和非紧急内部工作负载则可能在时间或地理位置上进行迁移。这一层的目的不仅是预测需求，更是明确哪些任务可以迁移、哪些任务必须保留，以及各项决策受哪些约束。</p>
+<p>第二层是 Fleet 与区域协同。系统依据可用 GPU 容量、区域电价、碳强度、电网压力、可再生能源可用性、网络约束和地理需求分布等信号，对多个区域或设施的容量进行评估。这一层旨在本地系统被迫承担不必要的压力之前，在整个 Fleet 范围内平衡工作负载。例如，在延迟、数据传输及运行约束允许的前提下，可将突增的训练需求导向仍有可用容量、电力碳强度较低或电价较低的区域。</p>
+<p>第三层是设施协同。每个数据中心均被视为受约束的运行环境，具有各自的电力需求、热裕量、冷却能力、硬件利用率、可靠性要求及本地限制。系统评估设施能否安全承接额外工作负载，是否已接近热或功率约束，以及本地控制系统是否仍有响应空间。这一层将 Fleet 级决策与各设施的实际物理状态连接起来。</p>
+<p>第四层是本地优化。传统优化方法在此仍然必要。冷却设定温度、气流管理、冷水机组运行、DVFS、Power Capping、液冷回路、工作负载整合和热感知部署均发挥重要作用，但这些机制并非独立的解决方案，而是最终执行层，在工作负载、区域及设施协同所确定的约束内开展优化。</p>
+<p>运行闭环包含四个阶段：检测、协同、优化和验证。首先，系统检测各类约束，例如推理需求激增、训练需求突增、冷却能力受限、电价激增、低碳用电时间窗口、热热点或设施容量不足。其次，系统通过识别哪些工作负载具有灵活性、哪些区域或设施具有可用容量以及哪些约束最为关键，实现跨层协同。然后，系统建议优化行动，例如推迟可调整的任务、将训练任务迁移至其他区域、减轻热受限设施的负荷、调整冷却设定温度或改变功耗状态。最后，系统通过比较预测与实际效果，验证能耗、热稳定性、利用率、成本、碳强度及服务等级表现。</p>
+<p>该框架使运维人员始终保有控制权。系统将决策呈现给运维人员、解释权衡、建议行动并验证结果，而非悄无声息地取代人工判断。其重要性在于，AI 基础设施关系运行安全，资本投入巨大，且对操作变化高度敏感。最具实际价值的架构并非承诺确定性节能收益的黑盒控制器，而是帮助基础设施团队在相互关联的系统之间作出更优决策的协同层。</p>
+<p>本文有四项贡献。第一，提出分层框架，将 AI 基础设施中的机器学习重新定义为协同而非孤立优化，从而将预测、调度、冷却及功耗控制组织到检测、协同、本地优化和验证等层级中。第二，综合梳理工作负载预测、调度、整合、热感知部署、冷却优化、DVFS、液冷、多智能体优化及电网感知控制等技术机制，并明确各机制在层级体系中的作用。第三，建立基于公开工作负载、电网、碳排放和气象数据的可复现仿真评估方法，用于评估跨层策略，同时记录代码、模型及配置，以便重复运行实验。第四，提供对比证据，说明不存在在所有目标上占优的单一机制：工作负载整合通过回收空闲容量实现最显著的能耗降低，而集成协同以能耗和可靠性为代价降低碳排放和热风险。本文将三个不同的研究成果共同纳入论述，即概念框架、结构化文献综合分析，以及早期原型和策略评估，并不宣称已实现经生产环境验证的自主控制器。</p>
+<h3 data-reveal id="roadmap">2.4 文章结构</h3>
+<p>本文回顾机器学习驱动的数据中心能耗降低所涉及的技术机制，并将这些机制重新定义为更广泛协同层级中的各个组成部分。首先，本文介绍数据中心从服务器机房演变为仓库级计算机的背景，解释现代 AI 基础设施为何应作为耦合的 Cyber-Physical System 而非一组孤立设施加以研究。随后，本文识别能源和协同浪费的主要来源，包括计算资源闲置、过度配置、低效工作负载部署、热点、过度冷却、固定功耗状态、设施级损耗、区域电价差异、碳强度差异，以及工作负载调度与物理基础设施约束之间协同不足等问题。</p>
+<p>第三，本文回顾关键技术机制，包括工作负载预测、调度、整合、热感知部署、冷却优化、DVFS、Power Capping 和液冷控制。本文并不将这些机制视为独立研究主题，而是评估各机制如何作用于更大的协同层级。预测有助于检测未来的约束；调度决定工作负载在何时、何地执行；热感知部署之所以重要，是因为工作负载决策会重新分配热量；冷却优化之所以重要，是因为本地系统必须高效响应设施条件；DVFS 和 Power Capping 之所以重要，是因为硬件级功耗状态同时影响性能和热行为；液冷之所以重要，是因为高密度 AI 基础设施引入了新的本地控制变量，需要与工作负载和设施运行进行协同。</p>
+<p>在综合分析现有文献之后，本文开发一个简化的 AI 基础设施协同系统仿真原型，围绕检测、协同、优化和验证四个阶段展开。该原型建模的场景包括训练需求突增、推理需求激增、冷却约束、电价激增及低碳能源时间窗口。在每个场景下，系统检测约束、评估工作负载灵活性、建议区域级或设施级工作负载决策、触发本地设施响应，并对照 Baseline 运行策略验证结果。</p>
+<p>随后，通过 Dashboard 对协同过程进行可视化，展示约束检测、工作负载决策、区域负载平衡、本地设施响应及结果验证。主要指标包括 IT 能耗、冷却能耗、设施总能耗、估算 PUE、利用率、热裕量、热点风险、能源成本、碳强度，以及相对于 Baseline 的仿真节能收益或权衡。该原型并非旨在复现生产级超大规模数据中心的全部复杂性，也不保证现实环境中的节能收益，而是为本文的核心论点提供概念验证：能效、热稳定性和资源利用率并非独立目标，而是工作负载、区域、设施及本地控制系统协同运行所产生的系统性结果。</p>
+<p>最后，本文将所回顾的文献与提出的框架进行比较，以识别最具可行性的技术、受数据可用性或部署风险限制的技术，以及在 AI 基础设施 Fleet 范围内实现由运维人员批准的协同所需的系统架构。本文得出结论：数据中心能源研究的下一前沿并不仅在于进一步改善本地优化，而在于跨层智能，即利用机器学习系统在日益互联的 AI 基础设施中协同工作负载、电力、热、冷却及设施约束。</p>
+</section>
+<section class="report-sec" data-reveal>
+<h2 id="background">3. 背景</h2>
+<h3 data-reveal id="evolution-of-data-centers">3.1 数据中心的演变</h3>
+<p>现代数据中心并非从统一计算系统开始。早先的设施主要被当作容纳服务器、联网设备、储存装置、备用电源和冷却基础设施的建筑物。在该模型中，计算系统和设施在概念上是分开的：服务器进行了计算，网络移动了数据，储存系统掌握了信息，大楼提供了维持设备运行所需的动力和环境条件。当计算需求较小，工作负载集中程度较低时，这种观点是合理的，服务器室大多支持企业内部应用。云计算，大型互联网服务和人工智能的兴起，使得这种分离越来越不准确。</p>
+<p>Barroso, Hölzle, and Ranganathan (2019) 将现代的超大规模数据中心描述为Warehouse-Scale Computer.这个想法是核心的，因为它将数据中心从被动容器重构成计算机本身。一台Warehouse-Scale Computer不仅仅是一栋大楼内的大量服务器。它是一个协调的计算平台，其中硬件，软件，联网，存储，供电，冷却，监测和业务管理共同提供大规模数字服务。在这些环境中运行的应用程序太大，无法装在单台机器上，而且经常会跑过上百或上千个服务器。因此，设计单位不再是单个服务器而是设施级系统。</p>
+<p>这一变化改变了应当如何理解能效。如果把一个数据中心当作单个机器的集合，优化看起来主要是服务器级的问题：提高处理器效率，减少闲置功率，或提高利用率。这些方法很重要，但不完整。在Warehouse-Scale Computer中，服务器效率与联网，存储访问，工作负载部署，冗余，电力分配，冷却基础设施，故障管理等相互作用。如果工作负载位置差，如果数据移动造成网络瓶颈，如果热集中在特定的机架中，或者如果冷却系统必须过度补偿不均匀的热分配，那么更有效率的服务器仍然可以促进低效率的系统行为。本地服务器效率是必要的，但还不够。</p>
+<p>Warehouse-Scale Computer的架构也显示了为什么协同很重要。计算资源依赖于网络织件，因为分布式应用需要机器之间的快速通信。存储系统既依赖于网络设计和工作负载行为，因为数据访问模式会影响延迟，带宽，以及资源利用率。供电必须支持高密度设备，同时保持可靠性和冗余性。冷却系统在适应气流，环境条件，机架布局，以及设施设计的同时，必须去除热量。这些子系统在物理上和业务上是相连的，因此工作负载分配决定不仅仅是软件决定；它改变了功率需求的分布和设施内的热量。</p>
+<p>Barroso等人(2019)还强调,Warehouse-Scale Computer需要系统层面的思考，因为其设计约束与较小的计算系统不同。在个人计算机或单一服务器上，性能，成本和功率往往可以在一台机器内进行评价。在超大规模数据中心中，相关权衡出现在整个系统中。网络过度订阅，存储位置，硬件故障，供电，冷却间接费用，以及服务级目标都决定了计算的有效性能和成本。优化不能缩减为一层，因为如果在其他地方造成瓶颈或新的约束，改进一个组件可能无法提高整体效率。</p>
+<p>这种系统视图的紧迫性来自AI 基础设施的增长。2024美国数据中心能源使用报告显示，美国数据中心用电量在2010年代的部分地区保持相对稳定，部分原因是效率提高，云层迁移，利用率提高，以及设施做法改进抵消了数字需求的增长(Shehabi et al., 2024).这一时期的平稳增长已经结束。数据中心用电量在2023中达到176TWh,或在美国总用电量中达到4.4%，而报告则预测，通过2028可以上升到325–580TWh,或者6.7%–12.0%预计的美国消费(Shehabi et al., 2024).这种增长与AI专用基础设施紧密相连，尤其是GPU加速服务器。</p>
+<p>AI 工作负载通过提高计算密度和操作可变性来改变数据中心问题。GPU加速系统引出高功率，产生集中热量，并经常需要专门的联网，更紧工作负载协同，以及更先进的冷却。Shehabi等人(2024)将未来的GPU货运，运营功率需求,AI服务器利用率，冷却选择确定为未来电力需求的主要不确定性来源数据中心。这一点很重要，因为AI 基础设施的能量影响不只取决于安装了多少服务器。这还取决于它们被使用多少次，放置在何处工作负载，哪些冷却系统支持它们，以及设施如何高效地应对不断变化的负载。</p>
+<p>数据中心演化因此可以通过三个大阶段来理解。第一个是服务器室，计算机设备主要集中用于安全、维护和环境控制。第二个是云和超大规模数据中心，在那里设施成为Warehouse-Scale Computer支持互联网服务，云平台，以及大量分布式应用。第三是AI 基础设施，其中数据中心成为更广泛的加速系统算力容量，能量约束，热限制，以及区域电网条件的一部分。在第三阶段，单个设施仍然很重要，但已不再是完整的分析单位。它是更大的基础设施中的一个节点Fleet.</p>
+<p>Gao(n.d.) 连接仓库尺度计算机视图和基于机器学习的控制。在Google的数据中心优化作品中，数据中心被描述为机械，电气，和控制系统的复杂相互作用，具有许多可能的操作配置，非线性相互依存关系，以及大量的操作数据流。这一点很重要，因为现代数据中心不仅变得更大，而且变得可以衡量。传感器，监测系统，功率仪表，温度读数，冷却设备数据，天气条件，以及IT负载测量将数据中心转换成数据丰富的操作环境。一旦数据中心成为富于感官的系统，机器学习就成为模拟和改进他们行为的实用工具。</p>
+<p>因此，数据中心的演变支持本文的中心论点。数据中心不是装满服务器的孤立建筑，能效不仅仅是改进本地硬件或降低冷却机顶的问题。现代AI 基础设施是一个协调系统，其中工作负载，服务器，网络，供电，冷却系统，热行为，以及区域条件相互作用。机器学习在这方面的作用不仅仅是优化孤立的组件，而是帮助协调这些日益相互联系的基础设施的决定。</p>
+<h3 data-reveal id="evolution-of-ml-based-control">3.2 基于 ML 的控制方法演变</h3>
+<p>数据中心中基于机器学习的控制的兴起，是从静态规则向数据驱动决策的更广泛转变的一部分。传统的数据中心管理在很大程度上依赖于固定阈值，运维人员经验，以及启发式规则。当温度超过预先设定的阈值时，一个服务器可能会在固定的闲置期后进入低功率状态，或者一个调度器可能会主要根据资源的可用性和服务等级约束放置工作负载。这些方法可以理解，而且常常是可靠的，但它们在环境中与许多相互作用的变量发生斗争。随着数据中心的增大，密度增大，动力增强，静态控制在捕捉工作负载需求，功率需求，热生成，冷却反应，性能风险之间的关系上变得不那么有效。</p>
+<p>深入学习是这种问题的一个原因机器学习变得有用。LeCun, Bengio, and Hinton (2015) 解释道，深层学习让具有多个处理层的计算模型直接从数据中学习表示。深层学习系统不要求工程师用手设计每个特征，而是可以从高维输入中学习规律和非线性关系。这对数据中心很重要，因为相关的输入是杂乱的和大量的:IT载荷，温度读数，湿度，气流，泵速，冷水机组状态，冷却塔行为，工作负载痕迹，服务器利用率，电源测量都可能塑造系统行为。这里深层学习的价值并不在于数据中心需要图像识别型模型，而在于神经网络可以从操作遥测中模拟复杂的非线性关系。</p>
+<p>然而，预测与控制并不相同。受监督的模型可以估计未来工作负载需求，预测温度，分类热点风险，或者模型设施效率。这些产出是有用的，但它们本身并不决定联合国系统下一步应做什么。Reinforcement Learning解决了另一个问题。Sutton和Barto(2020)将Reinforcement Learning定义为学习将情况映射到行动上，以便最大限度地实现奖励信号。代理人观察环境状况，选择行动，接受反馈作为奖惩，并随着时间的推移改善行为。这种框架适用于控制问题，因为行动不仅影响眼前的结果，而且影响未来的国家。</p>
+<p>监督学习与Reinforcement Learning之间的区别对数据中心尤其重要。受监督的模型可能预测，一个架子在接下来的一小时内会受热限制。强化-学习式控制器将评价可能采取的行动，如移动灵活工作负载，调整冷却设定值（Setpoint）,改变功耗状态，或再分配负荷，并根据长期目标选择一个。这一目标可包括减少能耗，避免热点，维持服务级协议，限制硬件风险，或减少高电价的暴露。因此，数据中心控制不仅仅是一个预测问题。这是一个在安全、可靠性和性能约束下依次决策的问题。</p>
+<p>Gao的作品展示了一般的机器学习方法是如何开始进入实用数据中心操作的。Google的神经网络模型使用操作数据从IT负载，天气条件，冷却设备状态等变量中预测PUE（Power Usage Effectiveness）,以及设定值(Gao, n.d.).该模型表明，机器学习可以利用现有的传感器数据来建模性能，模拟工厂配置，确定效率机会，并支持操作决定。这是一座重要的历史桥梁，因为它表明机器学习没有作为抽象的研究思想进入数据中心。它变得有用，因为大型设施已经产生了训练模型所需的数据，而且传统的工程公式在捕获设备、天气、载荷和控制之间的非线性相互作用方面挣扎。</p>
+<p>机器学习在数据中心中的管理从此远远超出了冷却和PUE建模的范围。Ilager和Buyya(2024)将基于ML的资源管理划分为许多任务，包括资源估计、工作负载预测、电力消耗预测、SLA违约预测、服务器温度预测、热点预测、可再生能源预测、提供、调度、工作负载部署、功耗管理、冷却管理和监测。这种分类法是有用的，因为它表明机器学习不是一个应用在单一子系统中的单一技术。它是一个由各种预测、分类、优化和控制方法组成的体系。</p>
+<p>在服务器和硬件层面，机器学习可以通过预测工作负载行为和调整功耗状态比固定规则更主动地支持功耗管理。动态电压和频率缩放就是一个例子。因为处理器的功率取决于电压和频率，降低任一电压都可以降低能耗，但也可能减缓执行速度，影响服务级协议。基于ML的方法可以比静态性能权衡更能动态地估计这些性能和功率策略。在中间软件级别上，机器学习可以支持资源配置，工作负载调度，以及整合，分配正确的计算量，高效地放置工作负载，在尊重性能的同时，尽量减少未充分利用的机器约束。在设施层面，它可以支持冷却优化，热点预测，以及热感知管理。</p>
+<p>关键局限在于这些方法常常作为独立的优化域发展。预测模型预测需求。排程器设置工作负载。整合算法减少活动机器。DVFS方法调整硬件功耗状态。冷却控制器曲调设定值。热感知系统预测或避免热点。每个功能都是有用的，但每个功能只看到系统的一部分。Ilager和Buyya(2024)直接认为，由于计算和冷却是相互依存的，所以需要综合的能源-和热感知资源管理。提高服务器利用率从计算的角度看可能看起来很有效率，但它可以创建热点并增加冷却能耗成本。因此，独立地管理计算和冷却可能使整个数据中心效率低下，即使每个子系统都在当地得到优化。</p>
+<p>这就是基于ML的控制的演变与更广泛的协同挑战联系在一起的地方。早期数据中心控制主要是被动反应和基于规则的。现代的机器学习方法使得预测和子系统优化更加强大。Reinforcement Learning引入了相继控制的框架，其中行动可以随着时间的推移来评价，而不是作为孤立的一步决定。然而，中心挑战仍然是跨层协同。一个有用的AI 基础设施控制系统必须连接工作负载灵活性，区域容量，设施条件，热裕量，冷却反应，动力约束，以及服务级别的风险。因此，基于ML的下一阶段控制并不仅仅是更好的预测或更积极的自动化。它是跨越AI 基础设施互动层的协调决策支持。</p>
+<p>因此，本文件将机器学习视为一个扶持层，而不是一个独立的解决方案。深层学习为非线性操作关系的建模提供了工具。Reinforcement Learning为顺序决策提供了一个框架。数据中心特定研究显示，这些方法如何支持预测，调度，功耗管理，冷却控制，以及热感知的资源管理。主要的研究问题是，这些能力是否可以连成一个等级，帮助运维人员检测约束，协调响应，优化本地，核实整个基础设施系统的结果。</p>
+</section>
+<section class="report-sec" data-reveal>
+<h2 id="inefficiency-of-data-centers">4. 数据中心的低效问题</h2>
+<p>数据中心低效常被描述为用电量的问题，但这种框架过于宽泛，技术上没有用处。更重要的问题是系统内部的能量被浪费在哪里。数据中心通过服务器，加速器，存储，联网设备，电力分配，冷却基础设施和设施级支持系统消耗电力。在现代AI 基础设施中，这些需求来源正在增长，而工作负载则变得更加密集，变异性更大，更难于高效安排。2024美国数据中心能源使用报告估计，美国数据中心用电量在2023中达到了176TWh,并可由2028上升到325–580TWh,未来需求由GPU货运决定,AI服务器利用率，业务做法和冷却选择(Shehabi et al., 2024).在这种规模下，即使是在利用率功耗管理，或冷却效率方面小幅的提高，也能产生有意义的效果。</p>
+<p>能量浪费在数据中心中不是由一个错误的元件引起的。它产生于工作负载需求，服务器利用率，功耗状态，热条件，冷却系统，以及服务级别要求之间的相互作用。A数据中心是一个仓库规模的计算环境，而不是简单的服务器集合，因此计算，存储，联网，供电，冷却，以及设施基础设施组成一个单一的集成操作环境(Barroso et al., 2019).这个系统查看重要，因为在一个层次上作出的决定可以在另一个层次上产生成本。部署策略在提高局部热密度的同时，可以提高平均值服务器利用率。保守的冷却策略可以通过过度冷却保护硬件但浪费能量。电源管理策略可能削减芯片级用电量，但会增加延迟或SLA风险。为此原因，数据中心的低效被更好的理解为跨层协同挑战，而不是单一的优化问题。</p>
+<h3 data-reveal id="compute-waste-idle-servers-low-utilization-and-overprovisioning">4.1 算力浪费：空闲服务器、低利用率与过度配置</h3>
+<p>浪费的最直接来源是计算利用不足。Cloud数据中心是为满足高峰需求，避免服务中断，超载，以及SLA违规而设计的。这就形成了一种结构倾向，走向过度配置：运维人员部署足够的服务器，虚拟机，容器，以及处理高需求期的动力能力，尽管平均需求往往要低得多。Ilager和Buyya(2024)解释云数据中心通常被过量订阅处理峰值负载，导致一般资源利用不足。他们报告说，利用率往往在50%左右，而闲置或轻度使用的服务器仍可能消耗其峰值功率的很大一部分。服务器不会因为没有做有用的工作而停止消耗有意义的能量。</p>
+<p>服务器能量与工作负载不相称。理想的情况是，使用其10%的算力容量的服务器将消耗大约10%峰值功率。实际操作中，服务器从处理器，内存，存储，粉丝，网络接口以及辅助组件中携带Baseline功率需求。因此，低利用率可能效率低下：机器即使有用产出很小，也不断消耗电力。在AI数据中心中，这变得更加昂贵，因为GPU和加速服务器携带着高资本成本，高功率需求，以及大热力撞击。一种利用不足的GPU集束废物不仅IT 能耗，而且还有为支持该集束废物而保留的冷却和发电能力。</p>
+<p>过度配置是部分理性的。运维人员无法以最大利用率运行每个服务器，因为工作负载不确定，服务级协议很重要。备用容量太少的系统有可能超载、超常、请求下降、工作失败和用户经验退化。效率低下的原因是在供货与实际需求之间缺乏协同。当工作负载在不准确预测或动态部署的情况下被保守地提供时，该设施长期承载闲置或未充分利用的容量，在安装容量和有用计算之间留下持续的差距。</p>
+<h3 data-reveal id="placement-and-consolidation-waste">4.2 部署与整合浪费</h3>
+<p>浪费的第二个来源来自效率低下的工作负载部署。在云系中，应用程序通常运行在虚拟机，容器，或其他资源抽象体内部。资源管理系统必须决定这些工作负载运行在何处，它们得到多少容量，它们是否应该迁移，以及物理机器何时可以进入低功率状态。这些决定是困难的，因为它们平衡了能效与SLA约束，工作负载亲和性，迁移成本，内存使用，网络使用，以及活动机器超载的风险。</p>
+<p>工作负载整合是减少这种浪费的主要技术之一。其想法是将工作负载从未充分利用的服务器上移出，并将其整合到活动较少的机器上，然后将剩余的闲置的机器放入睡眠状态或关闭。Ilager和Buyya(2024)将整合确定为一种广泛使用的战略，用于增加能效在过度认购和使用不足的数据中心。他们还强调，整合不是一个微不足道的包装问题。A整合策略必须决定哪一个工作负载迁移，在哪里迁移，何时迁移值得付出代价。poor 整合可以生成SLA违规，增加停机时间，超载目的地服务器，或者造成工作负载之间的性能干扰。</p>
+<p>部署问题在集装箱和虚拟机与热力和功率并列时再次发生变化约束。策略仅重 CPU,内存，可用性可能从计算的角度看起来很有效率，同时会创建本地热点或提高冷却需求。热感知策略可以分配工作负载以减少热浓度，但这可以保持更多的服务器活动，并侵蚀整合的好处。结果是在计算效率和热效率之间权衡，并处理部署，整合，热管理作为单独的域使得权衡更难解决。</p>
+<h3 data-reveal id="scheduling-waste">4.3 调度浪费</h3>
+<p>调度浪费是在不考虑能量状态，热裕量，区域电力条件，或下游冷却需求的情况下，根据即时可用性，耐久性，或队列管理来分配工作负载。在传统云调度中，主要目标通常是满足性能要求：工作必须准时开始，在最后期限内完成，或者持有耐久目标。这些目标是必要的，但不完整。A工作负载不仅消耗算力容量；它也改变功率需求，热发电，网络流量，以及冷却负荷。</p>
+<p>能源意识调度试图通过考虑工作应在何时何地进行来减少这种浪费。有些工作负载是僵硬的，特别是延迟敏感推断任务必须迅速响应用户请求。另一些则比较灵活，如批量处理、模式培训、评价运行和内部分析，可以跨时间、集群或设施转移。如果调度忽略了这种灵活性，则在高电费、低可再生可用性、有限冷却能力或提高热风险期间，系统可运行工作负载。</p>
+<p>因此，调度不仅仅是为服务器分配工作。它涉及在系统条件下协调工作负载特性。Ilager和Buyya(2024)将调度描述为一项基本资源管理任务，其中应用程序或虚拟机器必须放在现有的物理机器上，同时满足启动时间，完成时间，以及SLA要求。当这些决定的作出时，其能量和热力后果的能见度不够时，就会出现效率低下的情况。在AI 基础设施上下文中，这一点特别重要，因为训练任务，推理尖锐，和GPU-重的批量工作负载可以产生动力和热负载的剧烈变化。</p>
+<h3 data-reveal id="power-management-waste">4.4 功耗管理浪费</h3>
+<p>数据中心当硬件功耗状态与工作负载行为不相协调时，也会有浪费能量。静态功耗管理解决渗漏功率和闲置状态，而动态功耗管理则根据利用率调整活动状态运行时功率。动态电压和频率缩放是这里最重要的机制之一。由于动态功率强烈依赖于电压和频率，降低处理器频率或电压可以降低能耗。权衡是表现可能下降，增加执行时间或违反延迟要求。</p>
+<p>困难不是DVFS本身，而是协调DVFS与工作负载布置，时间安排，以及SLA的限制。降低频率过于激烈，工作运行过于缓慢；使频率不必要地保持高，服务器消耗的电量超过需要。如果DVFS与整合独立应用，系统可能会错过更好的全球决定，比如将工作转移到更少的服务器上，以及将未使用的机器放入低功率状态。Ilager and Buyya (2024)注意到基于DVFS的优化可以应用于应用-,VM,和数据中心级的利用率度量衡，一些方法将DVFS与VM调度，整合，或应用部署相结合。因此，硬件级功耗管理不与更高层次的资源管理隔离。</p>
+<p>Power Capping又增加了一层复杂度。数据中心是围绕功率限制设计的，单个服务器可能会受到限制，无法在任何时候都绘制其最大可能的功率。这可以防止设施级别超载，但也需要智能工作负载和资源管理。如果电源盖分布不佳，一些服务器可能会受到限制，而另一些服务器则持有未使用的头室。如果施用时没有意识到工作负载，性能可能会不必要地降低。因此，电力管理浪费既源于过度使用电力，又源于分配不善的电力限制。</p>
+<h3 data-reveal id="thermal-waste-hotspots-heat-recirculation-and-overcooling">4.5 热浪费：热点、热回流与过度冷却</h3>
+<p>热电浪费是数据中心效率低下的最重要形式之一，因为几乎所有IT的电力最终都变成了热电。冷却系统必须消除这种热量，使设备保持在安全运行的限度内。如果热量分布不均匀，即使平均温度可以接受，设施也可能需要大力降温。这产生过度冷却：整个房间，过道，架组，或冷却区被保守地操作，以保护最热的地点。</p>
+<p>热点是当地气温接近或超过安全限值的地区。Dense 工作负载，贫穷的气流，架式布局，阻塞的通风口，热回流，或不平衡的部署可以引起它们。热回流发生于热排气返回服务器入口而不是与冷供应空气分开时。在空气冷却设施中，这可以迫使冷却系统更努力地工作，因为即使设备总体上产生足够的冷空气，气温也会上升。Ilager and Buyya (2021) 解释说，服务器的环境温度取决于几个因素，包括CPU热散，内含温度，以及热回流效应。这使得热预测困难而静态的热规则不可靠。</p>
+<p>冷却效率低下也来源于保守主义设定值。运维人员经常保持冷却设置低于必要水平，因为过热会损坏设备，降低可靠性，或导致停电。这种谨慎是可以理解的，但当冷却系统运行时，其安全幅度过高时会浪费能源。Gao (n.d.) 显示了为什么这很难手工解决：改变一个冷锋温度设定值可以改变冷水机组上的负载，冷却塔，热交换器，泵，以及其他设备，产生效率的非线性变化，环境天气和设备控制会进一步影响结果。冷却浪费不仅仅是由糟糕的设置导致的；它是由难以预测有多少个相互作用的系统响应控制的一个单一变化造成的。</p>
+<p>热感知工作负载管理链接计算决定直接与冷却需求。Rostami等人(2023)模型工作负载分布和冷却管理是涉及冷却参数的组合优化问题，服务器利用率，热回流效应，以及服务器温度约束。这支持论文的一个中心点：工作负载部署和冷却管理不应作为单独的系统处理。计算地点决定了热产生地点，热产生地点决定了维持安全温度需要多少冷却。</p>
+<h3 data-reveal id="facility-level-waste">4.6 设施级浪费</h3>
+<p>除了服务器和冷却，数据中心通过设施级基础设施失去能量。电力分配系统，不间断电源，变压器，水泵，风扇，冷水机组，冷却塔，照明等辅助系统都消耗电力。其中一些间接费用对于可靠性、冗余和安全性是必要的。浪费出现时，设施系统是保守运行的，大小为峰值条件，或者控制时没有足够的协同需求IT.</p>
+<p>PUE（Power Usage Effectiveness）是衡量设施间接费用的共同尺度。PUE将总设施能耗使用量与IT设备能耗相比，因此，较低的PUE一般意味着在非IT的间接费用上花费的能量较少。PUE 是有限度的，虽然。如果IT负载迅速增长，低PUE并不能保证工作负载得到高效使用，那么即使总能耗上升，一个设施也可以改进PUE.Gao(n.d.)注意到这一限制，指出PUE是一个比例，而不是设施总水平的全量衡量能耗。这对AI 基础设施很重要，因为GPU部署即使在设施管理改善时也能大大增加IT载荷。</p>
+<p>2024 LBNL报告还显示，基础设施能源仍然是总能源的很大一部分数据中心用电量，即使全国平均水平PUE有所改善(Shehabi et al., 2024).冷却系统的选择和效率是未来能源预测中不确定性的主要来源，特别是AI 工作负载提高了热密度。因此，设施级浪费不能与硬件和工作负载趋势分开。如果热密度、利用模式或冷却要求发生变化，同一设施可能在一种工作负载混合下高效运行，而在另一种混合下效率低下。</p>
+<h3 data-reveal id="regional-and-grid-timing-waste">4.7 区域与电网时序浪费</h3>
+<p>当数据中心忽略区域电力条件时，就会出现更广泛的低效率形式。电力价格，碳强度，电网压力，供水和可再生发电因时间和地理而异。一次在一个区域运行的工作负载可能与在其他地方或以后运行的同一工作负载具有不同的成本和碳影响。传统的数据中心优化经常停在设施边界，但AI 基础设施越来越多地跨区域和设施运行Fleet,这使得区域协同更为重要。</p>
+<p>并不是所有的工作负载都可以移动。延迟敏感推理可能需要运行接近用户，有些工作负载受到数据位置，隐私，遵守，或网络成本的限制。弹性工作负载是另一个问题。训练任务，批量工作负载，评价运行，一些内部流程有可能在成本较低或碳含量较低的窗口中进行排期。如果一个系统将每个工作负载视为同样紧迫和固定位置，它就失去了使用灵活性作为效率工具的机会。这不仅是一个能源问题；它是一个协同问题，涉及工作负载优先事项、区域能力、网络约束、电价、碳强度以及设施条件。</p>
+<p>随着AI 基础设施的扩展，这种形式的浪费变得更加重要。Shehabi等人(2024)强调，未来的数据中心电力需求不仅取决于AI服务器的数量，而且还取决于操作做法，平均利用率和冷却效率。如何和何时使用AI服务器。Fleet在昂贵、碳密集或受热限制的时期灵活运行的工作负载，即使每个当地设施的技术效率都很高，也可能产生不必要的费用、排放和作业紧张。</p>
+<h3 data-reveal id="inefficiency-as-a-coordination-failure">4.8 低效作为协同失效</h3>
+<p>这些浪费类的共同线程是较差的协同。计算浪费来自闲置或未充分利用的资源。部署浪费来自对工作负载到机器的低效映射。调度浪费来自忽略能源，热，或区域条件。电源管理浪费来自对电压，频率，电源盖等决定协调不力。热浪费来自热点，热回流，以及保守的冷却。设施级浪费来自冷却和动力系统，这些系统对需求作出回应，而在未来的行为中却没有可见度工作负载。区域浪费来自将每个设施视为一个孤立的终点，而不是大型基础设施系统中的节点。</p>
+<p>Ilager和Buyya(2021, 2024)反复指出同样的根本问题：计算和冷却是紧密相互依存的，但往往分开管理，优化一个子系统可能会使另一个子系统恶化。利用率的提高可能减少闲置计算浪费，但创造热点。扩散工作负载可能会减少热风险，但保持更多的服务器活动。提升冷却设定值（Setpoint）可能节省冷水机组能量但减少热裕量。降低处理器频率可能削减电源，但会延长工作。合并工作负载可能会让服务器沉睡，但集中局部热量。</p>
+<p>因此，本节将数据中心效率低下重新定义为跨层协同问题。问题不仅仅是服务器效率低下，冷却系统保守，或者排程器天真。更深层的问题是，每个子系统都倾向于对照对基础设施的部分观点进行优化。能效，热稳定性，以及资源利用率不是独立的目标。它们产生于工作负载，服务器，功耗状态，热行为，冷却系统，设施约束，以及区域条件的协调管理。这就是为什么机器学习与数据中心能量减少有关：不仅因为它能够优化单个子系统，而且因为它能够帮助检测约束，建议协调行动，并核实这些行动是否改善了系统一级的结果。</p>
+</section>
+<section class="report-sec" data-reveal>
+<h2 id="literature-review-technical-mechanisms-for-energy-reduction">5. 文献综述：降低能耗的技术机制</h2>
+<p>以下调查的机制通常作为单独的研究课题来研究。要读取它们作为一个系统的一部分，本节将每个部分映射到它所服务的协同等级层。四个角色重复。检测涵盖感知未来约束的预测机制：工作负载预测，动力预测，热预测，以及SLA-风险预测。协同涵盖在本地系统被迫吸收压力之前在时间或空间上移动工作的决定：调度，整合，区域路由，以及碳感知和价格感知工作负载转动。本地优化涵盖一旦工作到位后在设施内发挥作用的控制：冷却控制、DVFS、Power Capping和液冷。验证涵盖检查动作是否起作用的机制：仿真，数字双胞胎，前后测量，以及运维人员反馈。每一小节，凡在机制名称之后，审查有代表性的工作，并说明机制在等级中起何种作用。</p>
+<p>表格1总结了各种机制、代表性来源及其在框架中的位置。它还记录每一类工作所依据的证据类型，因为并非所有来源都具有同等的份量。同行评审的期刊和会议论文,arXiv上的预印本，公司工程博客，数据集，以及论文或未收回的手稿，在整个审查过程中都作为不同等级的证据处理。例如，被广泛引用的DeepMind冷却结果是真实世界的操作证据，但出现在公司博客而不是同行评审的地点，因此被解读为暗示性的工业证据，而不是独立核实的文献(Evans &amp; Gao, 2016).</p>
+<p><strong>表1</strong> 技术机制、代表性来源和在协同框架中的作用。证据类型缩写为PR(经同行审查),PP(预印),BL(公司博客),TH(论文)，和MS(未检索手稿).</p>
+<table data-reveal>
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>机制</th>
+<th>代表性工作</th>
+<th>方法</th>
+<th>评价</th>
+<th>范围</th>
+<th>报送的养恤金</th>
+<th>主要限制</th>
+<th>框架的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>工作负载和电力预测。</td>
+<td>Mughes等人(2025, PP);Khan等人(2022, PR)</td>
+<td>LSTM/GRU/CNN;回归和集群</td>
+<td>基于追踪的预测</td>
+<td>单一设施</td>
+<td>准确的短视GPU功率和资源预测</td>
+<td>单靠预测，没有下游行动，就不会节省任何能量</td>
+<td>检测</td>
+</tr>
+<tr class="even">
+<td>调度和整合</td>
+<td>Farahnakian等人(2014, PR);Berral等人(2010, PR)</td>
+<td>RL和ML制导部署。</td>
+<td>仿真在云纹上</td>
+<td>单一设施</td>
+<td>活动服务器减少，闲置次数减少浪费</td>
+<td>忽略热和设施耦合</td>
+<td>协同</td>
+</tr>
+<tr class="odd">
+<td>热感知调度</td>
+<td>Ilager&amp; Buyya (2021, PP); Rostami等人 (2023, PP)</td>
+<td>热感知部署，线性化控制</td>
+<td>仿真</td>
+<td>单一设施</td>
+<td>下热点和冷却负荷 (韩语).</td>
+<td>取决于热模型的忠诚</td>
+<td>协同和本地优化</td>
+</tr>
+<tr class="even">
+<td>AI 冷却优化</td>
+<td>Evans&amp; Gao (2016, BL); 周等人 (2024, MS); Jadhav&amp; Liu (2026, PP)</td>
+<td>神经 PUE 型号，基于模拟器的 RL</td>
+<td>真实部署和仿真</td>
+<td>单一设施</td>
+<td>报告的大量冷却能源减少量</td>
+<td>博客证据未被重置；成真间隙</td>
+<td>本地优化和验证</td>
+</tr>
+<tr class="odd">
+<td>DVFS和功耗感知控制</td>
+<td>刘(2024, PR);阿罗巴等人(2017, PR);马祖默德(2022, TH).</td>
+<td>DVFS,DVFS-意识整合 (英语).</td>
+<td>仿真在真实的痕迹</td>
+<td>服务器到设施</td>
+<td>较低的动态功率</td>
+<td>如果与部署不协调，则退步</td>
+<td>本地优化</td>
+</tr>
+<tr class="even">
+<td>液冷和 AI 基础设施</td>
+<td>Naug等人(2024, MS)</td>
+<td>RL 控制液冷环</td>
+<td>仿真</td>
+<td>单一设施</td>
+<td>密集架子的可持续性收益</td>
+<td>窄，硬件专用</td>
+<td>本地优化</td>
+</tr>
+<tr class="odd">
+<td>多智能体和集成优化。</td>
+<td>Jayanetti等人(2024, PR);姚等人(2022, PR);哈迪等人(2025, PP)</td>
+<td>多智能体 RL</td>
+<td>仿真</td>
+<td>Fleet</td>
+<td>协调的多资源控制</td>
+<td>非定型性、部分可观察性、规模</td>
+<td>协同</td>
+</tr>
+<tr class="even">
+<td>能源采购和电网互动</td>
+<td>Li等人(2025, PP);Bahi等人(2026, PP);Venkataswamy&amp; Grimshaw(n.d., MS)</td>
+<td>市场和碳感知调度</td>
+<td>仿真</td>
+<td>Fleet 和网格</td>
+<td>通过时间和市场降低碳和成本</td>
+<td>由SLA和网络约束组成</td>
+<td>协同</td>
+</tr>
+</tbody>
+</table>
+<h3 data-reveal id="workload-forecasting">5.1 工作负载预测</h3>
+<p>工作负载预测是机器学习在数据中心能源管理中最常见的切入点之一。基本目标是在系统被迫做出反应之前预测未来的需求。在云和AI数据中心，这种需求可能表现为CPU的利用，内存利用,VM寿命，磁盘吞吐量，网络吞吐量,GPU电源抽取,IT总负荷，或设施级的电力需求。预测帮助是因为对即将发生的事情进行估计，资源管理比较容易。一个排班员如果知道需求会上升，就可以更明智地安排工作。一个冷却系统如果知道GPU功率会增加，就可以准备更高的热负荷。一个电源管理器如果能区分一个短暂的闲置期和一个较长的低需求窗口，就可以更有效地调整服务器状态。</p>
+<p>最近以大赦国际为重点的工作表明，为什么这一问题变得更加紧迫。Moughees等人(2025)认为,AI-中心数据中心可以从推理突起，训练中断，冷起，停工，工作负载转移等方面经历快速的动力需求波动。这些波动是难以明确模拟的，因为AI 工作负载从设施和网格的角度来看，经常表现得像黑匣子运维人员。本文提出了短期GPU电源预测的数据驱动工作流程，使用LSTM,GRU,以及1D-CNN架构。使用麻省理工学院的超云数据集，作者在一秒颗粒度时的功率模型GPU有300-步回望窗口和90-秒预测的视野。他们的结果显示，这三种建筑都能够跟踪短期GPU功率趋势，在被测试的模型中LSTM表现最好。</p>
+<p>这个AI特异性预测的工作很重要，因为AI数据中心载荷不仅很大，而且变化也很快。Mughes等人(2025)形容现代AI 工作负载具有高功率密度GPU,非线性缩放行为，以及尖锐的短期变异。常规云工作负载已经难以预测,GPU-重力AI 工作负载会增加更集中的功率和热效应。在这方面，一个有用的预测不仅仅是每日或小时需求估计。它可能需要在数秒或数分钟内运行，以便运维人员，资源管理器，以及可能时的网格系统能够准备快速的负载变化。这与培训集群，推理集群，高性能计算环境特别相关，在这些环境中，功率坡道可以足够大，可以到达设施边界。</p>
+<p>Khan et al. (2022)对云提供了更广泛的视角预测，在云中研究工作负载预测和能量状态估计数据中心。他们的贡献是认为许多现有的预测系统过于狭隘地注重CPU和内存的利用。他们认为，资源预测还应考虑提供CPU和内存，磁盘，网络吞吐量，因为这些变量影响主机能耗和资源管理决定。论文评价了几种方法，包括线性回归，山脊回归,ARD回归，弹性网，以及GRU,GRU在工作负载预测任务中表现最好。对于能量状态估计，作者避免直接测量VM级能量，因为很难在软件层面进行观测，尤其是对于内存和磁盘等组件。相反，它们根据影响能耗的特性，将VMs分组为耗能状态。</p>
+<p>这两篇论文的对比颇具启发性。Mughees et al. (2025) 目标短期GPU 功率预测 for AI 数据中心，其中主要问题是快速功率变化。Khan et al. (2022)针对更广泛的云资源预测和能量状态估计，主要挑战在于捕捉到足够的工作负载特性以支持资源管理。它们共同表明预测可以在不同的级别发生:GPU 功率,VM资源需求，宿主能量状态，以及设施负载。目标变量和预测地平线取决于预测所要支持的下游行动。</p>
+<p>在这里，限制变得很清楚。预测本身并不能节省能量。一个模型可以准确地预测需求猛增，但如果该预测不能反馈调度，冷却,DVFS,Power Capping,能源采购，或区域部署，该模型只是描述性的。它告诉运维人员会发生什么而不减少浪费。Ilager and Buyya (2024) 将工作负载预测，资源估计，功耗预测,SLA违规预测，热预测归类为数据中心资源管理系统内的机器学习任务。这种分类法将预测定位在一个更大的控制堆内：预测是资源管理系统的一个功能，而不是最终目标。</p>
+<p>因此，预测的实际价值取决于整合。短期GPU电源预报可触发冷却准备，防止电源突起，或告知电网化需求响应。VM工作负载预测可以支持主动提供，减少过度配置，或改进整合。能量状态估计可以帮助调度器避免将工作负载放置在可能变得低效或超载的主机上。热预报有助于防止热点。但这些好处只有在预测与行动相关时才存在。预测最好作为检测层的数据中心优化：它检测到未来的约束，但必须提供协同和控制决定以产生真实的节能收益。</p>
+<h3 data-reveal id="workload-scheduling-and-consolidation">5.2 工作负载调度与整合</h3>
+<p>工作负载调度和整合解决能源问题的不同部分。他们不问需求会是什么，而是问工作应该在哪里进行以及有多少机器应该保持活动。这个想法是直截了当的：如果工作负载在太多的服务器上过于分散，许多机器仍然保持轻度使用，同时仍然画出它们峰值功率的很大一部分。将工作负载整合到更少的机器上，让其余的人进入睡眠状态或关闭状态，切断闲置的能量，并经常减少冷却负荷。整合也创造了风险，虽然。将太多的工作装入太少的机器上，性能可以降解,SLA违反会上升，局部热密度会攀升。</p>
+<p>Berral et al. (2010)为能源意识操作提供了基于机器的早期学习调度框架。他们的方法结合了机器操作/关闭控制，功耗感知整合，以及预测功耗的模型,CPU负载，以及SLA计时，然后利用这些预测在不确定的情况下改进部署。这很重要，因为真正的调度决定往往取决于缺少、吵闹或不准确的信息。用户可能无法准确指定工作负载持续时间,CPU需求，或性能敏感性。一个能够从过去的行为中预测这些量的调度器可以比纯粹的静态策略做出更好的决定整合。Berral等人在对具有代表性的不同工作负载进行模拟评估时发现，这种方法几乎实现了最佳安置，随着不确定性的增加，效果更好。</p>
+<p>Berral et al. (2010)的优点在于它将调度作为控制周期问题而不是一次性部署决定的框架：系统收集测量数据，预测工作负载和动力行为，放置任务，并评价结果。其局限性在于该方法仍然大多以计算为中心，侧重于CPU依赖工作负载，功耗,SLA计时，以及机器在/关闭周期。它没有深入地整合热态，气流，冷却需求，或设施级约束。这使得它成为一份有价值的早期调度的论文，但也说明了调度研究的更广泛的局限性：调度器倾向于将数据中心视为一个计算集群，而不是一个组合计算-热系统。</p>
+<p>Farahnakian等人(2014)使用Reinforcement Learning扩展了整合的想法。他们基于RL的动态整合方法学习一个主机何时应该根据当前的资源需求在活动模式和睡眠模式之间切换。该剂不需要事先知道工作负载行为；它从与环境的相互作用中学习，并随着条件的变化而适应。在CloudSim中用真实的PlanetLab工作负载从一千多台虚拟机中留下的痕迹进行了评价，这种方法在保持性能的同时降低了能耗，比几个Benchmark 整合策略。</p>
+<p>这种强化学习方法很重要，因为整合自然是相继的。将一个主机放入睡眠模式可能节省现在的能量，但如果需求增加，必须重新启动主机，则会在稍后产生成本。迁移VMS可能会减少活动机器的数量，但会增加间接费用，停机时间，以及SLA风险。RL很有吸引力，因为它可以学习策略，它考虑到延迟的后果，而不仅仅是即时使用。然而,Farahnakian等人(2014)也暴露了一种常见的部署限制：评价是以模拟为基础的。CloudSim可以进行规模的可重复实验，但是它不能完全捕捉到生产约束，如不同的硬件，不可预测的故障，网络拥塞，迁移副作用，热动力学，以及运维人员安全要求。</p>
+<p>Arroba et al. (2017)通过将整合与动态电压和频率缩放连接起来，增加了另一层。DVFS通过改变运行频率和电压来减少处理器的功率，而VM整合则减少活动物理机器的数量。这些机制经常被单独研究，但它们相互影响。整合策略将工作负载装入较少的机器上，从而改变利用率，进而影响DVFS状态的适当。ADVFS策略降低频率影响性能，这可以影响一个部署决定是否违反QoS约束。Arroba等人提出了一个DVFS-感知器整合策略，用于计算在绘制虚拟机图时所需的DVFS配置，目的是在不降低性能的情况下减少电力消耗。这是一个重要的桥梁，因为它将服务器级功耗管理和数据中心级整合视为相连的决定，而不是独立的机制。</p>
+<p>最近的工作将调度问题从虚拟机转移到容器和微服务。Dong et al. (2025) 提出 PAX,一种能感和能量感知的Kubernetes调度器，使用Bayesian 优化调制调用不同服务器硬件的吊舱缩放和吊舱部署。PAX在DeathStar Bench酒店预订Benchmark上得到评价，该预订包含多种相互依存的微服务。这是一个比简单的VM 部署更现代的调度上下文，因为微服务产生复杂的依赖链：一个用户单请求可能会触发跨越多个吊舱和节点的许多服务。PAX显示，调度可以降低能量，同时也可以提高尾部的耐久性，支持更多碳感知地使用多样的硬件。作者报告说,PAX可以实现比Baseline调度器低得多的P99延迟，混合的旧和新硬件配置可以在保持或改进性能的同时降低功率。</p>
+<p>PAX是有用的，因为它反映了现代云基础设施的方向，许多真正的系统都是集装箱化的，多种多样的，以微观服务为基础的。一个只说明CPU分配原因的调度器可能会错过在较新的硬件上放置延迟敏感播客的机会，同时将要求较低的服务放在旧的硬件上，否则会闲置。然而,PAX在全面协调方面仍然有限AI 基础设施。它侧重于吊舱缩放，节点部署，耐久性，动力，以及硬件的异质性，尚未与冷却系统进行深度协调，热裕量，区域能源价格，或碳强度。纸框多目标优化作为未来工作，这强化了调度正在向更广泛的协同发展，但尚未完全实现这一点。</p>
+<p>在这些文件中，也出现了同样的模式。时间安排和整合可以通过增加利用率、关闭闲置能力以及更明智地安排工作负载来减少浪费，而机器学习则通过预测工作负载行为、估计能量和SLA效应或学习策略在不确定的情况下加以改进。但调度在忽略性能和热约束时也会产生新的问题。合并工作负载可能在创建热点时切断闲置电源。扩散工作负载可以减少热风险，同时保持更多的机器活动。降低频率可能会在延长任务的同时节省电量。因此，只有优化利用的调度器才能产生不良的系统层面结果。调度和整合是必要的机制，但它们必须与热管理，冷却控制，功耗状态和SLA风险相协调。</p>
+<h3 data-reveal id="thermal-aware-scheduling">5.3 热感知调度</h3>
+<p>热感知调度是计算调度和冷却优化之间的桥梁。其中心思想是工作负载部署不仅是一个计算决定，而且还是一个热控制决定，因为产生热量的地方移动计算变化。由于冷却系统响应热量的物理分布，一个部署策略可以根据它如何传播工作负载在机架，行，或房间之间，提高或降低冷却需求。这使得热感知调度成为了为什么不能将数据中心优化视为一组孤立的子系统的最明显的例子之一。</p>
+<p>Rostami等人(2023)为问题提供了一个有用的框架。他们的纸张会提出数据中心工作负载和冷却管理作为动力优化问题，涉及服务器利用率，冷却参数，热回流效应，以及服务器温度约束。该模型将冷却功率作为CRAC参考温度，气流速率等冷却变量和冷却水温的函数，并将IT功率作为服务器利用率的函数处理。优化必须尽量减少功耗，同时将服务器的温度保持在安全红线限制下并满足性能约束。这直接链接工作负载部署, IT 电源，热能行为，和冷却控制。</p>
+<p>热力模型是使这种方法具有独特性的原因。一个简化的计算调度器可能只需要知道服务器是否有足够的CPU,内存，或者GPU 容量。热感知排程器还必须知道分配给该服务器的工作如何影响本地的输入温度，热回流，以及冷却努力。Rostami等人(2023)明确包括热回流，因此服务器的内含温度不仅取决于自身耗电量，也取决于热量如何穿过房间。这使得热感知调度硬化：一个工作负载的热效应取决于数据中心的物理布局，冷却配置，以及工作负载运行在附近。</p>
+<p>本文还突出了准确性优化为何困难。根本问题可能涉及冷却参数和温度场之间的非线性关系，反复调用一个详细的热模型在计算上是昂贵的，特别是当模型需要数字而不是闭合式溶液时。Rostami等人通过将非线性系统线性化，形成整数线性编程问题，提出启发式来近似解来解决这个问题。其结果表明，热能知工作负载分布可显著降低仿真的冷却功率，其评价的场景的降温量超过30%.作者们谨慎地将这视为一个模型和仿真结果，而不是普遍生产节约的证明。</p>
+<p>这部作品很有价值，因为它在数学上使这种耦合正式化。决定变量包括工作负载利用和冷却变量，约束包括性能和温度。这正是协同层需要的结构：系统不能在不问冷却系统是否能够安全有效地处理由此产生的热量的情况下决定工作地点。如果冷却已经受限，将柔性工作负载从热区向外转移可能比提高风扇速度或降低供应温度更有效。如果一个设施有热裕量，排程器可以更加积极地合并，以切断闲置计算浪费。</p>
+<p>Ilager和Buyya(2021, 2024)在调查一级支持这一论点。它们确定需要综合的能源和热感知资源管理，因为计算和冷却传统上是分开管理的，尽管它们彼此影响很大。提高计算利用率可以提高服务器效率，但也可以创造热点并增加冷却能耗使用，因此独立管理计算和冷却即使每个子系统都自行优化，也会留下效率低下的问题。热感知调度是一个实用的响应，因为它使计算调度器的能见度进入热效应。</p>
+<p>热感知调度也解释了纯粹基于利用的弱点整合。整合算法可能成功减少活动服务器的数量，但如果将密集的工作负载打包到同一个机架或行中，可以创建本地热点。然后，制冷系统可能需要提高气流或降低跨大区的供应温度，侵蚀或消除整合的收益。A热感知排程器则可能分配工作负载以降低峰值温度，代价是使用更活跃的服务器和更高的闲置功率。正确的决定取决于计算能量和冷却能耗之间的权衡。</p>
+<p>因此，本节与论文的协同论文直接相连。工作负载部署改变热量分布。热量分布会改变冷却需求。冷却需求变化设施能耗使用。设施约束确定未来工作负载是否可以安全放置。调度不仅是一个资源配置问题，而且是热控制的一部分。数据中心任何严重减少能量的机器学习框架都必须将工作负载部署和冷却反应视为共同决定，而不是将优化任务分开。</p>
+<h3 data-reveal id="ai-cooling-optimization">5.4 AI 冷却优化</h3>
+<p>冷却优化目前是机器学习在数据中心中应用证据的最强领域。与更广泛的工作负载协同相比，冷却提供了更清晰的控制变量，丰富的传感器数据，可衡量的能量结果，以及直接的操作目标：在使用更少的能量的同时安全地去除热量。冷却系统包括风扇，泵，冷水机组，冷却塔,CRAC单元，空气冷却装置，阀门，气流设定值，冷却水设定值，供气温度，湿度控制，以及液冷循环。这些系统十分复杂，静态规则往往保守，但结构上足以机器学习从操作数据中模拟他们的行为。</p>
+<p>Gao的Google数据中心优化论文是这里的基础来源。Gao(n.d.)将现代数据中心描述为机械，电气，以及控制系统的复杂相互作用，其中可能的操作配置和非线性相互依存的数量使得手动优化变得困难。微小改变冷锋温度设定值可以改变冷水机组，冷锋塔，热交换器，泵及相关设备上的负载，对总效率产生非线性效应。Gao开发了一个接受操作传感器数据培训的神经网络，以预测PUE（Power Usage Effectiveness）,使用IT载荷，天气条件，冷水机组和冷却塔的数量等变量运行，泵速，温度设定值。报告的PUE预测误差非常低，表明机器学习可以从现有的遥测中模拟冷却性能。</p>
+<p>Gao的工作的意义不仅是准确的预测PUE.它解释了为什么数据中心一开始就适合机器学习。大型设施在数千个传感器上生成数百万个数据点，但这些数据中的大部分历来用于监测，而不是优化。一旦数据存在，机器学习可以模拟对于简单的工程公式来说过于非线性或过于高维的关系。Gao的模型也支持灵敏度分析，让运维人员模拟冷却参数的变化会如何影响PUE,然后应用到真正的设施中。这是后来的冷却系统扩展的探测-推荐逻辑的早期版本。</p>
+<p>DeepMind和Google部署证据很重要，因为它表明基于ML的冷却优化已经超越了纸质模型。Evans和Gao(2016)报告说,DeepMind的系统将用于冷却的能量Google数据中心减少了40%，这大致相当于在计算电力损失和其他非冷却效率低下之后，总体PUE的15%改进。该系统利用经过历史操作数据培训的神经网络来预测未来的温度和压力条件，并推荐冷却设备的动作。这个来源应该谨慎使用，因为它是公司博客而不是同行评审的论文，但它仍然提供了有用的真实世界证据，证明机器学习可以在冷却方面带来重大的操作改进。</p>
+<p>最近的工作使冷却控制更加正规和安全意识更高。Zhan et al. (2025) 提出一个物理知情的离线Reinforcement Learning框架，用于数据中心冷却优化。他们的系统专注于地板层的空气侧冷却，其中多个空气冷却装置向服务器室提供冷空气，可控变量是每个ACU的风扇速度和阀门打开。状态包括温度和湿度读数，服务器机架温度,ACU操作状态，进出空气和水温，以及服务器功耗等外部因素。奖励功能通过惩罚高风扇速度，阀门开启，冷锋温度违规,ACU离开空气温度违规等手段，平衡节能收益与温度安全。</p>
+<p>本文尤其强烈，因为它在工业冷却：安全性方面面临RL部署的主要障碍。在线Reinforcement Learning生产风险数据中心，因为模型必须探索在现场设施中的行动，勘探不良可能违反热限制。詹等人转而使用离线RL,学习历史操作数据，并通过图神经网络和热动力学模型加入物理学知情结构，旨在捕捉传感器和ACU之间的空间与控制依赖性。部署证据对于这篇文献来说异常有力：框架在大规模生产数据中心中被验证，用于闭锁式ACU控制，实验时间为2000小时，且14%–21%冷却能耗在不侵犯安全或操作的情况下节省了约束。</p>
+<p>Meta基于模拟器的RL作品提供了不同的部署路径。Zhou et al. (2024)开发基于物理的模拟器，用于数据中心冷却，并培训RL策略离线，以控制供应气流定点。他们的仿真器预测寒热行为，在正常条件下平均绝对错误为1°F.据报道，在一个试验数据中心地区，生产模型平均将供应风扇能耗减少20%，平均将用水量减少4%。这种方法解决了来自仿真器方面的同样的安全问题：该模型不是在现场设施上探索，而是在部署前在校准物理仿真中学习。其限制在于仿真器质量决定了策略的可靠性，而高纯度仿真可能很昂贵，适合具体地点，并且容易受到模拟到现实差距的影响。</p>
+<p>Jadhav 和 Liu (2026) 将冷却优化扩展至采用液冷的高性能计算系统。他们利用 Frontier E 级超级计算机一整年、每 10 分钟采集一次的遥测数据，建立物理引导的机器学习框架以识别冷却效率低下的问题。该系统训练具有单调性约束的 LightGBM 代理模型，根据冷却液流量、温度与服务器功率预测设施辅助设备的功耗。该模型预测辅助功耗的误差较低，并能在多数测试样本中将 PUE 估计在较窄的范围内。作者进一步用它识别多余的冷却能耗并评估反事实设定值变化，如小幅调整供液温度和各子回路流量；结果发现，在满足安全约束的前提下，通过小幅调整即可回收相当一部分已识别的过剩能耗。</p>
+<p>这种液体冷却工作对AI 基础设施很重要，因为密度GPU和HPC系统越来越依赖液体或混合冷却。空气侧冷却优化仍然很重要，但AI集群引入了更高的机架密度，更高的热通量，以及冷却剂供应温度，潜流速率，回温，热阻设备等新的控制变量。Jadhav和Liu的框架不是一个活 RL 控制器；它更接近一个可解释的数字孪生和一个反事实推荐系统。这使得它非常适合操作员的配置协同：它不是声称完全自主，而是发现效率低下，提出小的安全改变，并量化预期的节省。</p>
+<p>在冷却文献中，有几种模式突出。首先，冷却优化比其他大多数数据中心ML机制有更清晰的部署证据；Google的神经网络建模,DeepMind的冷却部署,Meta的模拟器RL飞行员，以及Zhan等人。其下线RL生产实验都显示机器学习在现实或生产相邻的环境中可以提高冷却效率。第二，冷却系统拥有丰富的传感器数据，它适合有监督的学习，代建模，离线RL,以及基于模拟器的RL.第三，安全约束为中心：温度阈值，湿度极限，设备运行范围，冗余要求不能因节能收益而违反，因此最强的论文包括安全感知奖励功能，运维人员护栏，离线学习，物理知情模型，或仿真在直播前部署。</p>
+<p>限制在于冷却优化通常仍然是局部的。冷却控制器可以降低风扇能量或改进PUE,但它可能不会决定是否应当将工作负载的柔性从受热约束的房间转移，是否应当将培训延迟到低碳窗口，或者另一个区域是否拥有更多的热裕量。因此，冷却优化是机器学习能够优化一个子系统的最强证据，但单靠它是不够的。下一步是将冷却控制与工作负载预测，热感知调度，设施约束，以及区域协同连接起来。在这个更广泛的等级中，冷却优化成为最后的局部执行层：它使设施在工作负载和部署决定已经定型了热负荷后能够有效响应。</p>
+<h3 data-reveal id="dvfs-and-power-aware-control">5.5 DVFS 与功耗感知控制</h3>
+<p>动态电压和频率缩放是减少数据中心能耗的主要服务器级机制之一。其想法是处理器并不总是需要以最大电压和频率运行。因为动态功率很大程度上依赖于电压和频率，所以降低任一电能都可以削减能耗。刘(2024)将DVFS描述为一种根据工作负载要求调整处理器电压和频率的动力管理技术，让系统平衡计算需求与功耗。在数据中心中，这一点很重要，因为服务器运行的频率往往低于最大利用率，因此当工作负载不需要完全性能时，固定的高频操作废物功率。</p>
+<p>但是,DVFS不提供免费节能收益。降低电压或频率会降低功率，但也能够减慢计算，增加执行时间，并降低性能的风险。这创造了中央权衡：系统必须减少电力，而不会违反服务级别协议或服务质量要求。过于激烈的DVFS策略可能会对延迟敏感工作负载造成响应时间的违反，而如果仍然遵守最后期限，对批量的工作负载来说，较低的频率可能是可以接受的。对于AI培训来说，权衡更为复杂，因为降低频率可以延长培训时间，并改变全部工作消耗的总能量。因此，功耗感知控制器不仅必须权衡瞬时服务器的功率，而且必须权衡工作负载紧急性，执行时间，以及性能约束。</p>
+<p>Arroba等人(2017)在这里特别有用，因为他们将DVFS与虚拟机整合连接起来，而不是把它当作一个孤立的硬件机制。他们的论点是,DVFS和整合都广泛用于减少数据中心能量，但经常独立应用，这有问题，因为整合改变服务器利用率，影响DVFS状态是适当的，而DVFS改变执行速度，并可能影响整合决定能否满足QoS约束。他们提出一个DVFS-意识整合策略，考虑绘制虚拟机时所需的频率配置，目的是在保持服务质量的同时降低能量。</p>
+<p>这一框架与文件相符，因为它表明功耗感知控制是一项协同任务。整合通过提高利用率和减少活动服务器数量来减少静态消耗。DVFS通过调整电压和频率来减少动态消耗。如果两者不协调，一个机制可以削弱另一个机制。将工作负载整合到更少的机器上，可能会提高利用率，以至于不再可能进行低频操作，如果不考虑VM部署，降低频率可能会造成不必要的违反SLA.Arroba et al. (2017) 使用真实的云痕和基于真实服务器的动力模型在CloudSim中评价其方法，在动态工作负载条件下报告节能收益最多41.62%.这支持这样的想法，即协调部署和功耗状态可以超越孤立DVFS或孤立整合。</p>
+<p>Mazumder (2022) 增加了机器学习特有的DVFS角度。传统的DVFS策略经常是反应性的：系统观察工作负载或性能计数器，然后在事后调整电压和频率，由于电压和频率变化不是瞬时的，这可能造成过渡延迟。Mazumder主张采用一种预测方法，其中机器学习从任务调度，核心利用率，核心类型，以及工作负载特性来估计处理器芯的电压和频率要求。拟议中的系统分组具有类似要求的核心，以便它们可以共享操作设置，试图将每个核心DVFS的效率与低于完全独立的每个核心电压调节的间接费用相结合。</p>
+<p>因此，机器学习在DVFS中的值是预测和适应的。一个基于ML的控制器不采用固定规则，例如当利用率下降到阈值以下时降低频率，而是可以学习工作负载特性、核心利用率、内存访问行为、执行期限和功耗状态之间的关系。Mazumder (2022) 监督审查，以及Reinforcement Learning从工作负载行为中预测适当电压频率设置的方法。这一点很重要，因为现代工作负载并不统一：一个CPU捆绑的任务，一个内存捆绑的任务，一个延迟敏感的服务，一个背景批量的工作可以非常不同地容忍较低的频率，即使它们的使用看起来相似。</p>
+<p>更广泛的资源管理文献支持这一点。Ilager和Buyya(2021)将服务器级功耗管理归类为静态和动态管理，属于DVFS动态运行时间控制，并强调资源管理必须同时考虑能量，性能，热行为，以及QoS.这很重要，因为DVFS 影响大于处理器的功率。较低的功率会减少热力生成，这可能会减少冷却负荷，而较慢的执行可能会使服务器的运行时间更长，这可以提高一些工作负载的总能量。因此，光靠瞬间CPU减电不能判断一个好的DVFS策略。</p>
+<p>主要结论是DVFS是有用的，但本身是不够的。在硬件层面上，它会减少动态电源。在服务器一级，它可以使能源的使用适应工作负载的强度。在数据中心一级，当与工作负载部署，整合,SLA,约束以及热态协调时，它变得最有价值。因此,DVFS应被当作一个更大的协同等级内的地方电控机制，而不是第一个控制表面。工作负载部署和调度确定计算发生地点；DVFS然后帮助每个活动服务器运行更接近满足工作负载所需的最小功率。</p>
+<h3 data-reveal id="liquid-cooling-and-ai-specific-infrastructure">5.6 液冷与 AI 专用基础设施</h3>
+<p>AI 基础设施改变了冷却问题，因为加速器-强度服务器产生的热密度远高于传统的云工作负载。2024劳伦斯伯克利国家实验室报告将GPU加速服务器，运行利用率，冷却系统选择确定为未来美国不确定性的主要驱动力数据中心电力需求(Shehabi et al., 2024).这很重要，因为AI数据中心并非仅仅是普通云设施的较大版本。它们经常含有密集的GPU集群，大功率架，专用网络，以及更紧凑的热约束。空气冷却仍然可以在许多环境中工作，但高密度AI和HPC系统越来越将运维人员推向液体或混合冷却结构。</p>
+<p>液冷引入了一个新的控制层。在空气冷却设施中，主要控制变量可能包括风扇速度，供应空气温度，冷却水温，气流，以及CRAC或CRAH操作。在液冷设施中，系统还必须控制冷却剂流速，供应和返回液温，泵操作，热交换器行为，压降，有时还有二级冷却循环。这些变量坐落在物理上接近热源，这可以改善除热，但也造成了新的优化问题。液冷系统可以浪费能量，如果泵运行得比必要的更硬，如果供应温度过于保守，或者冷却剂流量与工作负载不匹配。</p>
+<p>Naug等人(2024)提供了本节的主要技术论证。他们的论文提出RL-LC,是液冷数据中心的强化学习控制器，专注于高性能的计算环境，在液冷散热比空气冷却好的地方部署密集的加速器。RL-LC控制冷却剂流速和供应液温，使冷却系统能对工作负载和环境条件作出动态反应。论文采用了适合模拟或数字双胞胎的定制分析液冷模型，并报告与工业标准ASHRAE指南相比，在能耗和碳排放中平均减少约4%.</p>
+<p>重要的一点不仅在于降低百分比，而且在于控制结构。Naug 等人 (2024) 型号为主液冷环，冷却剂通过冷板流动，从服务器组件吸收热量，通过热交换器，再循环。因此，冷却优化取决于处理器利用、服务器温度、泵操作、热交换器性能、冷却剂流动和供应温度之间的相互作用。强化学习控制器学习在不断变化的条件下调整液冷动作，而不是持有单一的保守设定值。论文指出,RL-LC可以缩放到更大的HPC数据中心，后来可以扩展到二级冷却环路和更整体的能量优化。</p>
+<p>这里液冷连接到更广泛的AI 基础设施论文。液冷没有取消对协同的需要；它增加了可控制变量的数量。当AI集群经历训练激增时，液冷系统可能需要提高冷却剂流或降低供应温度。但在这样做之前，基础设施层可能会问，工作负载是否可以及时转移，放置在另一个设施，或者用更多的热裕量在硬件之间分配。当地液冷优化实力强大，但不应被迫补偿贫困工作负载部署或薄弱的区域协同。</p>
+<p>Kahil等人(2025)通过审查Reinforcement Learning和深Reinforcement Learning为数据中心能效提供更广泛的支持。它们的审查既包括冷却系统，也包括信息和通信技术系统，包括任务调度、资源分配、VM部署、整合和网络交通管制。这一点很重要，因为液冷属于同一更大的趋势:RL不仅用于调制单一的设定值，而且用于管理约束下复杂的顺序决定。Kahil等人还查明了重要的研究差距，包括有限的实时验证和跨多个系统联合优化的必要性。这一警告值得注意，因为许多液体冷却RL结果仍然是模拟或数字双倍制的，而不是广泛用于生产。</p>
+<p>Jadhav和Liu(2026)从更可解释的角度支持液体冷却的论点。他们的工作使用来自边疆exascale超级计算机的一年10-分钟分辨率数据，该计算机使用暖水液冷，并配有多个冷却剂子卢布。他们训练一个物理导引代用器，从冷却剂流速，温度，和服务器功率来预测设施附属功率，然后用它来识别多余的冷却能耗并评价小的安全反事实调整。这不是像RL-LC那样的RL控制器，但它证明了同样的原理：液冷生成详细的遥测，可以推荐安全的设定值改变，旗帜低效的操作制度，并支持运维人员审查。</p>
+<p>主要的局限是，关于液冷的研究仍然过于局部化。控制器可以在单个设施内优化冷却剂流量和供应温度，但AI 基础设施决定往往会更高。工作负载可能具有灵活性。一个区域可能拥有更便宜或更清洁的电力。另一设施可能有更多的热裕量。培训工作可能不拖延。本地液冷控制器无法决定其中任何一项；它只能在工作完成后优化冷却反应。</p>
+<p>因此，液冷应理解为AI特定基础设施所必需的局部执行层，而不是整个解决方案。这一点特别重要，因为GPU-dense系统产生高热密度，液冷给予运维人员更直接的除热控制。但最强的架构是等级：工作负载和区域协同决定工作在何处和何时运行，设施协同评价功率和热裕量，然后液冷优化局部物理反应。在该等级中，液冷是AI数据中心最重要的最终控制层之一。</p>
+<h3 data-reveal id="multi-agent-and-integrated-optimization">5.7 多智能体与集成优化</h3>
+<p>多智能体Reinforcement Learning是文献中与本文协同论文联系最紧密的部分。与单代理控制不同，多智能体系统是为决策在多个角色，地点，或子系统之间分布的环境而构建的。这比单一集中控制器更适合数据中心基础设施，因为现代基础设施分布在服务器，架子，集群，设施和区域之间。工作负载，网络流量，冷却系统，动力约束，以及可再生的可用性，每个可能只能从系统中的不同点部分观测到。多智能体方法具有吸引力，因为它们可以建立分散控制的模式，同时仍然鼓励合作成果。</p>
+<p>Jayanetti et al. (2024) 提供了最强的例子。他们的论文提出了一个多智能体深层强化学习框架，用于跨越分布式云数据中心的可再生能源认识工作流程调度。由于若干原因，这个问题很难解决。工作流调度已经很困难，因为任务可以有依赖性，常常以定向循环图来表示。调度跨越多个地理分布的数据中心又增加了一层，因为每个站点都有不同的容量，网络条件，以及执行成本。当某些数据中心使用可再生能源时，问题就变得更加严重，因为可再生发电是断断续续的，并且取决于位置。Jayanetti等人认为，传统的工作流程调度和单剂RL并不适合这种分散的，适应性的控制水平。</p>
+<p>它们的框架采用分级多智能体设计。一个Global RL代理为数据中心分配工作流程任务，而本地的RL代理为每个数据中心内的节点分配任务。这反映了基础设施的实际等级协同：跨越分布式Fleet的全球决策路线，然后由当地决定如何在一个设施内开展工作。该系统采用集中式培训和分布式执行，因此特工人员可以在培训期间使用彼此的额外信息，但在执行期间却根据当地观察采取行动。这种结构是有用的，因为真正的多云系统往往无法随时假定完全的全球可观察性。</p>
+<p>报告的结果是强劲的。Jayanetti等人(2024)发现，他们的方法减少了工作流程执行的能量消耗47%，同时保持了与基准算法的可比较性，优化后的多剂技术也比通用的多剂方法学习得更快。就本文而言，关键点不是数字结果，而是控制问题的结构。系统协调工作负载执行跨越多个数据中心，同时计算可再生能源可用和执行时间，比孤立的冷却或服务器级优化更接近基础设施协同。</p>
+<p>姚等人(2022)在数据中心网络中提供了MARL的又一例子。他们的论文提出了网络负荷平衡，作为分散的部分可观察的马尔科夫决定过程。这是一个有用的案例，因为网络载荷平衡器的观测有限：它们可能不检查完全的应用层载荷，多个载荷平衡器可能各自只看到部分流量。作者认为，独立或自私的负载平衡策略不一定是全球最佳的，他们设计了一种MARL方法来进行合作负载平衡。它们的评价使用现实世界系统，而不是单独模拟，它们明确讨论了实际挑战部署，如次米秒决定要求，部分可观察性，通信间接费用，以及可伸缩性。</p>
+<p>这个联网的例子很重要，因为它既显示了MARL的许诺，也显示了其极限。MARL可以在部分信息下协调分布的物剂，但增加了间接费用和复杂性。在姚等人(2022)中，代理人之间的通信延迟和同步成为重要问题，特别是在更大的尺度上。这与数据中心能量优化直接相关。一种协同层在计算上不能笨重到慢于操作决定，当真正的系统只提供部分，延迟，或吵闹的遥测时，它不能要求完美的全球可观察性。任何实用的多智能体基础设施控制器必须兼顾协同质量与耐久性、可伸缩性和可靠性。</p>
+<p>Hady等人(2025)在资源分配方面为MARL提供更广泛的调查支持优化。它们将MARL描述为有助于在包括云计算、电信、能源管理和分布式系统在内的动态环境中进行分散的、适应性强的资源分配。他们的调查还确定了长期存在的挑战：不站立性、可伸缩性、协同复杂性、部分可观察性、异质性、通信设计以及标准化的必要性Benchmark。这些限制很重要，因为数据中心基础设施正是MARL听起来在概念上具有吸引力但在实践中变得困难的环境。联合行动空间迅速扩大，代理商可能追求当地合理的决策，系统必须用不同的资源相互协调约束。</p>
+<p>Rostami等人(2023)支持从不同角度整合优化的案例。其工作负载冷却模型显示工作负载分布和冷却管理在物理上是结合的：一个部署决定变化服务器利用率，热生成，内含温度热回流，以及冷却力。其优化问题既包括工作负载利用参数，也包括冷却参数，表明即使在一个设施内，计算和冷却也不应该分开处理。这与MARL工作得出相同的结论，而不一定需要多智能体方法：基础设施问题由于物理系统是集成的，所以被整合。</p>
+<p>目前多智能体和综合优化工作的关键限制是范围。Jayanetti等人(2024) 协调工作流程，数据中心和可再生能源，但不深入整合冷却，液冷,DVFS,以及设施热裕量。姚等人(2022)在网络层中协调负载平衡器，但不配电或冷却。Rostami等人(2023)协调工作负载和冷却，但主要是在一个设施级热模型内。Kahil等人(2025)将联合优化确定为未来方向，强化了目前大多数RL的工作仍然只能优化部分堆栈。</p>
+<p>主要结论是MARL是跨层方法现存最接近的家族AI 基础设施协同，但文献尚未达到全层协同。当前的论文通常协调问题的一个部分：跨区域的工作流程，服务器之间的负载平衡，或者工作负载部署与冷却。开放的研究差距是工作负载、车队、区域、电力条件、热源室、冷却系统、DVFS和操作人员制约之间更广泛的协调。MARL可能是通往这一架构的一条道路，但只有当它能够被解释，可扩展，安全，并与实际操作决策循环兼容时，它才会成为一条道路。</p>
+<h3 data-reveal id="energy-procurement-carbon-awareness-and-grid-interaction">5.8 能源采购、碳感知与电网交互</h3>
+<p>数据中心中的能量优化不仅仅是减少总量用电量。它还涉及到电力的消耗时间，消耗地点，碳的密度如何，以及数据中心能否与电网进行智能互动。随着AI 基础设施扩展，这种区分变得更加重要。耗用同样数量的千瓦时的设施，其成本和碳影响会因电价、可再生供应、电网拥堵和区域碳强度而大不相同。因此，能效不仅是一个设施层面的问题，而且也是一个工作负载计算和电网协调问题。</p>
+<p>2024 劳伦斯·伯克利国家实验室报告给出了这一点很重要的宏观原因。美国数据中心用电量在176TWh中达到2023，并且可能因2028而大幅上升，未来需求由GPU装运,AI服务器利用率，操作惯例，以及冷却选择(Shehabi et al., 2024)决定。由于数据中心需求占用电量的较大份额，运维人员不能只专注于内部PUE或服务器利用率。它们还必须顾及电网压力、电力采购、可再生一体化和需求的灵活性。</p>
+<p>Li等人(2025)对此问题提供了最针对AI的处理方式。他们的论文为可再生能源组合AI数据中心开发了一个能源管理系统，该系统可协同优化AI 工作负载调度、现场可再生能源利用和电力市场参与。这里的数据中心不是被动的电力消费者；它被作为灵活的推算器，可以从电网中进口电力，使用现场可再生发电，以及根据市场条件出口过剩的电力。这使得能源优化成为工作负载与电力市场之间的协调任务。</p>
+<p>李等人的工作负载区分(2025)尤其相关。他们将AI任务分为不能延迟的推理和不能延迟的训练。推理通常需要即时执行，因为用户- facing latency很重要，而训练，模型评价，以及一些批量工作负载则更加灵活，可以跨时间转移。文件指出，可推迟的AI模式培训任务可能占年度AI数据中心能耗的有意义的份额。这创造了一个机会：将灵活的工作转向可再生供应量较高或电价较低的时期，可以降低净电费，改善可再生能源的利用，同时又不牺牲直接推理的质量。</p>
+<p>他们的成果支持这一想法。Li等人(2025)使用可再生能源发电，电价和数据中心电力等真实世界的痕迹，并报告批发市场参与和64.53%零售市场参与每月电价初步降低79.48%.应仔细阅读这些数字，因为它们取决于模拟市场假设、可再生能力以及工作负载灵活性。尽管如此，这篇论文之所以重要，是因为它将数据中心重构为网格交互系统。优化的单位不再仅仅是设施；它是工作负载计时，当地发电，电力市场，电网交换之间的关系。</p>
+<p>Bahi等人(2026)通过深Reinforcement Learning来探讨这个问题。它们的框架协调太阳能光伏发电、风力发电、蓄电池和电网条件差的电力。该系统将能源管理作为Markov的决策过程来制定，并使用基于PPO的剂，该剂具有LSTM和对模型工作负载动力学和可再生生成的可变性的暂时性关注。奖励职能部门共同考虑能源成本，碳排放,SLA的违规行为和储存利用。这表明DRL如何在可再生发电、储存状态、工作负载需求和电网电源在一段时间内相互作用的情况下处理顺序能源决定。</p>
+<p>Venkataswamy和Grimshaw(n.d.)提供了另一个具有可再生认识的视角调度。他们的论文研究调度在数据中心由可再生能源供电，其中电源可变而非恒定。在此设置中，调度器必须决定初始任务部署，然后根据预测的电源可用性和服务级目标决定是否中止，重新启动，迁移，或终止工作。他们的DRL调度器旨在从动力可变性下的工作中获得最大化值，他们报告在模拟绿色数据中心环境中学到的策略优于传统贪婪的heuristics.这强化了可再生动力数据中心需要适应性调度而不是静电休克的思想。</p>
+<p>Jayanetti等人(2024)也属于这一节，因为他们的MARL工作流程调度器明确坐标跨越地理分布数据中心，由棕色和绿色能源提供动力。它们的框架将褐色能耗最小化，同时优化工作流程执行时间，连接多智能体优化和电网感知操作。如果每个区域都有不同的可再生发电，那么工作负载部署就成为能源采购决定：向另一个数据中心发送工作不仅可能改变执行时间，而且可能改变电力的来源和碳强度。</p>
+<p>主要限制是能源采购和电网相互作用往往与设施物理分开研究。可再生能源调度论文可能考虑工作负载灵活性，电源可用性和电费，但经常忽略冷却约束，热裕量，机架级，热点，液冷环，或DVFS.冷却和DVFS论文依次通常关注设施，忽略电力市场参与或区域碳强度。这种分离正是本文所查明的空白。一个真正协调的基础设施层将连接双方：灵活工作负载，区域可再生供应，电价，碳强度，设施电源限制，冷却能力，以及当地热约束。</p>
+<p>这改变了优化的含义。目标不仅仅是尽量减少千瓦小时。有时，更好的行动是将一个灵活的工作负载转移到一个低碳窗口，将工作转移到一个更可再生的地区，推迟培训直到电价下跌，或在进口电网电力之前使用现场可再生发电。在其他情况下，耐久性、数据位置或SLA要求阻碍移动。因此，能源采购是同一等级的另一层。工作负载灵活性创造了移动需求的选择。区域和电网信号决定了需求何时何地可取。设施系统随后安全有效地开展工作。</p>
+<p>中心结论是，认识到能源AI 基础设施必须与电网协调，而不只是消耗电力。数据中心正在变得庞大，灵活，地理分布的负载。机器学习可以帮助预测需求，预测可再生的可用性，安排灵活的工作，管理存储，并优化电力市场互动。但是，这些能力只有在连接到堆栈的其余部分时才重要。因此，能源采购、碳感知和电网相互作用应作为舰队级协同机制，凌驾于当地设施之上优化。他们决定工作在冷却系统之前的时间和地点运行,DVFS,硬件控制优化本地执行。</p>
+</section>
+<section class="report-sec" data-reveal>
+<h2 id="methodology">6. 研究方法</h2>
+<h3 data-reveal id="research-design">6.1 研究设计</h3>
+<p>这项研究分两个阶段进行。目的是测试协调的机器学习控制是否能够剪切一个数据中心的模拟能耗，碳排放，冷却需求和电费而不使工作负载的可靠性降低。第一阶段建造了原型Helicyn控制模型，培训内容包括公共数据中心，云,GPU,以及网格数据集。第二阶段构建了单独的仿真器，可以重播工作负载痕迹，运行Baseline调度策略，并将Helicyn模型评价为外部策略。这两半是故意分开的：模型从公共工作负载和网格数据中学习，仿真器作为反事实比较的可控绳带。</p>
+<p>研究试图回答的问题是，一个策略重工作负载需求,CPU/GPU 利用率，截止日期灵活性，电价，电网碳强度，环境温度，热风险，和服务器功耗状态一起能否战胜常规的Baseline调度器。比较被设定为前后实验。“fore”是一个传统的调度器，它把工作负载置于简单的基于容量的逻辑之上。“以下”是Helicyn策略，它利用学到的预测和多目标决定功能，建议在哪里工作，推迟工作，合并工作，如何设置动态电压和频率缩放(DVFS)，何时睡觉或唤醒服务器。</p>
+<p>所有这些都不假定可以使用专有的超大规模遥测。相反，该方法结合了公共工作负载的痕迹与外部网格和气象数据，然后使用一个明确的仿真器来模型化调度在设施层面所做的决定。这让工作可复现的停止了它声称它不能支持的现实世界储蓄。这些痕迹是证明工作负载行为方式的证据；仿真器是一种透明的环境，用于在所述假设下估计能量、碳、成本和热结果。</p>
+<h3 data-reveal id="dataset-selection-and-data-sources">6.2 数据集选择与数据来源</h3>
+<p>研究借鉴了每个都涵盖控制问题不同部分的公共数据集。没有任何单一的公共数据集持有完整的工作负载，服务器,GPU,冷却，功率，碳，价格，以及热遥测在Fleet级别上，所以方法将若干个连接在一起，每个发送一个特定的信号。</p>
+<p><strong>Alibaba ClusterData</strong> 是生产集群与 GPU 工作负载行为的主要来源。该仓库公开用于集群管理研究的阿里巴巴生产集群 Trace 数据，包括 cluster-trace-v2018（约 4,000 台机器、持续 8 天）、cluster-trace-gpu-v2020（约 1,800 台机器上的 6,500 多块 GPU、持续两个月）、cluster-trace-gpu-v2023（约 1,200 台机器上的 6,200 多块 GPU）、cluster-trace-gpu-v2025（150 多项推理服务和 20,000 多个推理实例），以及 cluster-trace-gpu-v2026（37,707 台 GPU 服务器上的最多 155,410 块 GPU）（Alibaba Group, n.d.）。这些 Trace 适用于建模任务到达、资源请求、GPU 需求、机器级利用率、工作负载异质性，以及资源随时间的碎片化过程。</p>
+<p><strong>Azure Public Dataset</strong> 补充云计算侧的数据，包括虚拟机需求、资源装箱行为、Serverless 工作负载及 LLM/LMM 推理 Trace。该仓库向研究社区公开 Microsoft Azure Trace：2017 年和 2019 年的 VM Trace、Azure Functions Trace、2023 年 11 月与 2024 年 5 月的 LLM 推理 Trace、2024 年 10 月的多模态推理 Trace，以及 2023 年 5 月至 2024 年 9 月采集的 VM Benchmark 噪声数据（Microsoft Azure, n.d.）。这些数据涵盖云工作负载变化、推理需求、基于 Token 的 LLM Serving 及资源分配模式。</p>
+<p><strong>Google ClusterData 2019</strong> 为 CPU 与内存工作负载模式提供大规模参考。2019 年的 Trace 记录了 2019 年 5 月 8 个 Borg Cell 的数据，包括每 5 分钟的 CPU 利用率直方图、Alloc-set 信息和任务父子关系（Wilkes, n.d.）。完整 Trace 经压缩后约为 2.4 TiB，通过 BigQuery 提供。因此，本研究将其作为可直接用于 Trace 分析的数据源，而非第一阶段必须下载的数据。原型使用已归一化的本地数据子集。</p>
+<p><strong>Zenodo DataCenter-Traces-Datasets</strong> 数据集集合是早期机器学习工作的快速入门数据源。该集合将公开的数据中心 Trace 整理为适用于 ML 和 AI 的数据，包括经过处理的 Alibaba 2018 机器使用数据、Google 2019 实例使用数据和 Azure v2 VM 工作负载数据（Fernández-Montes &amp; Fernández Cerero, 2024）。它可减少处理原始 Trace 格式所需的大部分前期工作。</p>
+<p><strong>Electricity Maps</strong> 提供碳强度及电网电源构成信号。本方法需要以每千瓦时的 CO₂ 当量克数表示碳强度，以根据工作负载运行的时间和地点将能耗转换为碳排放量。Electricity Maps 提供 5 分钟、15 分钟与小时级碳强度及相关电网信号，并提供日、月、季度及年度汇总（Electricity Maps, n.d.）。</p>
+<p><strong>GridStatus</strong> 提供电力市场和电网条件数据。GridStatusPython库为美国和加拿大主要独立系统运维人员(CAISO,SPP,ISO-NE,MISO,ERCOT,NYISO,PJM,IESO,AESO)提供的原始供应，需求和定价数据提供了一致的API,外加EIA(Grid Status, n.d.).这些价格和负载信号让仿真器评价价格感知工作负载移位。</p>
+<p><strong>Open-Meteo</strong> 提供历史天气和环境温度。环境温度之所以重要，是因为冷却效率以及热风险部分追踪外部条件。Open-Meteo覆盖世界各地地点每小时分辨率1940的历史天气(Open-Meteo, n.d.)，这足以建立站点级冷却代理。</p>
+<p>最后，一个小型公共电力消耗数据集来自
+<strong>Scaleout Systems</strong> 用于早期电源预测实验。Staleout教程数据集从瑞典和芬兰的两个数据中心中保留时间序列，用于预测CPU的使用、网络使用和功耗之间的关系(Scaleout Systems, n.d.)。因为它是狭小的，所以它只用于原型的动力模型，而不是作为数据中心一般的动力行为的站点。</p>
+<h3 data-reveal id="data-normalization">6.3 数据归一化</h3>
+<p>数据集在计划，尺度，时间分辨率，以及工作负载类型上都有所不同，因此在训练或仿真前，所有数据都会转换成一个内部计划。规范化的工作负载schema携带源数据集，源版本，时间戳，工作标识符，任务标识符(如有)，到达时间，起始时间，结束时间，工作负载类型,CPU请求,CPU使用，内存请求,GPU请求,GPU使用,GPU-memory需求，优先级，调度类，预置性，瞬间敏感度，机器标识，以及区域(如有).</p>
+<p>工作负载类型崩溃成一个更小的集：批量，在线服务，虚拟机，无服务器功能,LLM推理，多式联运推理,GPU训练,GPU推理，未知。需要绘制地图是因为痕迹名称不同:Alibaba 分离了共同定位的在线服务，批量工作,GPU工作负载，以及推理服务，而Azure则有VM,没有服务器,LLM-推理，以及多模式推理记录(Alibaba Group, n.d.; Microsoft Azure, n.d.).schema保留了原始的源元数据，所以以后的分析除了在预处理过程中推断出来的字段外，仍然可以分辨直接观测到的字段。</p>
+<p>电网和碳排放记录归一化为时间戳、区域、碳强度、可再生能源占比（如有）、无碳能源占比（如有）、电价和电网负载。气象记录归一化为时间戳、区域、环境温度、湿度（如有）和湿球温度（如有）。所有数据均按仿真器的 Time Step 重新采样：变化缓慢的信号向前填充，工作负载及利用率信号进行聚合。默认 Time Step 为 15 分钟，因为电网、气象和市场数据通常为每小时或每 15 分钟的分辨率。对于 Google ClusterData 2019 等提供每 5 分钟 CPU 利用率直方图的 Trace，也可以使用 5 分钟 Time Step（Wilkes, n.d.）。</p>
+<h3 data-reveal id="helicyn-ml-prototype">6.4 Helicyn ML 原型</h3>
+<p>Helicyn原型是机器学习和决定控制组件的混合体，而不是独立的语言模型。调度，能源核算，热风险估计，以及SLA保护都是数字控制问题，所以第一个原型机使用可检查预测，预测，以及排名模型。语言模式可能晚些会来用简单的英语来解释建议,</p>
+<p>该原型包含五类模型。</p>
+<p><strong>工作负载预测模型</strong>按工作负载类型预测近期需求。模型输入为近期资源需求、一天中的时间、一周中的星期、工作负载类别、区域或站点（如有）以及近期任务到达数；输出为未来 15 分钟和 1 小时内的 CPU、GPU、内存需求及任务到达数。</p>
+<p>A <strong>运行时间预测器</strong> 从工作负载类型、CPU/GPU/梦幻请求、历史利用率、优先级、调度类和时间特征估计工作时间或剩余运行时间。它为最后期限风险估算提供了依据，并有助于在不错过最后期限的情况下决定是否可以推迟一项灵活的工作。</p>
+<p>A <strong>资源预测器</strong> 由于云工作负载往往要求过多，因此需要估计请求资源的实际使用情况。它预测了预期的CPU,内存,GPU,以及GPU-memory的用法，这些用法使包装和整合更加清晰。</p>
+<p>A <strong>电源预测器</strong> 估计IT 电源，只要存在有电源标记的数据。如果不是，则由仿真器明确的权力模式接管。因此，第一个原型中电源预测器是可选的，它并没有用来提出设施层面的数据不能回溯。</p>
+<p>一个 <strong>苏丹解放军风险模式</strong> 如果工作被推迟、迁移、节制或放置在受限制的机器上，估计工作是否违反其最后期限或服务级目标。公共痕迹很少带有明确的SLA标签，因此弱标签是从工作负载类型，优先级，调度类，以及观测持续时间来构建的。延迟敏感，在线服务，和推理工作负载获得更紧的延迟容限；批量和训练任务获得更大的灵活性窗口。这些微弱的标签被视作有文件记载的假设，而不是基于事实的假设。</p>
+<p>最后一块是 <strong>策略军衔</strong>。 。 。它对当前Fleet状态产生的候选动作进行评分：在服务器上放置一个工作，延迟一个灵活的工作，迁移一个偏头痛的，改变DVFS状态，睡眠一个空闲服务器，唤醒一个服务器，或者在没有任何可行的适合时拒绝一个工作。在第一个版本中，排名者从一个启发式老师那里学习，而不是假设公共痕迹含有最佳的控制标签。教师对具有透明多目标功能的行动进行评分，结合SLA风险，预测功率，碳强度，电价，热风险，资源分散，延迟罚则，有用利用，以及整合福利。</p>
+<p>目标策略被写成是普通处罚减去常态福利，因此签署公约是明确的。在目前的决定中，每个术语都缩放到间隔[0,1]]],每个权重都是非负数的，惩罚提高分数，好处降低分数，而得分最低的动作更受青睐:</p>
+<p class="eq notranslate" translate="no">
+S(a, x) = [w<sub>sla</sub>R<sub>sla</sub> +
+w<sub>power</sub>P<sub>n</sub> + w<sub>carbon</sub>C<sub>n</sub> +
+w<sub>price</sub>E<sub>n</sub> + w<sub>thermal</sub>R<sub>thermal</sub>
++ w<sub>frag</sub>F + w<sub>delay</sub>D] − [w<sub>util</sub>U +
+w<sub>cons</sub>B]
+</p>
+<p>给 <em>S(a, x)</em> 是动作的分数 <em>a</em> Fleet 状态 <em>x</em>。 。 。处罚条件为SLA风险R<sub>斯莱</sub>
+(将行动推到超过期限或目标的工作的正常概率)<sub>n</sub> (根据Fleet的电力范围，预计新增设施电源)，正常化碳强度C<sub>n</sub> 电价和正常电价<sub>n</sub> (当前电网信号缩放到观测范围)，热风险 R<sub>热量</sub> (目标架与温度阈值的正常接近)，资源分散
+<em>F</em> (部署留下的正常浪费能力)和延迟处罚 <em>D</em> (相对于工作余下松懈的正常延期).效益条款是有用的利用 <em>U</em> (正常的生产性负载，动作增加了已经激活的服务器)和整合好处 <em>B</em> (正常的闲置能力动作通过包装工作和睡眠服务器回收)。因为利益被减去，一个能提高有用利用率或让服务器睡眠的放置会降低得分，并受到青睐，而一个能增加碳，成本，热风险，碎裂，或SLA暴露的放置会提高得分。权重编码运维人员优先级：提高w<sub>斯莱</sub> 或w 键<sub>延迟</sub>
+以牺牲能源和碳灵活性为代价购买可靠性，同时提高W<sub>碳矿</sub> 或w 键<sub>价格</sub> 为了追逐更干净或更便宜的窗户,分数低，动作就更好了</p>
+<p>关于这个客观问题的两点，即如何阅读该文件的其余部分。该架构为机学准备：预测器，运行时间预测器，资源预测器，动力预测器，以及SLA-风险模型提供上述条件，策略分级器的设计是为了从经验中学习。然而，在7节中实际评价的控制器是此函数的固定权重启发式形式，其静态系数而不是从数据中吸取的权重。一个已训练的模型没有选择被评价的动作；多目标的评分函数确实有，使用预测器作为输入。以从仿真器推出、下线Reinforcement Learning或运维人员反馈中汲取的策略来取代固定权重，并将ML准备架构与评价启发式之间的区别保留在比较分析中。</p>
+<p>训练的策略返回一个结构化的建议：选定动作，目标站点，目标架，目标服务器,DVFS状态(如相关)，分数分解，预测能量/碳/成本/SLA效果，信心，以及解释。格式的设置使得仿真器可以将策略称为外部模块。</p>
+<h3 data-reveal id="independent-simulator">6.5 独立仿真器</h3>
+<p>仿真器与ML原型分开建造。它的工作是成为在受控假设下评价调度策略的决定性测试工具，即使Helicyn原型没有可用，它也必须运行。它使用Baseline策略建造的船体和用于Helicyn型号的外部策略适配器。</p>
+<p>它代表Fleet作为站点，机架，服务器，以及工作负载。每个站点都有一个区域，基数PUE,电价信号，碳密集信号，天气信号，以及冷却参数。每个架子都有热态。每个服务器都有CPU,GPU,以及内存容量，闲置功率，动态CPU功率,GPU功率，睡眠功率，风扇顶部，利用率，以及DVFS状态。每个工作负载都有到达时间，资源需求，工作负载类型，总和剩余工作，优先权，最后期限，最大延迟，以及预留性，偏头痛性和灵活性的旗帜。</p>
+<p>仿真器按离散 Time Step 运行。每一步中，新任务到达、排队任务接受部署评估、运行中的任务消耗资源、服务器功率被计算、机机架温度更新、设施功率被估算、能耗/碳排放/成本指标累积，并记录已完成或失败的任务。默认步长为 15 分钟；对于特定 Trace 的运行，也支持 5 分钟步长。</p>
+<h3 data-reveal id="power-cooling-carbon-and-thermal-models">6.6 功率、冷却、碳排放与热模型</h3>
+<p>服务器的功率取决于利用率。仅用于CPU服务器 :</p>
+<p class="eq notranslate" translate="no">
+P<sub>server</sub> = P<sub>idle</sub> + P<sub>cpu,max</sub> ·
+u<sub>cpu</sub><sup>α</sup> + P<sub>fan</sub>
+</p>
+<p>在P类中<sub>闲置</sub> 是闲置的电源,P<sub>cpu,马克斯</sub> 是最大动态 CPU 功率, u<sub>库普库普 Cpu</sub> 是CPU的利用,α是CPU的动力促进器，和P<sub>风扇</sub> 风扇在上方。默认 CPU exponent is 1.4.</p>
+<p>GPU 服务器:</p>
+<p class="eq notranslate" translate="no">
+P<sub>server</sub> = P<sub>idle</sub> + P<sub>cpu,max</sub> ·
+u<sub>cpu</sub><sup>α</sup> + N<sub>gpu</sub>[P<sub>gpu,idle</sub> +
+(P<sub>gpu,tdp</sub> − P<sub>gpu,idle</sub>) ·
+u<sub>gpu</sub><sup>β</sup>] + P<sub>fan</sub>
+</p>
+<p>以 N为单位<sub>(单位：千美元)</sub> 是 GPU, P 的号码<sub>gpu, idle (英语).</sub> 是每个 GPU 闲置的电源, P<sub>gpu,tdp (英语).</sub> 是每GPU热力设计功率,u<sub>(单位：千美元)</sub> 是GPU的利用,β是GPU的动力促进器。默认 GPU exponent is 1.2.睡眠服务器绘制固定睡眠能量。</p>
+<p>DVFS使用三个状态(高性能，平衡，和节电)，每个状态都带有性能乘数和动态功率乘数。DVFS天平动态CPU和GPU功率，但不包括整个闲置组件，这使得模型避免在频率下降时不现实地投放闲置功率。</p>
+<p>设施电源来自IT电源和动态电源PUE:</p>
+<p class="eq notranslate" translate="no">
+P<sub>facility</sub> = P<sub>IT</sub> · PUE<sub>dynamic</sub>
+</p>
+<p>与</p>
+<p class="eq notranslate" translate="no">
+PUE<sub>dynamic</sub> = PUE<sub>base</sub> + k<sub>ambient</sub> ·
+max(0, T<sub>ambient</sub> − T<sub>ref</sub>) + PUE<sub>hotspot</sub>
+</p>
+<p>地点 PUE<sub>基础</sub> 是基址 PUE, k<sub>环境</sub> 是环境温度系数, T<sub>环境</sub> 是环境温度, T 语句<sub>参考</sub> 是冷却参考温度，而且 PUE<sub>热点</sub> 是一种来自rack 热点的额外惩罚。这是一个减序冷却模型，而不是CFD模型。</p>
+<p>每步能量 :</p>
+<p class="eq notranslate" translate="no">
+E<sub>IT</sub> = P<sub>IT</sub> · Δt
+</p>
+<p class="eq notranslate" translate="no">
+E<sub>facility</sub> = P<sub>facility</sub> · Δt
+</p>
+<p class="eq notranslate" translate="no">
+E<sub>cooling</sub> = E<sub>facility</sub> − E<sub>IT</sub>
+</p>
+<p>地点 <em>Δt</em> 是时钟中的时间步数。</p>
+<p>碳 :</p>
+<p class="eq notranslate" translate="no">
+CO₂e<sub>kg</sub> = E<sub>facility,kWh</sub> · (CI<sub>gCO₂e/kWh</sub> /
+1000)
+</p>
+<p>地点 <em>CI 线索</em> 单位为每千瓦时二氧化碳当量的碳强度克。</p>
+<p>费用:</p>
+<p class="eq notranslate" translate="no">
+Cost = E<sub>facility,kWh</sub> · (Price<sub>$/MWh</sub> / 1000)
+</p>
+<p>这是因为电价以每 MWh 报价，而 1 MWh 等于 1,000 kWh。</p>
+<p>Rack 温度使用减序代用 :</p>
+<p class="eq notranslate" translate="no">
+T<sub>rack,t+1</sub> = T<sub>rack,t</sub> + Δt<sub>m</sub> ·
+k<sub>heat</sub> · P<sub>rack</sub> − Δt<sub>m</sub> · k<sub>cool</sub>
+· C<sub>effort</sub> + Δt<sub>m</sub> · k<sub>ambient</sub> ·
+(T<sub>ambient</sub> − T<sub>rack,t</sub>)
+</p>
+<p>何处 ?<sub>m</sub> 时间步数在分钟内,P<sub>架子</sub> C. 机架功率(千瓦)<sub>努力</sub> 正在冷却, k<sub>热量</sub> 是加热系数, k<sub>凉爽</sub> 是冷却系数，和 k<sub>环境</sub> 是环境连接系数。当机机架温度超过一个阈值时会记录到热违规：热机架的32°C,临界机架的38°C.</p>
+<p>表 2 收集所报运行中使用的默认参数值。分为两组。模型代词，阈值，时序，和地平线由研究固定并直接使用。绝对功率常数(idle,动态,GPU,睡眠，和风扇功率)是模型服务器类的代表性，而不是来自特定机器的测量，热系数是减序模型的校准常数；在任何结果被读作适用于特定设施之前，都应该用特定地点的值来代替这两个组。</p>
+<p><strong>表2</strong> 报告运行的默认仿真器参数 。值取自仿真器配置和减序功率，冷却，热力模型。GPU 电源名词被标记为未使用，因为所报仿真器是CPU/memory-first and uses
+  <code translate="no" class="notranslate">gpu_capacity_units = 0</code>.</p>
+
+  <table data-reveal>
+  <colgroup>
+  <col style="width: 25%">
+  <col style="width: 25%">
+  <col style="width: 25%">
+  <col style="width: 25%">
+  </colgroup>
+  <thead>
+  <tr class="header">
+  <th>参数</th>
+  <th>符号</th>
+  <th>默认</th>
+  <th>来源</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr class="odd">
+  <td>服务器闲置功率</td>
+  <td>P<sub>闲置</sub></td>
+  <td>180 W</td>
+  <td>仿真器配置</td>
+  </tr>
+  <tr class="even">
+  <td>CPU 最大动态功率</td>
+  <td>P<sub>cpu,马克斯</sub></td>
+  <td>470 W</td>
+  <td>仿真器配置</td>
+  </tr>
+  <tr class="odd">
+  <td>GPU 容量</td>
+  <td>G<sub>上限</sub></td>
+  <td>0 单位</td>
+  <td>未使用的脚手架</td>
+  </tr>
+  <tr class="even">
+  <td>GPU 闲置电源</td>
+  <td>P<sub>gpu, idle (英语).</sub></td>
+  <td>N/A</td>
+  <td>未在报告的运行中建模</td>
+  </tr>
+  <tr class="odd">
+  <td>GPU热力设计功率</td>
+  <td>P<sub>gpu,tdp (英语).</sub></td>
+  <td>N/A</td>
+  <td>未在报告的运行中建模</td>
+  </tr>
+  <tr class="even">
+  <td>睡眠动力</td>
+  <td>P<sub>睡觉</sub></td>
+  <td>15 W</td>
+  <td>仿真器配置</td>
+  </tr>
+  <tr class="odd">
+  <td>风扇头部</td>
+  <td>P<sub>风扇</sub></td>
+  <td>40 W</td>
+  <td>仿真器配置</td>
+  </tr>
+  <tr class="even">
+  <td>内存功率系数</td>
+  <td>P<sub>母亲，马克斯</sub></td>
+  <td>60 W at 100%内存利用率</td>
+  <td>仿真器配置</td>
+  </tr>
+  <tr class="odd">
+  <td>CPU 利用指数</td>
+  <td>α</td>
+  <td>1.4</td>
+  <td>按型号固定</td>
+  </tr>
+  <tr class="even">
+  <td>GPU 利用指数</td>
+  <td>β</td>
+  <td>N/A</td>
+  <td>未在报告的运行中建模</td>
+  </tr>
+  <tr class="odd">
+  <td>基数 PUE</td>
+  <td>PUE<sub>基础</sub></td>
+  <td>1.35用于北纬；1.25用于CA-WEST</td>
+  <td>站点配置</td>
+  </tr>
+  <tr class="even">
+  <td>环境系数 PUE</td>
+  <td>k<sub>环境,PUE</sub></td>
+  <td>0.008 /°C</td>
+  <td>冷却模型常数</td>
+  </tr>
+  <tr class="odd">
+  <td>热点 PUE 处罚</td>
+  <td>PUE<sub>热点</sub></td>
+  <td>0.00 默认</td>
+  <td>冷却模型常数</td>
+  </tr>
+  <tr class="even">
+  <td>动态 PUE 夹</td>
+  <td>PUE<sub>分钟</sub>, PUE<sub>最大数</sub></td>
+  <td>1.05至2.20</td>
+  <td>冷却模型常数</td>
+  </tr>
+  <tr class="odd">
+  <td>冷却参考温度</td>
+  <td>T<sub>参考</sub></td>
+  <td>18 °C用于北纬；20 °C用于CA-WEST</td>
+  <td>站点配置</td>
+  </tr>
+  <tr class="even">
+  <td>背负温暖的门槛</td>
+  <td>T<sub>温暖</sub></td>
+  <td>27 °C</td>
+  <td>热模型常数</td>
+  </tr>
+  <tr class="odd">
+  <td>Rack hot/ 违反门槛值</td>
+  <td>T<sub>热</sub></td>
+  <td>32 °C</td>
+  <td>热模型常数</td>
+  </tr>
+  <tr class="even">
+  <td>Rack 临界值</td>
+  <td>T<sub>坚挺</sub></td>
+  <td>38 °C</td>
+  <td>热模型常数</td>
+  </tr>
+  <tr class="odd">
+  <td>加热系数</td>
+  <td>k<sub>热量</sub></td>
+  <td>0.025</td>
+  <td>减序热模型</td>
+  </tr>
+  <tr class="even">
+  <td>冷却系数</td>
+  <td>k<sub>凉爽</sub></td>
+  <td>0.08</td>
+  <td>减序热模型</td>
+  </tr>
+  <tr class="odd">
+  <td>环境对接系数</td>
+  <td>k<sub>环境、热量</sub></td>
+  <td>0.002</td>
+  <td>减序热模型</td>
+  </tr>
+  <tr class="even">
+  <td>冷却控制收益</td>
+  <td>g<sub>凉爽</sub></td>
+  <td>0.15</td>
+  <td>减序热模型</td>
+  </tr>
+  <tr class="odd">
+  <td>最大冷却功率</td>
+  <td>C<sub>努力，最大数</sub></td>
+  <td>10.0</td>
+  <td>减序热模型</td>
+  </tr>
+  <tr class="even">
+  <td>DVFS 性能乘数</td>
+  <td>(高，平衡，节省)</td>
+  <td>1.00, 0.85, 0.65</td>
+  <td>DVFS 模型常数</td>
+  </tr>
+  <tr class="odd">
+  <td>DVFS 功率乘数</td>
+  <td>(高，平衡，节省)</td>
+  <td>1.00, 0.75, 0.55</td>
+  <td>DVFS 模型常数</td>
+  </tr>
+  <tr class="even">
+  <td>默认 DVFS 状态</td>
+  <td></td>
+  <td>平衡</td>
+  <td>策略配置</td>
+  </tr>
+  <tr class="odd">
+  <td>仿真时间步</td>
+  <td>Δt</td>
+  <td>5分钟</td>
+  <td>通过学习固定</td>
+  </tr>
+  <tr class="even">
+  <td>运行时间</td>
+  <td>T</td>
+  <td>24 h</td>
+  <td>通过学习固定</td>
+  </tr>
+  <tr class="odd">
+  <td>工作负载组合</td>
+  <td></td>
+  <td>LLM 推理、在线服务、批量、维护</td>
+  <td>合成工作负载生成器</td>
+  </tr>
+  <tr class="even">
+  <td>限期指派</td>
+  <td></td>
+  <td>从工作负载类型、总工作单位和最大延迟</td>
+  <td>合成弱标签</td>
+  </tr>
+  <tr class="odd">
+  <td>灵活性窗口</td>
+  <td></td>
+  <td>15分钟用于延迟敏感工作；120分钟用于灵活工作</td>
+  <td>合成弱标签</td>
+  </tr>
+  <tr class="even">
+  <td>移徙和先发制人</td>
+  <td></td>
+  <td>批量和维护是偏头痛和先发制人的；LLM 推理是固定的；在线服务是偏头痛但非先发制人的</td>
+  <td>合成弱标签</td>
+  </tr>
+  </tbody>
+  </table>
+<h3 data-reveal id="baseline-and-comparison-policies">6.7 Baseline 与对比策略</h3>
+<p>仿真器号有数座策略建成。主要“以前”是First-Fit排程器：一旦能力存在，它就把工作安排在固定的顺序上，搜索站点和服务器，忽略碳强度和电价，不避热热点，不动态应用DVFS,不提前迁移工作。这是一流的第一排排程器。</p>
+<p>单目标策略(整合，热感知，碳感知，价格感知，以及DVFS-aware]不是完成的Helicyn型号。它们是用于消化和特征隔离的。整合显示在较少活动服务器上的包装工作是做什么的；热感知策略显示在避免热架的情况下做什么的；碳感知策略显示在弹性工作被推入更清洁的网格期时会发生什么；DVFS-aware 策略显示在最后期限过短时电态控制会做什么的。</p>
+<p>“After”指外部 Helicyn 策略。仿真期间，仿真器导出当前 Fleet 状态，策略返回包含候选行动及各项评分的建议。仿真器在执行前验证所有建议，拒绝任何超出容量、违反硬性部署约束、延误不可灵活调整且对延迟敏感的任务、指向不存在的服务器或将服务器置于不可行状态的操作。该验证层防止模型绕过物理和运营限制。在第 7 节的实验中，该协同策略以集成协同策略实现，将第 6.4 节的多目标评分函数共同应用于仿真器内的整合、热、碳、电价及功耗状态决策。因此，评估共比较七种策略：First-Fit Baseline、五种单目标策略及集成协同策略。</p>
+<h3 data-reveal id="experimental-protocol">6.8 实验方案</h3>
+<p>实验有三种。</p>
+<p><strong>复次修习前行。</strong> 生成可配置合成工作负载：混合延迟敏感工作，推理工作,GPU培训，批量工作，以及维护工作。相同的工作负载,Fleet,碳信号，价格信号，以及天气信号在Baseline下重播一次，在Helicyn下重播一次。二者之差即为结果。</p>
+<p><strong>追踪重播。</strong> 从Alibaba,Azure,Google或泽诺多衍生数据集的正常化记录通过仿真器重播。当缺少仿真器所需的一个字段时，该值被一个有文件记录的规则所推算。例如，如果没有明确的最后期限，则从工作负载类型和期限的四分法中指定合成期限。Trace replay将策略置于现实到来和需求模式之前，而仿真器则将能源、冷却和碳核算置于控制之下。</p>
+<p><strong>纵横。</strong> 仿真器运行的梯级为策略，每次增加一个控制特征:Baseline;Baseline+整合；Baseline+整合和热感知；Baseline+DVFS;Baseline+碳感知；Baseline+价格意识；以及全Helicyn.这表明每个特性能移动多少能量，碳，成本，热量，以及SLA结果。当一个特性帮助一个度量，伤害另一个度量时，权衡会被记录而不是埋葬。</p>
+<p>本评估采用全因子实验设计。七种策略分别在六种运行场景下执行：正常负载、高负载、碳排放转移机会（可灵活安排的任务移至更清洁的电网时段）、电价激增、热应力场景，以及结合热应力和负载压力的混合应力场景。每个场景与策略组合在五个随机种子（42 至 46）下重复，总计 210 次实验。结果取各随机种子的平均值，并保留标准差以展示不同运行间的波动；汇总结果见第 7 节。</p>
+<p>每一个实验都使用固定的随机种子运行，无论涉及的是合成数据还是结构决定。仿真器日志解析了配置文件，模型版本，种子，和输出度量衡，因此任何运行都可以复制。</p>
+<h3 data-reveal id="evaluation-metrics">6.9 评估指标</h3>
+<p>度量衡分为五组。</p>
+<p><strong>能源:</strong> 总计IT 能耗，总计设施能耗，冷却和超高能，平均PUE,峰值设施功率，活动服务器时数，睡眠服务器时数，以及DVFS状态持续时间。</p>
+<p><strong>碳和成本:</strong> 总排放量，平均碳强度加权为设施能耗，总电费，平均价格加权为设施能耗，能源转向低碳或低价格窗口。</p>
+<p><strong>利用情况:</strong> 平均和p95CPU利用率，平均和p95GPU利用率，闲置活动服务器，资源分散，并完成工作负载卷。</p>
+<p><strong>可靠性 :</strong> 已完成的工作，拒绝的工作，平均排队时间,SLA违反，Deadline Miss，以及延迟敏感延迟违反。</p>
+<p><strong>热:</strong> 最高温度和p95机机架温度，热点计数，违反热量，严重违反热量，以及冷却/PUE处罚。</p>
+<p>主要结果表报告Baseline和Helicyn每个公尺并列值，绝对值和百分比变化。这里没有假设所有衡量标准会同时正确移动。策略减少排放但引起SLA违规的，算作权衡，而非胜负。</p>
+<p>每个场景与策略组合均在五个随机种子（42 至 46）下运行，结果报告为各随机种子的平均值并保留标准差。所有柱状图均以误差条展示该波动幅度。对于能耗衍生指标，随机随机种子间的变化较小：在给定场景中，设施能耗、碳排放和成本的跨种子变异系数的中位数接近 2%，且低于 6%；因此，整合策略约 8% 的跨策略差距以及 DVFS-aware 策略约 14% 的差距均大于运行间的噪声。热约束违规表现类似，变异系数中位数接近 4%。Deadline Miss 则是例外，其跨种子变异系数很大，通常超过 100%，因为超时属于罕见的离散事件，单个种子即可显著影响结果。因此第 7 节中有关 Deadline Miss 的排名仅具提示性，并非定论。本研究未报告正式的显著性检验，因为五个种子不足以可靠支持此类检验，且研究关注权衡的方向和形态，而非精确的效应量。基于同一原因，评分权重、SLA 和 Deadline 标注规则及热模型系数的系统性敏感性分析被列为必要的后续工作，而非已完成的结果；尤其是可靠性结果应视为以第 6.4 节的弱标签假设为条件。</p>
+<h3 data-reveal id="reproducibility-and-implementation">6.10 可复现性与实现</h3>
+<p>实施分为两个单元。第一种是helicyn-ml,它持有数据集加载器，规范化的计程器，特征工程，模型训练和评价，以及策略接口。第二架直升机(Helicyn-sim)持有仿真器，内置Baseline策略，动力/冷却/热模型，碳与成本核算，实验跑车，以及外部策略适配器。</p>
+<p>ML模块暴露了一个结构化的策略接口：将它交给一个舰队状态的JSON对象，并返回一个推荐的JSON对象，包含选定的动作，分数分解，解释，预测效果，信心，以及模型版本。仿真器称该接口为本地Python导入或超过HTTP端点。保持它们脱钩意味着仿真器不依赖于Helicyn型号，其他策略在以后也可以在同样条件下进行测试。</p>
+<p>每个运行都会写一个摘要，每时每刻的衡量标准，工作级别结果，策略决定，解析的配置，以及图表。前后的跑者还写了比较表，退赛表，和减分报告。这些文物让报纸报告确切的数字，而不是Dashboard截图或质量印象。</p>
+<h3 data-reveal id="validity-and-limitations">6.11 有效性与局限性</h3>
+<p>主要限制在于公共数据集没有显示整个设施。工作负载踪迹携带着工作到达，资源请求，以及利用，但通常不会在机舱温度，冷却-单位行为，冷水机组动力，动力分配损失，或者运维人员控制决定。因此，这里的能量，冷却，热结果都是从明显的减序模型模拟出来的，而不是从真实的设施中测量出来的。</p>
+<p>其次，有些标签标注控制问题需要(SLA容性，期限灵活性，偏头痛性)并不总是在痕迹中。他们从工作负载型的热力学中推断出,研究报告记录了这些假设，并检查这些假设的结果对它们有多敏感。</p>
+<p>第三，第一位Helicyn策略是由一位启发式教师培训的，因此它首先学习一个可检查的决定功能，而不是从部署数据中发现一个最佳策略。但以后的工作应该依靠仿真器推出、下线Reinforcement Learning或真实的运维人员反馈来进一步推动策略。</p>
+<p>而热和冷却模型则刻意简单。但不会取代CFD模型或真实的遥测。将结果读作模拟比较证据：在所陈述的工作负载，网格，天气，和模型假设下,Helicyn比Baseline要好或差。他们不应该被报告为真实世界的节约,</p>
+<h3 data-reveal id="summary-of-methodological-contribution">6.12 方法贡献总结</h3>
+<p>这个框架所贡献的是一种可复现的方法来评价协调的数据中心控制，当你只有公共数据的时候。它没有声称可以使用专利Fleet遥测，而是将问题分为三个部分，你可以检查：从公共痕迹中学习，明确仿真，以及策略比较。Helicyn原型从公共数据中学习工作负载和控制相关的模式；仿真器估计了能量，碳，成本，热，和SLA的后果；以及常规的前后协议坑调度对集成协同。这足以检验Helicyn的核心论文，而每个假设、方程式、限制和权衡都置之不理。</p>
+<h2 data-reveal id="comparative-analysis">7. 对比分析</h2>
+<h3 data-reveal id="evaluation-setup">7.1 评估设置</h3>
+<p>比较结果来自第6.8节描述的因子扫描。7个调度策略运行于6个运行的场景和5个随机种子，它们产生210完成的模拟。通过全面扫描所提交工作的策略，大致完成了96%，因此下文所报告的差异是所有都保持Fleet基本功能的排程器之间的区别，而不是工作策略和失败的排程器之间的区别。本节中的每个值都是在给定的策略或场景的5个种子之上的平均值，运行日志中保留的标准偏差用于检查所报差距是否大于普通的运行到运行的噪声。</p>
+<p>两项公约对阅读数字很重要。首先,First-Fit排程器是参考点，因此相对结果表示为与之相对的变化。第二，综合协同策略是Helicyn多目标区积分功能的具体实现，该功能由6.4区共同应用，跨越整合，热，碳，价格，以及电态决定。它是本文所主张的扫荡中最接近协调基础设施层的策略，在此将其理解为对这一论点的实际检验，而不是一个完成的控制器。</p>
+<p>表3给出了总体情况。它列出了所有策略的平均场景和包含大部分分析的度量衡的种子：设施能耗，碳，成本，平均值PUE,Deadline Miss，热约束违规，以及活跃的服务器时数。5个种子的数值报告为平均±标准差值。对于能量衍生的度量，种子的传播很小，最多只有百分之几，所以下文讨论的交叉策略差异大于运行中的噪声。Deadline Miss是明显的例外：它们的标准偏差与它们的平均值相当，因为缺失是罕见的事件，一个单一的种子可以剧烈波动，所以策略之间的截止日期差应被解读为暗示性差而不是解决。</p>
+<p><strong>表 3.</strong> 按策略汇总的平均结果，基于六种场景和五个随机种子，以平均值 ± 随机种子级标准差表示。</p>
+<table data-reveal>
+<colgroup>
+<col style="width: 9%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>策略</th>
+<th style="text-align: right;">设施能耗 (kWh).</th>
+<th style="text-align: right;">碳(公斤CO₂e)</th>
+<th style="text-align: right;">费用(美元)</th>
+<th style="text-align: right;">Avg PUE (韩语).</th>
+<th style="text-align: right;">Deadline Miss</th>
+<th style="text-align: right;">违反热能规定</th>
+<th style="text-align: right;">活跃的服务器时数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Baseline (First-Fit).</td>
+<td style="text-align: right;">80.06 ± 1.33</td>
+<td style="text-align: right;">13.03 ± 0.25</td>
+<td style="text-align: right;">5.72 ± 0.12</td>
+<td style="text-align: right;">1.322 ± 0.001</td>
+<td style="text-align: right;">64.4 ± 61.2</td>
+<td style="text-align: right;">79.5 ± 3.4</td>
+<td style="text-align: right;">144.0 ± 0.0</td>
+</tr>
+<tr class="even">
+<td>整合</td>
+<td style="text-align: right;">74.26 ± 1.84</td>
+<td style="text-align: right;">12.11 ± 0.33</td>
+<td style="text-align: right;">5.33 ± 0.16</td>
+<td style="text-align: right;">1.323 ± 0.001</td>
+<td style="text-align: right;">64.0 ± 61.1</td>
+<td style="text-align: right;">79.2 ± 2.6</td>
+<td style="text-align: right;">122.3 ± 2.1</td>
+</tr>
+<tr class="odd">
+<td>碳感知</td>
+<td style="text-align: right;">79.93 ± 1.28</td>
+<td style="text-align: right;">12.51 ± 0.19</td>
+<td style="text-align: right;">5.58 ± 0.10</td>
+<td style="text-align: right;">1.326 ± 0.001</td>
+<td style="text-align: right;">82.0 ± 67.5</td>
+<td style="text-align: right;">69.2 ± 3.3</td>
+<td style="text-align: right;">144.0 ± 0.0</td>
+</tr>
+<tr class="even">
+<td>价格感知</td>
+<td style="text-align: right;">79.26 ± 1.23</td>
+<td style="text-align: right;">12.67 ± 0.20</td>
+<td style="text-align: right;">5.51 ± 0.09</td>
+<td style="text-align: right;">1.322 ± 0.001</td>
+<td style="text-align: right;">44.3 ± 65.4</td>
+<td style="text-align: right;">79.0 ± 2.1</td>
+<td style="text-align: right;">144.0 ± 0.0</td>
+</tr>
+<tr class="odd">
+<td>热感知</td>
+<td style="text-align: right;">80.06 ± 1.33</td>
+<td style="text-align: right;">13.03 ± 0.25</td>
+<td style="text-align: right;">5.72 ± 0.12</td>
+<td style="text-align: right;">1.322 ± 0.001</td>
+<td style="text-align: right;">64.4 ± 61.2</td>
+<td style="text-align: right;">79.5 ± 3.4</td>
+<td style="text-align: right;">144.0 ± 0.0</td>
+</tr>
+<tr class="even">
+<td>DVFS 意识</td>
+<td style="text-align: right;">91.99 ± 1.76</td>
+<td style="text-align: right;">14.91 ± 0.33</td>
+<td style="text-align: right;">6.53 ± 0.16</td>
+<td style="text-align: right;">1.323 ± 0.001</td>
+<td style="text-align: right;">64.4 ± 61.2</td>
+<td style="text-align: right;">84.5 ± 3.2</td>
+<td style="text-align: right;">144.0 ± 0.0</td>
+</tr>
+<tr class="odd">
+<td>集成协同</td>
+<td style="text-align: right;">85.56 ± 2.07</td>
+<td style="text-align: right;">12.93 ± 0.34</td>
+<td style="text-align: right;">5.81 ± 0.17</td>
+<td style="text-align: right;">1.330 ± 0.002</td>
+<td style="text-align: right;">84.1 ± 57.1</td>
+<td style="text-align: right;">74.1 ± 2.9</td>
+<td style="text-align: right;">121.4 ± 2.0</td>
+</tr>
+</tbody>
+</table>
+<h3 data-reveal id="aggregate-energy-carbon-and-cost">7.2 总体能耗、碳排放与成本</h3>
+<p>图1通过3显示总计设施能耗，碳排放，以及每个策略的电费，平均横扫全程，标准偏差有误栏。</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-01" alt="图 1" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图1.</strong> 由策略推算共计设施能耗，平均遍及所有场景和种子。低点更好</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-02" alt="图 2" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图2.</strong> 由策略推算共计碳排放，平均遍及所有场景和种子。低点更好</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-03" alt="图 3" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图3.</strong> 电费总额按策略计算，平均为所有场景和种子。低点更好</p>
+<p>三个度量衡一起移动，整合坐落在所有度量衡的低端，而DVFS-aware坐落在所有度量衡的高端。这种调整是第一个实质性结果。在这种牵引装置中，减少能源的行动也减少了碳和成本，因为碳和成本是通过电网信号缩放的设施能耗计算出来的，因此，一个策略降低千瓦时通常会降低所得出的数量，除非它有意及时转移工作。例外是碳感知和价格感知策略，它们降低碳，成本略高于它们降低原始能源，因为它们将灵活的工作转向更清洁或更便宜的窗口，而不是简单地使用较少的电源。</p>
+<p>图6指出，平均PUE不是差异所在。每一个策略坐落在1.32附近，最佳和最差之间的分布足够小，因此必须从Baseline中划出一个差数才能看清。</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-04" alt="图 6" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图6.</strong> 平均值PUE表示与BaselinePUE的百分差，以零为中心。负的PUE比基线低，更好。绝对差异很小，因为所有策略都运行在PUE的1.32附近。</p>
+<p>这一结果值得一提，因为PUE是大多数情况下的衡量运维人员。在这种降序冷却模型下，策略在PUE上几乎没有分开，但它们在图1中的总数上明确分开设施能耗。原因是设施能耗对有多少服务器在运行以及它们有多难驱动的反应，而PUE只测量设施与IT功率之比。A策略可以持有PUE几乎恒定，通过减少IT负载仍然可以削减总能量，这正是整合所做的。这反映了冷却文献中的警告，即PUE是一个比例而不是总消耗量的衡量(Gao, n.d.).</p>
+<p>图7将总体故事与Baseline相对的能源，碳，成本在一个单一视图中崩溃成相对变化。</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-05" alt="图 7" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图7.</strong> 与设施能源、碳和成本的基准相对变化，在各种假设情景和种子中平均变化。负值为改进值；正值为回归值。</p>
+<p>整合实现最大减量，接近8%所有三轴。碳感知和价格感知的单位改进效果较小，按每个指标加权。热感知与Baseline是分不开的，结果在第7.3节中作了解释。集成协同将碳降低约3%，在将设施能耗提升约5%的同时，将成本控制在接近Baseline的地方。DVFS-aware是明显的回归，在所有三个度量器中大致添加14%.最注重硬件的单目标策略也是最糟糕的整体是扫荡最反直觉的发现,8科直接取而代之。</p>
+<h3 data-reveal id="reliability-and-thermal-tradeoffs">7.3 可靠性与热风险权衡</h3>
+<p>能源、碳和成本不能说明策略是否履行了对工作负载的承诺。数字4和5增加了两个约束度量衡，揭示了追求效率的成本：Deadline Miss和热违。</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-06" alt="图 4" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图4.</strong> Deadline Miss by 策略，平均遍及所有场景和种子。低点更好</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-07" alt="图 5" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图5.</strong> 策略的热侵犯，平均覆盖所有场景和种子。低点更好</p>
+<p>可靠性图片颠倒了效率图片的一部分。价格感知记录了最少的Deadline Miss，远低于Baseline,因为在这些场景中将灵活工作推迟到更便宜的窗口，也往往在对最后期限很重要的时刻缓解排队压力。碳感知和集成协同走另一条路，错过了比Baseline更多的最后期限。两者都花费工作负载灵活性来达到更清洁的电网窗口或更好地协调布置，而且这种限制Fleet偶尔会推动灵活的工作超过期限。综合策略将若干此类目标结合在一起，记录了任何策略最短的限期，尽管这一衡量标准上的随机种子级差异足够大(表3)，因此，较高误差策略中的订单应被视为指示性的，而不是坚定的。</p>
+<p>热侵犯事件是一个互补的故事。碳感知和集成协同产量最少，而DVFS-aware产量最多。碳感知和集成策略的热益是将工作从最繁忙的服务器上移走在紧张时期的副作用，这降低了局部热力的生成。DVFS-意识引发热违规，因为将服务器存放在已改变的功耗状态中会延长工作，并使硬件活动时间和温暖时间更长。最使简单读数复杂化的唯一结果是热感知：它与Baseline完全吻合于每一公尺，包括违反热量。在此处使用的减序热模型下，热感知策略与First-Fit部署的区别并不大，往往足以改变结果，它更多地讲的是绳索的忠诚性，而不是热感知调度作为一种机制的价值。节10返回此限制。</p>
+<p>总体而言，图4和5都证实，没有单一目标策略与能源同时提高可靠性和热安全性。价格感知购买可靠性，碳感知和集成购买碳和热裕量，各自在别处支付收益。这是权衡协同框架预测的结构，而不是一个要优化的文物。</p>
+<h3 data-reveal id="scenario-dependence">7.4 场景依赖性</h3>
+<p>平均值隐藏了策略排名随操作制度而变化的事实。图8至10显示能源、碳和作为热图的成本的每例三角洲基准值，各行有设想，各栏有策略。</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-08" alt="图 8" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图8.</strong> 设施能耗变化对Baseline 由场景和策略。蓝色是减少；红色是增加。</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-09" alt="图 9" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图9.</strong> 场景和策略的碳变化对Baseline.蓝色是减少；红色是增加。</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-10" alt="图 10" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图10.</strong> 成本变化与Baseline由场景和策略决定。蓝色是减少；红色是增加。</p>
+<p>所有三个热图中最深的蓝色电池都是在正常负荷设想下进行整合，将设施能量从大约63kWh削减到大约47kWh,将碳从大约9.6kg削减到大约6.6kg,并以可比的比值削减成本。该单曲场景具有整合的大部分总体优势。机理可见于图场景能量条11.</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-11" alt="图 11" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图11.</strong> 设施能耗 by 场景 and 策略，每场景一个面板。下巴比较好</p>
+<p>在正常负载下，可以松懈地将工作负载打包到更少的服务器上，然后睡觉，因此整合和集成协同都拉在Baseline以下。在高负载下，在两种压力下场景,Fleet已经很繁忙，需要回收的空闲服务器较少，整合的优势缩小到Baseline栏。实用读法是本研究中最大的效率杠杆，减少主动服务器时数，主要在Fleet使用不足时可用，这恰恰是过度配置浪费最大的时候。</p>
+<p>数字12和13显示相同的碳和成本细目场景。</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-12" alt="图 12" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图12.</strong> 场景和策略的碳，每场景一个面板。下巴比较好</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-13" alt="图 13" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图13.</strong> 成本由场景和策略计算，每场景一个面板。下巴比较好</p>
+<p>在碳排放转移场景中，弹性工作可以移动到更清洁的电网时段中，整合，集成协同，碳感知均达到最低碳，而DVFS-意识保持最高。在价格上涨期间，整合和集成协同的成本最低，高于直接针对成本的价格感知策略。一个将军整合策略在价格飙升期间可以按成本战胜目标价格的策略，这是一次有益的提醒，最便宜的千瓦时往往就是从未抽到的：减少消费与定时消费竞争，在此略高于定时消费。</p>
+<p>如图14所示，违反热能的行为几乎全部集中在两个场景。</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-14" alt="图 14" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图14.</strong> 场景和策略的热侵犯，每场景一个面板。下巴比较好</p>
+<p>违反情况只出现在热应力和混合压力下。在这两部作品中，碳感知和集成协同记录得最少,DVFS-意识最强，而热感知则再次追踪Baseline而不是跌落到它下面。因此，场景观点强化了综合发现：在热应力下帮助最多的策略是那些从热忙的服务器上移开工作的人，名义上的热感知策略不在这种控制之下。</p>
+<h3 data-reveal id="structural-relationships">7.5 结构性关系</h3>
+<p>三块散块的地块使基础关系变得明确，并解释为什么策略像它们一样行事。图15 计划活动服务器时数对设施能耗。</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-15" alt="图 15" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图 15.</strong> 活跃服务器小时数与设施能耗的关系，每种策略对应一个数据点。</p>
+<p>积分沿上升线落下，整合和集成协同坐落于低能，低服务器时端，而策略则将所有服务器活动集群留在高端。这是研究中最清楚的单变解释：在Fleet中，设施能耗主要是由多少服务器时数保持活动驱动，减少活动服务器时数的策略是减少能量的。这也解释了为什么DVFS-aware会退步，因为在改变功耗状态的同时，保持所有144服务器时数的运行，对回收闲置容量没有任何作用。</p>
+<p>图16用碳计价。</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-16" alt="图 16" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图 16.</strong> 碳排放总量与总成本的关系，每种策略对应一个数据点。</p>
+<p>二者共起而非互换。在这些场景中，减少碳排放的策略也削减了成本，因为两者都以总能量为主，电网信号也没有剧烈的分歧，迫使在清洁和廉价之间作出选择。这不会存在于每一个真正的市场中，但在这个横冲直撞的碳和成本是相辅相成的目标，而不是相互竞争的目标。</p>
+<p>图17绘制了第95百分位的机机架温度与Deadline Miss的对比图。</p>
+<p class="report-fig" data-reveal><img src="helicyn-report-figure-17" alt="图 17" translate="no" class="notranslate"></p>
+<p class="report-figcap" data-reveal><strong>图 17.</strong> 机机架温度第 95 百分位数与 Deadline Miss 的关系，每种策略对应一个数据点。</p>
+<p>这里没有干净的关系。更高的机机架温度不会预测出更多的Deadline Miss横跨策略，这意味着热应力和SLA风险在本模型中受不同机制的制约。A策略可以运行温暖而不错过最后期限，也可以运行温暖而不错过最后期限，这取决于它的松懈是用于热解还是用于追逐电网时段。缺乏关联性本身就提供了信息：它表明，热的安全和期限的可靠性必须作为单独的约束加以协调，而不是假设同时上升和下降。</p>
+<p>整体而言，对比结果支持一个核心论点：在七种策略和六种场景中，没有任何策略在所有指标上占优；最大的效率收益源于回收闲置容量，而非单纯的时序调整；同时协调多个目标的策略体现的是权衡，而不是在各方面均获胜。这正是协同层应呈现的行为，也是下文解释的基础。</p>
+</section>
+<section class="report-sec" data-reveal>
+<h2 id="discussion">8. 讨论</h2>
+<p>比较结果在规模上和形态上都不大，而且两者的属性都对协调的基础设施控制很重要。标题编号为单位数至低双位数百分比变化，而不是生产冷却部署时报告的大量节省。预期会有这种差距，因为本研究评价调度和协同策略在一个减序仿真器内，而不是调节一个真正的冷却厂，而扫荡的要点是权衡的结构，而不是任何单一的节省数字。</p>
+<p>最强最简单的发现是，减少主动服务器时数对设施能耗比其他任何单一机制测试的都多。整合在能量，碳和成本方面产生了最大的削减，图15显示了为什么：能量跟踪活跃的服务器时数几乎呈线性，因此策略空空和睡眠利用不足的服务器会重新获得动力，否则闲置但活跃的机器会燃烧。这符合长期以来的观察，即服务器即使轻度使用也会抽取大量的峰值功率，而且整合在过度订阅的数据中心(Ilager &amp; Buyya, 2024；Farahnakian et al., 2014)中是能效最可靠的杠杆之一。场景的细分增加了一个集合所隐藏的资质。整合的优势集中在正常负载下，在高负载和压力下收缩，因为忙碌的Fleet几乎没有闲置的回收能力。操纵杆是真实的，但其大小取决于目前对Fleet的过度规定，这是在选择策略之前，而不是在事先承诺使用策略之前发现操作系统的理由。</p>
+<p>DVFS-意识回归值得关注，正因为它与直觉相反。动态电压和频率缩放是一种既定的节能机制，然而在此次扫荡中却单独应用，它将能量，碳，成本提高了大约14%，并产生了最热的违反。其解释为协同，或为缺。DVFS 减少瞬间功率，但可以延长执行时间，一个运行更长的工作可以使其服务器保持活动时间和温暖时间更长，在能量跟踪活动服务器时数的模型中，即使瞬间功率下降，也可以提高总能量。DVFS文献明确表明，该机制以权力换取性能，应当与部署和整合协调，而不是孤立地应用(Liu, 2024；Arroba et al., 2017；Mazumder, 2022).结果是这一警告的一个具体例子：一个孤立的电态策略，对部署视而不见，而且其缓慢的工作使服务器维持了多久，将Fleet移动到每个头条标尺上的错误方向。协同不是对本案DVFS的完善；而是DVFS帮助和伤害的区别。</p>
+<p>碳感知和价格感知行为证实，计时灵活性是一个真实但有界限的杠杆。每项策略通过将可延期的工作转移到更清洁或更便宜的窗口，使其目标指标提高了几个百分点，这是可再生能源和市场意识调度研究(Li et al., 2025；Jayanetti et al., 2024；Venkataswamy &amp; Grimshaw, n.d.; Bahi et al., 2026)的中心机制。这种灵活性的成本在可靠性方面显示出来。碳感知错过的最后期限比Baseline多，综合的策略将数个推迟目标分层在一起，错过次数最多。在奖励功能中增加SLA条件时，这些论文也一样，这种紧张性在这里出现，没有设计：每当一个策略花费工作负载灵活性来追逐电网信号时，一些灵活性就会从最后期限的预算中出来。A协同层不能消除这种张力。它使张力明确，让运维人员决定在碳或成本上花费多少的可靠性。</p>
+<p>集成的协同策略是对论文最明确的考验，其结果刻意不光彩。它将碳降低约3%，并在Baseline附近维持成本，同时将设施能耗提高约5%，并比任何其他策略都少了最后期限。它并不占主导地位。它所做的是移动操作点：它以更高的能量和较低的期限可靠性购买了更低的碳和更好的热安全。在多目标的评分函数下，这恰恰是预期的行为，因为协调相互竞争的目标在需要土地而不是消除土地的情况下进行重组。调查结果证实，能源、碳热稳定性和可靠性是一个协调系统而不是独立目标的共同结果，它告诫不要将任何综合控制器视为自由节约的来源。此处对协同的诚实描述是它管理权衡，其价值取决于运维人员是否同意它选择的权衡。</p>
+<p>在图11至14之间看到的情景依赖性支持了文件对基础设施的分级观点。最好的策略随着制度的变化而改变：在正常负载下整合，在高负载下价格感知的可靠性，碳感知和在热应力下集成。固定的策略在所有这些中都不可能是正确的，对于首先识别绑定约束的检测驱动层来说就是如此，然后选择一个协调的响应，而不是在所有地方应用的单个控制器。调查文献认为，计算和冷却，以及推广的工作负载和电网必须一起管理，而不是作为孤立的子系统(Ilager &amp; Buyya, 2021；Rostami et al., 2023)，因此得出同样的结论。</p>
+<p>一种结果应被理解为对利用的一种限制，而不是对各种机制的发现。热感知策略在每一度量衡上都与Baseline无法区分。在减序热模型下，热感知部署与First-Fit的区别往往不够重要，这与从高纯度模型和实际部署(Gao, n.d.; Zhou et al., 2024；Naug et al., 2024；Jadhav &amp; Liu, 2026)所报告的强烈冷却结果形成鲜明对比。空隙是仿真器的财产，而不是反对热感知调度的证据。它标志着本研究可以主张的界限，并直接指向10节所探讨的忠诚性改进。</p>
+</section>
+<section class="report-sec" data-reveal>
+<h2 id="practical-deployment-and-operational-implications">9. 实际部署及运营启示</h2>
+<h3 data-reveal id="a-phased-deployment-path">9.1 分阶段部署路径</h3>
+<p>这些结果中没有任何观点认为应将数据中心交给一个自主控制器。协同层最好分阶段引入，每个阶段获得下个阶段需要的信任。第一阶段是只读监测仿真：系统摄入工作负载，动力，碳，和天气信号，估计当前操作的能量，热量，和可靠性后果，并在仿真器中重播提议策略，不触碰生产。这里它的价值是可观察的和安全的试验床，它在任何动作都取决于它们之前，就显示出10节所描述的忠诚差距。</p>
+<p>第二阶段是建议与运营商联系。该层表面显示其检测到的绑定约束，将候选动作与分数分解6.4进行排序，并显示预测的权衡，而一个运维人员则决定是否行动。报纸诚实地对待权衡就是为了这个：一个运维人员，他可以看到，一个拟议中的部署以最后期限为代价购买更低的碳，这就使得这个称呼是故意的，而不是事后发现的。</p>
+<p>第三阶段是低风险行动的护卫自动化。狭义的一组可逆的，低序的决定，如睡着一个清楚的空闲服务器，把一个批量的工作长时间的松懈，或者在安全带内将一个冷却设定值（Setpoint）裸露，可以自动在硬约束和自动回滚后，而高序动作则停留在运维人员。第四阶段是从核准的行动和经核实的结果中进行闭关学习。一旦建议和护卫阶段产生了经人审查的决定记录及其衡量结果，该记录将成为10节讨论的学习策略的训练数据，从通过协调和局部优化检测到核查的循环。</p>
+<h3 data-reveal id="where-near-term-value-is-most-likely">9.2 近期最可能创造价值的方向</h3>
+<p>这项工作的近期价值最有可能在于决策支持而不是自主控制，而且分配不均。运维人员获得最多收益的是没有超规模的内部优化团队:GPU云供应商,HPC中心，企业AI集群，合用地点运维人员，以及区域数据中心运维人员。超标器已经运行了复杂的内部调度器和冷却控制器，因此一个外部协同层的边际值对于它们来说较小。对其他人来说，一个检测绑定约束的系统解释权衡，并核实结果，提供了一个在不从零开始建立这种能力的情况下更好协同的路径。</p>
+<h3 data-reveal id="return-on-investment">9.3 投资回报率</h3>
+<p>商业案件遵循与技术案件相同的纪律，不应夸大其词。年度节余的第一顺序估计数是:</p>
+<p class="eq notranslate" translate="no">
+Annual savings = annual energy spend × achievable percentage reduction
+under the applicable operating regimes
+</p>
+<p>这两个因素与上述结果并不独立。可实现的百分比取决于制度。扫描显示，当未充分利用的能力可以合并时，出现最大的节余，这恰恰是正常负荷制度，即服务器闲置时数可供回收，而且差值在已经繁忙的Fleet上缩小到零。一个长期供过于求的设施最有利可图；一个已经运行的热门设施几乎没有整合头室，协同将主要使用碳和热风险，而不是使用能源账单。由于该百分比既取决于制度，又在这项研究中模拟，因此，输入商业案例的任何数字必须来自具体地点对经营者自身工作负载和电网信号的验证，而不是本文所报告的数字。</p>
+</section>
+<section class="report-sec" data-reveal>
+<h2 id="limitations-and-future-work">10. 局限性与未来工作</h2>
+<p>值得指出的是，在转向未来工作之前，研究的局限性是共同的，因为其中若干因素将结果紧密地联系在一起。主要有：减序热和冷却模型；合成或弱SLA和最后期限标签；缺乏真正的设施遥测；启发式固定权重协同策略而不是有知识的模型；区域模型有限，未充分使用Fleet层；在实际硬件上没有验证；公共痕迹与AI生产工作负载框架目标之间可能不匹配；缺乏真正的操作者-行为数据来校准建议和批准循环；以及网络传输模型有限，实时迁移，数据位置有限，以及工作可能进行的监管或合规约束。后面的段落反过来又涉及其中最重大的后果。</p>
+<p>中心限制是忠诚。仿真器对动力，冷却，和机机架温度采用减序模型，不代表气流，冷却-水环，热回流，或真实冷却工厂的缓慢动力学。最明显的症状是热感知策略倒塌在Baseline上，这表明热模型太粗糙，无法奖励好部署。高纯度热建模，无论是通过近期冷却工作所使用的那种校准物理模拟器，还是通过经过验证的代用器，都是最重要的下一步，因为本文审查的几种机制只有在准确模拟部署的热后果(Rostami et al., 2023；Zhou et al., 2024；Jadhav &amp; Liu, 2026)时才会得到回报。</p>
+<p>第二个限制是集成协同策略是一个具有固定权重的启发式多目标功能，而不是一个学习型控制器。它以静态系数应用6.4节的积分功能，因此它不能将其权衡适应它所发现的制度，而且相对于它的碳和热条件，它的逾期罚显然太弱。用从仿真器推出中吸取的策略来取代固定权重是自然进步。离线Reinforcement Learning是一个很有希望的路线，因为它可以在不探索现场不安全行动的情况下学习记录的经验Fleet,这种方法在其他地方产生了安全冷却控制器(Zhou et al., 2024).对于协同跨区域和设施，多智能体Reinforcement Learning是目前最接近的一套方法，尽管它已知的不设防性、部分可观察性和可伸缩性的问题必须先得到解决，才能驱动真正的Fleet(Jayanetti et al., 2024；Yao et al., 2022；Hady et al., 2025)。</p>
+<p>评价还依靠对控制问题最需要的属性的微弱标签。公共痕迹很少记录最后期限,SLA耐受性，或偏头痛性，因此从工作负载类型中推断出这些内容或以合成方式分配。最后期限的缺失尤其取决于这些假设，与合成最后期限相对应的策略可能会对真实的最后期限采取不同的行为。今后的工作应当检验可靠性结果对标签规则的敏感性，并在可能的情况下，对照载有真实SLA信息的痕迹加以验证。</p>
+<p>其中所使用的Fleet抽象度在框架将区域层置于设施控制之上。场景不同载荷和电网信号，但没有模拟具有不同能力、网络成本和碳剖面的真正的多区域Fleet,这是跨区域工作负载变化的论据最强的地方。在实际碳和已经吸收的方法的价格系列的驱动下，将扫描范围扩大到多个区域，将检验本文为单一设施策略提供收益而论证的车队一级协同是否(Li et al., 2025)。它还将允许碳感知和价格感知策略就真正的地域多样性采取行动，而不是独自进行时间转变。</p>
+<p>最后，这些结果都没有在真正的硬件上得到验证，而sim-to-real的缺口对于这整个工作线来说是一个长期存在的风险。Reinforcement Learning为数据中心能效的检讨，反复指出实时验证的稀缺性以及将模拟训练的策略转移到生产(Kahil et al., 2025)的难度。下一个适当阶段是部署操作员，其中协同层建议行动，操作员批准或拒绝行动，核查步骤与实际结果进行比较。该环路也是上述所学策略最安全的路径，因为它产生记录的，经人审查的经验，从中可以训练一个离线控制器。增加一个液体冷却控制层将框架扩大到AI 基础设施正行驶的加速器-强化设施，以及当地热解成为第一顺序的设施约束(Naug et al., 2024)。</p>
+</section>
+<section class="report-sec" data-reveal>
+<h2 id="conclusion">11. 结论</h2>
+<p>这一审查旨在重新界定机器学习的数据中心能量削减，作为协同的挑战，而不是集成孤立的优化，然后用原型测试这一框架。文献综述合成了工作负载预测，调度，整合，热感知部署，冷却控制,DVFS,液冷，多智能体优化，以及电网感知能源采购，认为这些不是独立的研究课题，而是一个操作层级的连层。比较研究将这一论点置于负载之下，在一个独立的模拟器中运行了6种情景的7种调度策略，并同时测量能源、碳、成本、可靠性和热结果。</p>
+<p>三个结论都包含了这一论点。首先，最大的效率杠杆是回收闲置能力：整合通过减少主动服务器时数，减少了大约8%的能量、碳和成本，图15显示，设施能耗对主动服务器时数的跟踪比跟踪任何定时决定都要紧。第二，单一目标策略改进了指标度量，但可能使其他指标度量值倒退，而DVFS-意识策略在每个标题度量值上出现倒退，正因为它将功耗状态与部署隔离，而这一具体演示表明，一个机制只能根据其是否协调而有所帮助或伤害。第三，一体化的协同策略并没有占主导地位；它以更高的能量和较低的最后期限可靠性来换取较低的碳和更好的热安全，这是协调相互竞争的目标而不是消除其冲突的诚实标志。</p>
+<p>这些结果也标志着其自身的局限性。增益是模拟的，热模型很粗糙，热感知部署与Baseline无法区分，集成的策略使用了固定的重量而不是一个学到的权衡。不过，仔细阅读，这个模式比一个庞大的储蓄数字更有用。它表明，能量、碳、热稳定性和可靠性表现为一个协调系统的综合结果，右策略取决于操作系统，任何孤立的子系统优化本身都是不够的。</p>
+<p>实地工作的方向就是从这一点出发。这项研究支持更广泛的协同框架，但也表明为什么协调是困难的：没有策略支配每个衡量标准，综合策略暴露了能源、碳、热风险和可靠性之间的实际权衡，而不是解决这些权衡。因此，下一步不仅仅是加强本地优化，而是适应性强，经运维人员批准协同检测约束约束，为制度选择适当的策略，并核实结果。在任何单一子系统中再挤出一个百分点，而建造这些层，加上一个运维人员，因为系统是资本密集型和安全关键，则不会取得进展。随着AI 基础设施密度的增大和与区域网格的更紧密结合，该设施不再是优化的自然单位，成为Fleet中一个节点，其能量，热力，碳行为由它之上决定。管理Fleet井是一项协同任务，摆在它面前是一项优化任务，将机器学习作为互联AI 基础设施的协同层，而不是作为一套孤立的工具，是数据中心能源研究下一阶段更有希望的道路。</p>
+</section>
+<section class="report-sec" data-reveal>
+<h2 id="references">参考文献</h2>
+<div class="references notranslate" translate="no">
+<p>Alibaba Group. (n.d.). <em>Alibaba cluster trace program</em> [Data
+set]. GitHub. https://github.com/alibaba/clusterdata</p>
+<p>Arroba, P., Moya, J. M., Ayala, J. L., &amp; Buyya, R. (2017).
+Dynamic voltage and frequency scaling-aware dynamic consolidation of
+virtual machines for energy efficient cloud data centers.
+<em>Concurrency and Computation: Practice and Experience, 29</em>(10),
+e4067.</p>
+<p>Bahi, A., Ourici, A., Dinçer, H., Yüksel, S., &amp; Djebbar, A.
+(2026). <em>Green energy management for sustainable data centers using
+deep reinforcement learning</em> (arXiv:2507.21153). arXiv.
+https://arxiv.org/abs/2507.21153</p>
+<p>Barroso, L. A., Hölzle, U., &amp; Ranganathan, P. (2019). <em>The
+datacenter as a computer: Designing warehouse-scale machines</em> (3rd
+ed.). Morgan &amp; Claypool.</p>
+<p>Berral, J. L., Goiri, Í., Nou, R., Julià, F., Guitart, J., Gavaldà,
+R., &amp; Torres, J. (2010). Towards energy-aware scheduling in data
+centers using machine learning. In <em>Proceedings of the 1st
+International Conference on Energy-Efficient Computing and Networking
+(e-Energy ’10)</em> (pp. 215–224). Association for Computing
+Machinery.</p>
+<p>Dong, H., Singh, P., Awad, Y., George, F., Narayanam, K., Arora, S.,
+&amp; Appavoo, J. (2025). <em>Towards performance and energy aware
+Kubernetes scheduler</em> [Manuscript].</p>
+<p>Electricity Maps. (n.d.). <em>Electricity Maps</em> [Data set].
+https://www.electricitymaps.com</p>
+<p>Evans, R., &amp; Gao, J. (2016, July 20). <em>DeepMind AI reduces
+Google data centre cooling bill by 40%.</em> DeepMind.
+https://deepmind.google/discover/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/</p>
+<p>Farahnakian, F., Liljeberg, P., &amp; Plosila, J. (2014).
+Energy-efficient virtual machines consolidation in cloud data centers
+using reinforcement learning. In <em>2014 22nd Euromicro International
+Conference on Parallel, Distributed, and Network-Based Processing</em>
+(pp. 500–507). IEEE.</p>
+<p>Fernández-Montes, A., &amp; Fernández-Cerero, D. (2024).
+<em>DataCenter-Traces-Datasets</em> [Data set]. Zenodo.</p>
+<p>Gao, J. (n.d.). <em>Machine learning applications for data center
+optimization.</em> Google.</p>
+<p>Grid Status. (n.d.). <em>GridStatus</em> [Computer software]. GitHub.
+https://github.com/gridstatus/gridstatus</p>
+<p>Hady, M. A., Hu, S., Pratama, M., Cao, J., &amp; Kowalczyk, R.
+(2025). <em>Multi-agent reinforcement learning for resources allocation
+optimization: A survey</em> (arXiv:2504.21048). arXiv.
+https://arxiv.org/abs/2504.21048</p>
+<p>Ilager, S., &amp; Buyya, R. (2021). <em>Energy and thermal-aware
+resource management of cloud data centres: A taxonomy and future
+directions</em> (arXiv:2107.02342). arXiv.
+https://arxiv.org/abs/2107.02342</p>
+<p>Ilager, S., &amp; Buyya, R. (2024). Machine learning in energy and
+thermal-aware resource management of cloud data centers: A taxonomy and
+future directions. In <em>Proceedings of the 19th Conference on Computer
+Science and Intelligence Systems (FedCSIS)</em> (pp. 21–34).</p>
+<p>Jadhav, S., &amp; Liu, Z. (2026). <em>Machine learning guided cooling
+system optimization for data center</em> (arXiv:2601.02275). arXiv.
+https://arxiv.org/abs/2601.02275</p>
+<p>Jayanetti, A., Halgamuge, S., &amp; Buyya, R. (2024). Multi-agent
+deep reinforcement learning framework for renewable energy-aware
+workflow scheduling on distributed cloud data centers. <em>IEEE
+Transactions on Parallel and Distributed Systems, 35</em>(4),
+604–615.</p>
+<p>Kahil, H., Sharma, S., Välisuo, P., &amp; Elmusrati, M. (2025).
+Reinforcement learning for data center energy efficiency optimization: A
+systematic literature review and research roadmap. <em>Applied Energy,
+389</em>, 125734.</p>
+<p>Khan, T., Tian, W., Ilager, S., &amp; Buyya, R. (2022). Workload
+forecasting and energy state estimation in cloud data centres:
+ML-centric approach. <em>Future Generation Computer Systems, 128</em>,
+320–332.</p>
+<p>LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning.
+<em>Nature, 521</em>(7553), 436–444.</p>
+<p>Li, S., Tong, L., &amp; Mount, T. D. (2025). <em>Energy management
+for renewable-colocated artificial intelligence data centers</em>
+(arXiv:2507.08011). arXiv. https://arxiv.org/abs/2507.08011</p>
+<p>Liu, S. (2024). A survey of dynamic voltage and frequency scaling for
+high-performance low-power systems. In <em>2024 International Conference
+on Engineering Technology and Medicine Research (ICETMR 2024).</em></p>
+<p>Mazumder, A. (2022). <em>Machine learning based dynamic voltage and
+frequency scaling for power optimization in modern processors</em>
+[Master’s thesis, The Ohio State University].</p>
+<p>Microsoft Azure. (n.d.). <em>Azure public dataset</em> [Data set].
+GitHub. https://github.com/Azure/AzurePublicDataset</p>
+<p>Mughees, M., Li, Y., Chen, Y., &amp; Li, Y. R. (2025). <em>Short-term
+load forecasting for AI-data center</em> (arXiv:2503.07756). arXiv.
+https://arxiv.org/abs/2503.07756</p>
+<p>Naug, A., Guillen Perez, A., Gundecha, V., Luna Gutierrez, R., Ramesh
+Babu, A., Mousavi, S., Faraboschi, P., Bash, C., &amp; Sarkar, S.
+(2024). <em>Enhancing sustainability in liquid-cooled data centers with
+reinforcement learning control</em> [Manuscript]. Hewlett Packard
+Enterprise.</p>
+<p>Open-Meteo. (n.d.). <em>Open-Meteo historical weather API</em> [Data
+set]. https://open-meteo.com</p>
+<p>Rostami, S., Down, D. G., &amp; Karakostas, G. (2023). <em>Linearized
+data center workload and cooling management</em> (arXiv:2304.04731).
+arXiv. https://arxiv.org/abs/2304.04731</p>
+<p>Scaleout Systems. (n.d.). <em>Power consumption prediction tutorial
+dataset</em> [Data set].</p>
+<p>Shehabi, A., Smith, S. J., Hubbard, A., Newkirk, A., Lei, N., Siddik,
+M. A. B., Holecek, B., Koomey, J., Masanet, E., &amp; Sartor, D. (2024).
+<em>2024 United States data center energy usage report.</em> Lawrence
+Berkeley National Laboratory.</p>
+<p>Sutton, R. S., &amp; Barto, A. G. (2020). <em>Reinforcement learning:
+An introduction</em> (2nd ed.). MIT Press.</p>
+<p>Venkataswamy, V., &amp; Grimshaw, A. (n.d.). <em>Scheduling in data
+centers running on renewable energy with deep reinforcement
+learning</em> [Manuscript]. University of Virginia.</p>
+<p>Wilkes, J. (n.d.). <em>Google cluster-usage traces v3</em> [Data
+set]. Google. https://github.com/google/cluster-data</p>
+<p>Yao, Z., Ding, Z., &amp; Clausen, T. (2022). Multi-agent
+reinforcement learning for network load balancing in data center. In
+<em>Proceedings of the 31st ACM International Conference on Information
+and Knowledge Management (CIKM ’22).</em> Association for Computing
+Machinery.</p>
+<p>Zhan et al. (2025). <em>Physics-informed offline reinforcement
+learning for data center cooling optimization</em> [Manuscript].</p>
+<p>Zhou, C., Gao, D., Rivalin, L., Arteaga Ramirez, G., Grier, A., &amp;
+Fabian, J. (2024). <em>Simulator-based reinforcement learning for data
+center cooling optimization</em> [Manuscript]. Meta Platforms.</p>
+</div>
+</section>
+</div>
+</main>
+
+<script src="theme.js"></script>
+<script src="main.js"></script>
+<script type="module" src="supabase-config.js"></script>
+<script type="module" src="nav-auth.js"></script>
+<script src="premium.js"></script>
+<script src="redesign.js" defer></script>
+</body>
+</html>

@@ -36,7 +36,7 @@ export default function ReportPage() {
       const response = await fetchProtectedReport('pdf');
       const url = URL.createObjectURL(await response.blob());
       const anchor = document.createElement('a');
-      anchor.href = url; anchor.download = 'helicyn-report.pdf';
+      anchor.href = url; anchor.download = isChinese ? 'helicyn-report-zh-CN.pdf' : 'helicyn-report.pdf';
       document.body.appendChild(anchor); anchor.click(); anchor.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
     } catch (err) { setDownloadError(err instanceof Error ? err.message : 'Download failed.'); }
@@ -46,8 +46,7 @@ export default function ReportPage() {
   return <div className="page page--report">
     <Seo title="Helicyn · Technical report" canonicalPath="/report" noindex openGraph={false} />
     <div className="wrap" id="download" style={{ paddingBlock: '2rem' }}>
-      <button type="button" className="marketing-button primary" onClick={download} disabled={downloading}>{downloading ? 'Downloading…' : isChinese ? '下载英文 PDF ↓' : 'Download PDF ↓'}</button>
-      {isChinese && <p lang="zh-CN">中文版报告已完成翻译，但暂未发布至工作区。以下为英文原版。</p>}
+      <button type="button" className="marketing-button primary" onClick={download} disabled={downloading}>{downloading ? 'Downloading…' : 'Download PDF ↓'}</button>
       {downloadError && <p role="alert">{downloadError}</p>}
     </div>
     {!html && !error && <div className="route-fallback" role="status" aria-live="polite"><span className="route-fallback__spinner" aria-hidden="true" /><span className="mono">Loading report…</span></div>}

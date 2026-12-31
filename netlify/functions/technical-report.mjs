@@ -12,6 +12,8 @@ const reply = (message, status) => new Response(message, { status, headers: { ..
 const files = {
   body: { name: 'report-body.html', type: 'text/html; charset=utf-8' },
   pdf: { name: 'helicyn-report.pdf', type: 'application/pdf' },
+  'body-zh': { name: 'report-body-zh.html', type: 'text/html; charset=utf-8' },
+  'pdf-zh': { name: 'helicyn-report-zh-CN.pdf', type: 'application/pdf' },
 };
 
 // Dependency injection for offline tests, never configurable by an incoming request.
@@ -43,7 +45,7 @@ export function makeReportHandler({ fetchUser = fetch, directory = resolve(proce
       // its buffered payload limit, including the complete report and PDF.
       return new Response(Readable.toWeb(createReadStream(path)), { headers: {
         ...NO_CACHE, 'Content-Type': asset.type, 'Content-Length': String(info.size),
-        ...(file === 'pdf' ? { 'Content-Disposition': 'attachment; filename="helicyn-report.pdf"' } : {}),
+        ...(asset.type === 'application/pdf' ? { 'Content-Disposition': 'attachment; filename="' + asset.name + '"' } : {}),
       } });
     } catch { return reply('Report unavailable', 503); }
   };
