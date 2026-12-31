@@ -28,6 +28,7 @@ export function Footer() {
 
           <RevealOnScroll className="fcol" index={1}>
             <h4>Company</h4>
+            <Link to="/about">About</Link>
             <Link to="/#solution">Solution</Link>
             <Link to="/partners">Pilot program</Link>
             <Link to="/#investors">Investors</Link>

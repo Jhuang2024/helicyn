@@ -14,6 +14,7 @@ const ResearchPage = lazy(() => import('@/pages/ResearchPage'));
 const ReportPage = lazy(() => import('@/pages/ReportPage'));
 const PatchNotesPage = lazy(() => import('@/pages/PatchNotesPage'));
 const PartnersPage = lazy(() => import('@/pages/PartnersPage'));
+const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const CareersPage = lazy(() => import('@/pages/CareersPage'));
 const OnboardingPage = lazy(() => import('@/pages/OnboardingPage'));
 const LoginPage = lazy(() => import('@/pages/LoginPage'));
@@ -37,6 +38,7 @@ export function App() {
         <Route path="report" element={<PlatformGate><ReportPage /></PlatformGate>} />
         <Route path="patch-notes" element={<PlatformGate><PatchNotesPage /></PlatformGate>} />
         <Route path="partners" element={<PartnersPage />} />
+        <Route path="about" element={<AboutPage />} />
         <Route path="careers" element={<CareersPage />} />
         <Route path="onboarding" element={<OnboardingPage />} />
         <Route path="login" element={<LoginPage />} />
