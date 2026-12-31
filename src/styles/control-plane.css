@@ -1,27 +1,19 @@
-/* Control Plane only. Keep navigation and workspace theme tokens intact. */
+/* Operational layout and semantic status colors use the shared brand palette. */
 .cp-root {
-  --ops-panel: #10171b;
-  --ops-line: #27353a;
-  --ops-ink: #f0f6f5;
-  --ops-muted: #a1b3b9;
-  --ops-accent: #69dfc1;
-  --ops-warning: #ffc675;
-  --ops-on: #082b24;
-  --ops-tint: #152d2b;
-  background: #090f12;
+  --ops-panel: var(--brand-surface);
+  --ops-line: var(--brand-border);
+  --ops-ink: var(--brand-text);
+  --ops-muted: var(--brand-muted);
+  --ops-accent: var(--brand-accent);
+  --ops-warning: var(--brand-warning);
+  --ops-on: var(--brand-on-accent);
+  --ops-tint: color-mix(in srgb, var(--brand-accent) 9%, var(--ops-panel));
+  background: var(--brand-bg);
   color: var(--ops-ink);
   padding: calc(var(--nav-h, 68px) + 24px) 0 56px;
 }
 :root[data-theme='light'] .cp-root {
-  --ops-panel: #fff;
-  --ops-line: #d4e1e1;
-  --ops-ink: #152b32;
-  --ops-muted: #50636b;
-  --ops-accent: #006c5b;
-  --ops-warning: #994800;
-  --ops-on: white;
-  --ops-tint: #e6f5f1;
-  background: #f3f7f7;
+  --ops-panel: var(--brand-raised);
 }
 .ops { width: min(1380px, 94%); margin: auto; font: 14px/1.45 Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 .ops :is(h1,h2,h3,p,ol) { margin: 0; padding: 0; max-width: none; color: inherit; }

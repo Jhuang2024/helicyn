@@ -1,0 +1,109 @@
+/* Shared color system, sourced from the public Helicyn redesign.
+   This final global layer maps the legacy design tokens to the same colors
+   used by marketing, workspace, legal, account and operational routes. */
+:root {
+  --brand-dark-bg: #08151b;
+  --brand-dark-surface: #10242c;
+  --brand-dark-raised: #18323a;
+  --brand-dark-border: #304b53;
+  --brand-dark-border-strong: #46616a;
+  --brand-dark-text: #f2f8f6;
+  --brand-dark-muted: #adc4c5;
+  --brand-dark-accent: #75e4bd;
+  --brand-dark-accent-hover: #a1f3d6;
+  --brand-dark-on-accent: #08241e;
+
+  --brand-bg: var(--brand-dark-bg);
+  --brand-surface: var(--brand-dark-surface);
+  --brand-raised: var(--brand-dark-raised);
+  --brand-border: var(--brand-dark-border);
+  --brand-border-strong: var(--brand-dark-border-strong);
+  --brand-text: var(--brand-dark-text);
+  --brand-muted: var(--brand-dark-muted);
+  --brand-accent: var(--brand-dark-accent);
+  --brand-accent-hover: var(--brand-dark-accent-hover);
+  --brand-on-accent: var(--brand-dark-on-accent);
+  --brand-ink-rgb: 242, 248, 246;
+  --brand-faint: #90aaaa;
+  --brand-warning: #f3c980;
+  --brand-success: #91d3a1;
+  --brand-critical: #f5a39a;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --brand-bg: #f5f8f6;
+  --brand-surface: #e8f0ed;
+  --brand-raised: #ffffff;
+  --brand-border: #b5c9c4;
+  --brand-border-strong: #809b94;
+  --brand-text: #10262b;
+  --brand-muted: #3e5b5b;
+  --brand-accent: #006b58;
+  --brand-accent-hover: #005343;
+  --brand-on-accent: #ffffff;
+  --brand-ink-rgb: 16, 38, 43;
+  --brand-faint: #526d6b;
+  --brand-warning: #885900;
+  --brand-success: #176d3b;
+  --brand-critical: #b33832;
+  color-scheme: light;
+}
+
+/* Match the specificity of the older light-theme declarations, so the final
+   layer consistently wins even on the older routes. */
+:root,
+:root[data-theme='light'] {
+  --bg: var(--brand-bg);
+  --bg-1: var(--brand-surface);
+  --bg-2: color-mix(in srgb, var(--brand-surface) 55%, var(--brand-raised));
+  --bg-raise: var(--brand-raised);
+  --mist-rgb: var(--brand-ink-rgb);
+  --line: var(--brand-border);
+  --line-2: var(--brand-border-strong);
+  --line-soft: color-mix(in srgb, var(--brand-border) 58%, transparent);
+  --text: var(--brand-text);
+  --text-dim: var(--brand-muted);
+  --text-faint: var(--brand-faint);
+  --text-ghost: var(--brand-faint);
+  --signal: var(--brand-accent);
+  --on-signal: var(--brand-on-accent);
+  --signal-soft: color-mix(in srgb, var(--signal) 15%, transparent);
+  --signal-line: color-mix(in srgb, var(--signal) 50%, transparent);
+  --signal-glow: color-mix(in srgb, var(--signal) 35%, transparent);
+  --surf-base: var(--bg);
+  --surf-raised: var(--bg-1);
+  --surf-floating: var(--bg-raise);
+  --surf-glass: color-mix(in srgb, var(--bg-raise) 72%, transparent);
+  --surf-command: var(--bg);
+  --surf-critical: color-mix(in srgb, var(--brand-warning) 8%, var(--bg-1));
+  --panel: var(--bg-1);
+  --panel-2: var(--bg-2);
+
+  /* Keep operation states visually distinct from brand/selection colors. */
+  --warn: var(--brand-warning);
+  --warn-soft: color-mix(in srgb, var(--warn) 16%, transparent);
+  --warn-line: color-mix(in srgb, var(--warn) 45%, transparent);
+  --warn-glow: color-mix(in srgb, var(--warn) 28%, transparent);
+  --ok: var(--brand-success);
+  --ok-soft: color-mix(in srgb, var(--ok) 15%, transparent);
+  --ok-line: color-mix(in srgb, var(--ok) 44%, transparent);
+  --crit: var(--brand-critical);
+  --crit-soft: color-mix(in srgb, var(--crit) 16%, transparent);
+  --crit-line: color-mix(in srgb, var(--crit) 44%, transparent);
+  --cyan: var(--signal);
+  --cyan-soft: var(--signal-soft);
+  --cyan-line: var(--signal-line);
+  --cyan-glow: var(--signal-glow);
+}
+
+/* The global header/footer used to switch color depending on the active route.
+   Keep the redesigned chrome everywhere without touching its layout or motion. */
+.app-shell > .nav { background: var(--bg); border-bottom-color: var(--line); color: var(--text); }
+.app-shell > .nav.scrolled { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+.app-shell > .footer { background: var(--bg); color: var(--text); }
+.app-shell > .nav .navlink--cta,
+.app-shell > .nav .navlink--cta:hover { background: var(--signal); color: var(--on-signal); }
+@media (max-width: 1180px) {
+  .app-shell > .nav .nav__right { background-color: var(--bg); }
+}

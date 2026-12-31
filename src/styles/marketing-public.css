@@ -1,29 +1,17 @@
-/* Public-facing brand system. Deliberately scoped: workspace and simulator retain
-   their existing tokens, controls, motion and presentation. */
+/* Public layout and component styling; shared palette is defined in brand.css. */
 .marketing-public {
   display: flow-root;
-  --m-bg: #08151b;
-  --m-surface: #10242c;
-  --m-raised: #18323a;
-  --m-border: #304b53;
-  --m-text: #f2f8f6;
-  --m-muted: #adc4c5;
-  --m-accent: #75e4bd;
-  --m-on-accent: #08241e;
-  --m-accent-hover: #a1f3d6;
+  --m-bg: var(--brand-bg);
+  --m-surface: var(--brand-surface);
+  --m-raised: var(--brand-raised);
+  --m-border: var(--brand-border);
+  --m-text: var(--brand-text);
+  --m-muted: var(--brand-muted);
+  --m-accent: var(--brand-accent);
+  --m-on-accent: var(--brand-on-accent);
+  --m-accent-hover: var(--brand-accent-hover);
   background: color-mix(in srgb, var(--m-bg) 88%, transparent);
   color: var(--m-text);
-}
-:root[data-theme='light'] .marketing-public {
-  --m-bg: #f5f8f6;
-  --m-surface: #e8f0ed;
-  --m-raised: #ffffff;
-  --m-border: #b5c9c4;
-  --m-text: #10262b;
-  --m-muted: #3e5b5b;
-  --m-accent: #006b58;
-  --m-on-accent: #ffffff;
-  --m-accent-hover: #005343;
 }
 .marketing-public .marketing-container { width: min(1220px, calc(100% - clamp(40px, 9vw, 144px))); }
 .marketing-public #investors { scroll-margin-top: clamp(72px, 6vw, 96px); }
@@ -53,14 +41,16 @@
 /* Preserve real infrastructure imagery; the caption describes the concept, not
    simulated metrics or a fictitious production dashboard. */
 .marketing-public .marketing-hero {
-  --m-text: #f2f8f6;
-  --m-muted: #adc4c5;
-  --m-accent: #75e4bd;
-  --m-on-accent: #08241e;
-  --m-accent-hover: #a1f3d6;
-  --m-surface: #10242c;
-  --m-border: #46616a;
-  isolation: isolate; min-height: auto; background: #08151b;
+  /* The photographic hero remains dark in both themes for contrast. */
+  --m-bg: var(--brand-dark-bg);
+  --m-text: var(--brand-dark-text);
+  --m-muted: var(--brand-dark-muted);
+  --m-accent: var(--brand-dark-accent);
+  --m-on-accent: var(--brand-dark-on-accent);
+  --m-accent-hover: var(--brand-dark-accent-hover);
+  --m-surface: var(--brand-dark-surface);
+  --m-border: var(--brand-dark-border-strong);
+  isolation: isolate; min-height: auto; background: var(--brand-dark-bg);
   background-image: radial-gradient(ellipse at 68% 30%, #193a40 0%, transparent 62%);
   color: var(--m-text);
 }
@@ -95,9 +85,9 @@
 .marketing-public .marketing-hero__photo { z-index: -2; object-position: 55% center; }
 .marketing-public .marketing-hero__veil { z-index: -1; background: linear-gradient(0deg, #071619f5, #07161966 33%, #07161900 68%); }
 .marketing-visual-caption { position: absolute; left: 24px; right: 24px; bottom: 24px; display: grid; gap: 14px; }
-.marketing-visual-caption > span { color: #f2f8f6; font-size: clamp(1.15rem, 2vw, 1.65rem); font-weight: 600; letter-spacing: -.025em; }
+.marketing-visual-caption > span { color: var(--brand-dark-text); font-size: clamp(1.15rem, 2vw, 1.65rem); font-weight: 600; letter-spacing: -.025em; }
 .marketing-visual-tags { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
-.marketing-visual-tags span { border-top: 2px solid #75e4bd; color: #e8f4f1; padding-top: 10px; font-size: .89rem; font-weight: 550; }
+.marketing-visual-tags span { border-top: 2px solid var(--brand-dark-accent); color: #e8f4f1; padding-top: 10px; font-size: .89rem; font-weight: 550; }
 .marketing-public .marketing-partner-hero { padding: 0; }
 .marketing-public .marketing-partner-hero h1 { font-size: clamp(2.9rem, 4.6vw, 4.9rem); max-width: 15ch; }
 .marketing-public .marketing-partner-visual .marketing-hero__photo { object-position: center; }
@@ -196,46 +186,6 @@
 @media (prefers-reduced-motion: reduce) {
   .marketing-public .marketing-card, .marketing-public .marketing-card img, .marketing-public .marketing-button { transition: none; transform: none; }
   .marketing-faq__list summary > span::after { transition: none; }
-}
-
-/* Match the shared chrome only on these public routes. Existing menu, keyboard
-   search, theme control, brand breathing, footer reveals and hover effects stay. */
-.app-shell:has(.marketing-public) > :is(.nav, .footer) {
-  --bg: #08151b;
-  --text: #f2f8f6;
-  --text-dim: #adc4c5;
-  --text-faint: #adc4c5;
-  --text-ghost: #adc4c5;
-  --line: #304b53;
-  --line-2: #46616a;
-  --signal: #75e4bd;
-  --on-signal: #08241e;
-  --signal-soft: #75e4bd26;
-  --signal-line: #75e4bd80;
-  --signal-glow: #75e4bd55;
-  color: var(--text);
-}
-:root[data-theme='light'] .app-shell:has(.marketing-public) > :is(.nav, .footer) {
-  --bg: #f5f8f6;
-  --text: #10262b;
-  --text-dim: #3e5b5b;
-  --text-faint: #3e5b5b;
-  --text-ghost: #3e5b5b;
-  --line: #b5c9c4;
-  --line-2: #809b94;
-  --signal: #006b58;
-  --on-signal: #fff;
-  --signal-soft: #006b581f;
-  --signal-line: #006b5880;
-  --signal-glow: #006b5840;
-}
-.app-shell:has(.marketing-public) > .nav { background: var(--bg); border-bottom-color: var(--line); }
-.app-shell:has(.marketing-public) > .nav.scrolled { background: color-mix(in srgb, var(--bg) 94%, transparent); }
-.app-shell:has(.marketing-public) > .footer { background: var(--bg); }
-.app-shell:has(.marketing-public) > .nav .navlink--cta { background: var(--signal); color: var(--on-signal); }
-.app-shell:has(.marketing-public) > .nav .navlink--cta:hover { background: var(--signal); color: var(--on-signal); }
-@media (max-width: 1180px) {
-  .app-shell:has(.marketing-public) > .nav .nav__right { background-color: var(--bg); }
 }
 
 /* Investor milestone link follows the public brand palette. */

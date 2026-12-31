@@ -925,7 +925,3 @@ button.navlink:not(.navlink--cta) {
 .onboarding-form .field .custom-select__option.is-active,
 .onboarding-form .field .custom-select__option:hover { background: var(--signal-soft); color: var(--text); }
 .onboarding-form .field .custom-select__option.is-selected { color: var(--signal); }
-:root[data-theme='light'] :is(.page--login, .page--profile, .page--onboarding, .page--careers) {
-  --signal: #006b58; --on-signal: #fff;
-  --signal-soft: #006b581a; --signal-line: #006b5880; --signal-glow: #006b5840;
-}

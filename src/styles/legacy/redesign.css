@@ -80,7 +80,7 @@
   line-height: 1;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(232, 238, 246, 0.07);
+  -webkit-text-stroke: 1px rgba(var(--mist-rgb), 0.07);
   pointer-events: none;
   user-select: none;
 }
@@ -222,7 +222,7 @@
   background:
     radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--signal) 4.5%, transparent) 0%, transparent 55%),
     var(--surf-raised);
-  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(232, 238, 246, 0.045);
+  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(var(--mist-rgb), 0.045);
   padding: clamp(1.8rem, 4.5vw, 4rem);
   overflow: hidden;
 }
@@ -533,7 +533,7 @@
   font-weight: 600; font-size: clamp(5rem, 16vw, 15rem); line-height: 1;
   letter-spacing: 0.06em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(232, 238, 246, 0.045);
+  -webkit-text-stroke: 1px rgba(var(--mist-rgb), 0.045);
   pointer-events: none; user-select: none;
   white-space: nowrap;
 }

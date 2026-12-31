@@ -26,6 +26,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (typeof document === 'undefined') return;
     if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
     else document.documentElement.removeAttribute('data-theme');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#f5f8f6' : '#08151b');
     try {
       localStorage.setItem(STORAGE_KEY, t);
     } catch {

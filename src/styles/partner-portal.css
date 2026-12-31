@@ -1,27 +1,20 @@
-/* A focused account dashboard, scoped away from the simulator and public pages. */
+/* Account dashboard styling; the palette is shared with every other route. */
 .page--portal {
-  --portal-bg: #08151b;
-  --portal-card: #10242c;
-  --portal-text: #f2f8f6;
-  --portal-muted: #adc4c5;
-  --portal-border: #304b53;
-  --portal-accent: #75e4bd;
-  --portal-on-accent: #08241e;
-  --portal-hover: #19343c;
-  --portal-caution: #f3c980;
+  --portal-bg: var(--brand-bg);
+  --portal-card: var(--brand-surface);
+  --portal-text: var(--brand-text);
+  --portal-muted: var(--brand-muted);
+  --portal-border: var(--brand-border);
+  --portal-accent: var(--brand-accent);
+  --portal-on-accent: var(--brand-on-accent);
+  --portal-hover: var(--brand-raised);
+  --portal-caution: var(--brand-warning);
   color: var(--portal-text);
   background: color-mix(in srgb, var(--portal-bg) 92%, transparent);
 }
 :root[data-theme='light'] .page--portal {
-  --portal-bg: #f5f8f6;
-  --portal-card: #fff;
-  --portal-text: #10262b;
-  --portal-muted: #3e5b5b;
-  --portal-border: #b5c9c4;
-  --portal-accent: #006b58;
-  --portal-on-accent: #fff;
-  --portal-hover: #e8f0ed;
-  --portal-caution: #885900;
+  --portal-card: var(--brand-raised);
+  --portal-hover: var(--brand-surface);
 }
 .partner-dashboard-shell { min-height: 70vh; padding-block: clamp(102px, 10vw, 142px) clamp(48px, 6vw, 86px); }
 .partner-dashboard-container { width: min(1180px, calc(100% - clamp(36px, 9vw, 120px))); margin-inline: auto; }
