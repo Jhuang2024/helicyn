@@ -12,6 +12,7 @@ const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Helicyn',
+  alternateName: '和理迅',
   url: 'https://helicyn.com/',
   logo: 'https://helicyn.com/favicon-180.png',
   description: 'Helicyn is a software company that helps data center operators decide where to run AI workloads based on electricity costs, available computing capacity and cooling limits.',

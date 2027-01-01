@@ -7,14 +7,14 @@
   <meta name="generator" content="pandoc">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
   <meta name="theme-color" content="#0a0a0c">
-  <title>机器学习作为 AI 基础设施的协同层 · Helicyn</title>
-  <meta name="description" content="Helicyn's technical report: a hierarchical coordination framework for AI data center energy, evaluated across seven scheduling policies and six scenarios.">
+  <title>机器学习作为 AI 基础设施的协同层 · 和理迅</title>
+  <meta name="description" content="和理迅（Helicyn）技术报告：基于六种场景和七种调度策略评估的 AI 数据中心能源分层协同框架。">
   <link rel="canonical" href="https://helicyn.com/report">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Helicyn">
+  <meta property="og:site_name" content="和理迅">
   <meta property="og:url" content="https://helicyn.com/report">
-  <meta property="og:title" content="Helicyn Thesis | ML for Data Center Energy Coordination">
-  <meta property="og:description" content="Helicyn's technical report: a hierarchical coordination framework for AI data center energy, evaluated across seven scheduling policies and six scenarios.">
+  <meta property="og:title" content="和理迅 | AI 数据中心能源协同技术报告">
+  <meta property="og:description" content="和理迅（Helicyn）技术报告：基于六种场景和七种调度策略评估的 AI 数据中心能源分层协同框架。">
   <meta property="og:image" content="https://helicyn.com/og-image.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -24,12 +24,12 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Machine Learning as a Coordination Layer for AI Infrastructure",
-  "description": "Helicyn's technical report: a hierarchical coordination framework for AI data center energy, evaluated across seven scheduling policies and six scenarios.",
+  "description": "和理迅（Helicyn）技术报告：基于六种场景和七种调度策略评估的 AI 数据中心能源分层协同框架。",
   "url": "https://helicyn.com/report",
   "datePublished": "2026-07-03",
   "dateModified": "2026-07-04",
-  "author": { "@type": "Organization", "name": "Helicyn", "url": "https://helicyn.com/" },
-  "publisher": { "@type": "Organization", "name": "Helicyn", "url": "https://helicyn.com/", "logo": "https://helicyn.com/favicon-180.png" },
+  "author": { "@type": "Organization", "name": "Helicyn", "alternateName": "和理迅", "url": "https://helicyn.com/" },
+  "publisher": { "@type": "Organization", "name": "Helicyn", "alternateName": "和理迅", "url": "https://helicyn.com/", "logo": "https://helicyn.com/favicon-180.png" },
   "image": "https://helicyn.com/og-image.png",
   "mainEntityOfPage": "https://helicyn.com/report"
 }
@@ -120,12 +120,12 @@
 <div class="progress"></div>
 
 <header class="nav" data-screen-label="nav">
-  <a class="brand" href="/" aria-label="Helicyn home" data-magnetic="0.18">
+  <a class="brand" href="/" aria-label="和理迅首页" data-magnetic="0.18">
     <svg class="brand__mark" viewbox="0 0 18 18" fill="none" aria-hidden="true">
       <circle class="ring" cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1" opacity="0.85"></circle>
       <circle class="dot" cx="9" cy="9" r="2" fill="currentColor"></circle>
     </svg>
-    <span class="brand__name">Helicyn</span>
+    <span class="brand__name">和理迅</span>
   </a>
   <button class="navtoggle" type="button" aria-expanded="false" aria-controls="navmenu" data-nav-toggle aria-label="Toggle menu">
     <span class="navtoggle__bar"></span><span class="navtoggle__bar"></span><span class="navtoggle__bar"></span>
@@ -163,7 +163,7 @@
   <div class="wrap">
     <span class="eyebrow" data-reveal style="--i:0" data-decrypt>· 已发布的技术报告</span>
     <h1 data-reveal="mask" style="--i:1">机器学习作为 AI 基础设施的协同层</h1>
-    <p data-reveal style="--i:2">Helicyn 完整技术报告：协同框架、仿真器方法、六种场景下的七种调度策略，以及研究结果、图表和讨论。所有研究结论均基于<strong>仿真、研究原型与假设</strong>。</p>
+    <p data-reveal style="--i:2">和理迅（Helicyn）完整技术报告：协同框架、仿真器方法、六种场景下的七种调度策略，以及研究结果、图表和讨论。所有研究结论均基于<strong>仿真、研究原型与假设</strong>。</p>
     <div class="pagehead__meta" data-reveal style="--i:2">
       <span class="chip"><span class="d" aria-hidden="true"></span>· 2026 年 7 月</span>
       <span class="chip">仿真评估</span>
@@ -472,8 +472,8 @@
 <section class="report-sec" data-reveal>
 <h2 id="methodology">6. 研究方法</h2>
 <h3 data-reveal id="research-design">6.1 研究设计</h3>
-<p>这项研究分两个阶段进行。目的是测试协调的机器学习控制是否能够剪切一个数据中心的模拟能耗，碳排放，冷却需求和电费而不使工作负载的可靠性降低。第一阶段建造了原型Helicyn控制模型，培训内容包括公共数据中心，云,GPU,以及网格数据集。第二阶段构建了单独的仿真器，可以重播工作负载痕迹，运行Baseline调度策略，并将Helicyn模型评价为外部策略。这两半是故意分开的：模型从公共工作负载和网格数据中学习，仿真器作为反事实比较的可控绳带。</p>
-<p>研究试图回答的问题是，一个策略重工作负载需求,CPU/GPU 利用率，截止日期灵活性，电价，电网碳强度，环境温度，热风险，和服务器功耗状态一起能否战胜常规的Baseline调度器。比较被设定为前后实验。“fore”是一个传统的调度器，它把工作负载置于简单的基于容量的逻辑之上。“以下”是Helicyn策略，它利用学到的预测和多目标决定功能，建议在哪里工作，推迟工作，合并工作，如何设置动态电压和频率缩放(DVFS)，何时睡觉或唤醒服务器。</p>
+<p>这项研究分两个阶段进行。目的是测试协调的机器学习控制是否能够剪切一个数据中心的模拟能耗，碳排放，冷却需求和电费而不使工作负载的可靠性降低。第一阶段建造了原型和理迅控制模型，培训内容包括公共数据中心，云,GPU,以及网格数据集。第二阶段构建了单独的仿真器，可以重播工作负载痕迹，运行Baseline调度策略，并将和理迅模型评价为外部策略。这两半是故意分开的：模型从公共工作负载和网格数据中学习，仿真器作为反事实比较的可控绳带。</p>
+<p>研究试图回答的问题是，一个策略重工作负载需求,CPU/GPU 利用率，截止日期灵活性，电价，电网碳强度，环境温度，热风险，和服务器功耗状态一起能否战胜常规的Baseline调度器。比较被设定为前后实验。“fore”是一个传统的调度器，它把工作负载置于简单的基于容量的逻辑之上。“以下”是和理迅策略，它利用学到的预测和多目标决定功能，建议在哪里工作，推迟工作，合并工作，如何设置动态电压和频率缩放(DVFS)，何时睡觉或唤醒服务器。</p>
 <p>所有这些都不假定可以使用专有的超大规模遥测。相反，该方法结合了公共工作负载的痕迹与外部网格和气象数据，然后使用一个明确的仿真器来模型化调度在设施层面所做的决定。这让工作可复现的停止了它声称它不能支持的现实世界储蓄。这些痕迹是证明工作负载行为方式的证据；仿真器是一种透明的环境，用于在所述假设下估计能量、碳、成本和热结果。</p>
 <h3 data-reveal id="dataset-selection-and-data-sources">6.2 数据集选择与数据来源</h3>
 <p>研究借鉴了每个都涵盖控制问题不同部分的公共数据集。没有任何单一的公共数据集持有完整的工作负载，服务器,GPU,冷却，功率，碳，价格，以及热遥测在Fleet级别上，所以方法将若干个连接在一起，每个发送一个特定的信号。</p>
@@ -490,8 +490,8 @@
 <p>数据集在计划，尺度，时间分辨率，以及工作负载类型上都有所不同，因此在训练或仿真前，所有数据都会转换成一个内部计划。规范化的工作负载schema携带源数据集，源版本，时间戳，工作标识符，任务标识符(如有)，到达时间，起始时间，结束时间，工作负载类型,CPU请求,CPU使用，内存请求,GPU请求,GPU使用,GPU-memory需求，优先级，调度类，预置性，瞬间敏感度，机器标识，以及区域(如有).</p>
 <p>工作负载类型崩溃成一个更小的集：批量，在线服务，虚拟机，无服务器功能,LLM推理，多式联运推理,GPU训练,GPU推理，未知。需要绘制地图是因为痕迹名称不同:Alibaba 分离了共同定位的在线服务，批量工作,GPU工作负载，以及推理服务，而Azure则有VM,没有服务器,LLM-推理，以及多模式推理记录(Alibaba Group, n.d.; Microsoft Azure, n.d.).schema保留了原始的源元数据，所以以后的分析除了在预处理过程中推断出来的字段外，仍然可以分辨直接观测到的字段。</p>
 <p>电网和碳排放记录归一化为时间戳、区域、碳强度、可再生能源占比（如有）、无碳能源占比（如有）、电价和电网负载。气象记录归一化为时间戳、区域、环境温度、湿度（如有）和湿球温度（如有）。所有数据均按仿真器的 Time Step 重新采样：变化缓慢的信号向前填充，工作负载及利用率信号进行聚合。默认 Time Step 为 15 分钟，因为电网、气象和市场数据通常为每小时或每 15 分钟的分辨率。对于 Google ClusterData 2019 等提供每 5 分钟 CPU 利用率直方图的 Trace，也可以使用 5 分钟 Time Step（Wilkes, n.d.）。</p>
-<h3 data-reveal id="helicyn-ml-prototype">6.4 Helicyn ML 原型</h3>
-<p>Helicyn原型是机器学习和决定控制组件的混合体，而不是独立的语言模型。调度，能源核算，热风险估计，以及SLA保护都是数字控制问题，所以第一个原型机使用可检查预测，预测，以及排名模型。语言模式可能晚些会来用简单的英语来解释建议,</p>
+<h3 data-reveal id="helicyn-ml-prototype">6.4 和理迅 ML 原型</h3>
+<p>和理迅原型是机器学习和决定控制组件的混合体，而不是独立的语言模型。调度，能源核算，热风险估计，以及SLA保护都是数字控制问题，所以第一个原型机使用可检查预测，预测，以及排名模型。语言模式可能晚些会来用简单的英语来解释建议,</p>
 <p>该原型包含五类模型。</p>
 <p><strong>工作负载预测模型</strong>按工作负载类型预测近期需求。模型输入为近期资源需求、一天中的时间、一周中的星期、工作负载类别、区域或站点（如有）以及近期任务到达数；输出为未来 15 分钟和 1 小时内的 CPU、GPU、内存需求及任务到达数。</p>
 <p>A <strong>运行时间预测器</strong> 从工作负载类型、CPU/GPU/梦幻请求、历史利用率、优先级、调度类和时间特征估计工作时间或剩余运行时间。它为最后期限风险估算提供了依据，并有助于在不错过最后期限的情况下决定是否可以推迟一项灵活的工作。</p>
@@ -514,7 +514,7 @@ w<sub>cons</sub>B]
 <p>关于这个客观问题的两点，即如何阅读该文件的其余部分。该架构为机学准备：预测器，运行时间预测器，资源预测器，动力预测器，以及SLA-风险模型提供上述条件，策略分级器的设计是为了从经验中学习。然而，在7节中实际评价的控制器是此函数的固定权重启发式形式，其静态系数而不是从数据中吸取的权重。一个已训练的模型没有选择被评价的动作；多目标的评分函数确实有，使用预测器作为输入。以从仿真器推出、下线Reinforcement Learning或运维人员反馈中汲取的策略来取代固定权重，并将ML准备架构与评价启发式之间的区别保留在比较分析中。</p>
 <p>训练的策略返回一个结构化的建议：选定动作，目标站点，目标架，目标服务器,DVFS状态(如相关)，分数分解，预测能量/碳/成本/SLA效果，信心，以及解释。格式的设置使得仿真器可以将策略称为外部模块。</p>
 <h3 data-reveal id="independent-simulator">6.5 独立仿真器</h3>
-<p>仿真器与ML原型分开建造。它的工作是成为在受控假设下评价调度策略的决定性测试工具，即使Helicyn原型没有可用，它也必须运行。它使用Baseline策略建造的船体和用于Helicyn型号的外部策略适配器。</p>
+<p>仿真器与ML原型分开建造。它的工作是成为在受控假设下评价调度策略的决定性测试工具，即使和理迅原型没有可用，它也必须运行。它使用Baseline策略建造的船体和用于和理迅型号的外部策略适配器。</p>
 <p>它代表Fleet作为站点，机架，服务器，以及工作负载。每个站点都有一个区域，基数PUE,电价信号，碳密集信号，天气信号，以及冷却参数。每个架子都有热态。每个服务器都有CPU,GPU,以及内存容量，闲置功率，动态CPU功率,GPU功率，睡眠功率，风扇顶部，利用率，以及DVFS状态。每个工作负载都有到达时间，资源需求，工作负载类型，总和剩余工作，优先权，最后期限，最大延迟，以及预留性，偏头痛性和灵活性的旗帜。</p>
 <p>仿真器按离散 Time Step 运行。每一步中，新任务到达、排队任务接受部署评估、运行中的任务消耗资源、服务器功率被计算、机机架温度更新、设施功率被估算、能耗/碳排放/成本指标累积，并记录已完成或失败的任务。默认步长为 15 分钟；对于特定 Trace 的运行，也支持 5 分钟步长。</p>
 <h3 data-reveal id="power-cooling-carbon-and-thermal-models">6.6 功率、冷却、碳排放与热模型</h3>
@@ -789,13 +789,13 @@ k<sub>heat</sub> · P<sub>rack</sub> − Δt<sub>m</sub> · k<sub>cool</sub>
   </table>
 <h3 data-reveal id="baseline-and-comparison-policies">6.7 Baseline 与对比策略</h3>
 <p>仿真器号有数座策略建成。主要“以前”是First-Fit排程器：一旦能力存在，它就把工作安排在固定的顺序上，搜索站点和服务器，忽略碳强度和电价，不避热热点，不动态应用DVFS,不提前迁移工作。这是一流的第一排排程器。</p>
-<p>单目标策略(整合，热感知，碳感知，价格感知，以及DVFS-aware]不是完成的Helicyn型号。它们是用于消化和特征隔离的。整合显示在较少活动服务器上的包装工作是做什么的；热感知策略显示在避免热架的情况下做什么的；碳感知策略显示在弹性工作被推入更清洁的网格期时会发生什么；DVFS-aware 策略显示在最后期限过短时电态控制会做什么的。</p>
-<p>“After”指外部 Helicyn 策略。仿真期间，仿真器导出当前 Fleet 状态，策略返回包含候选行动及各项评分的建议。仿真器在执行前验证所有建议，拒绝任何超出容量、违反硬性部署约束、延误不可灵活调整且对延迟敏感的任务、指向不存在的服务器或将服务器置于不可行状态的操作。该验证层防止模型绕过物理和运营限制。在第 7 节的实验中，该协同策略以集成协同策略实现，将第 6.4 节的多目标评分函数共同应用于仿真器内的整合、热、碳、电价及功耗状态决策。因此，评估共比较七种策略：First-Fit Baseline、五种单目标策略及集成协同策略。</p>
+<p>单目标策略(整合，热感知，碳感知，价格感知，以及DVFS-aware]不是完成的和理迅型号。它们是用于消化和特征隔离的。整合显示在较少活动服务器上的包装工作是做什么的；热感知策略显示在避免热架的情况下做什么的；碳感知策略显示在弹性工作被推入更清洁的网格期时会发生什么；DVFS-aware 策略显示在最后期限过短时电态控制会做什么的。</p>
+<p>“After”指外部 和理迅 策略。仿真期间，仿真器导出当前 Fleet 状态，策略返回包含候选行动及各项评分的建议。仿真器在执行前验证所有建议，拒绝任何超出容量、违反硬性部署约束、延误不可灵活调整且对延迟敏感的任务、指向不存在的服务器或将服务器置于不可行状态的操作。该验证层防止模型绕过物理和运营限制。在第 7 节的实验中，该协同策略以集成协同策略实现，将第 6.4 节的多目标评分函数共同应用于仿真器内的整合、热、碳、电价及功耗状态决策。因此，评估共比较七种策略：First-Fit Baseline、五种单目标策略及集成协同策略。</p>
 <h3 data-reveal id="experimental-protocol">6.8 实验方案</h3>
 <p>实验有三种。</p>
-<p><strong>复次修习前行。</strong> 生成可配置合成工作负载：混合延迟敏感工作，推理工作,GPU培训，批量工作，以及维护工作。相同的工作负载,Fleet,碳信号，价格信号，以及天气信号在Baseline下重播一次，在Helicyn下重播一次。二者之差即为结果。</p>
+<p><strong>复次修习前行。</strong> 生成可配置合成工作负载：混合延迟敏感工作，推理工作,GPU培训，批量工作，以及维护工作。相同的工作负载,Fleet,碳信号，价格信号，以及天气信号在Baseline下重播一次，在和理迅下重播一次。二者之差即为结果。</p>
 <p><strong>追踪重播。</strong> 从Alibaba,Azure,Google或泽诺多衍生数据集的正常化记录通过仿真器重播。当缺少仿真器所需的一个字段时，该值被一个有文件记录的规则所推算。例如，如果没有明确的最后期限，则从工作负载类型和期限的四分法中指定合成期限。Trace replay将策略置于现实到来和需求模式之前，而仿真器则将能源、冷却和碳核算置于控制之下。</p>
-<p><strong>纵横。</strong> 仿真器运行的梯级为策略，每次增加一个控制特征:Baseline;Baseline+整合；Baseline+整合和热感知；Baseline+DVFS;Baseline+碳感知；Baseline+价格意识；以及全Helicyn.这表明每个特性能移动多少能量，碳，成本，热量，以及SLA结果。当一个特性帮助一个度量，伤害另一个度量时，权衡会被记录而不是埋葬。</p>
+<p><strong>纵横。</strong> 仿真器运行的梯级为策略，每次增加一个控制特征:Baseline;Baseline+整合；Baseline+整合和热感知；Baseline+DVFS;Baseline+碳感知；Baseline+价格意识；以及全和理迅.这表明每个特性能移动多少能量，碳，成本，热量，以及SLA结果。当一个特性帮助一个度量，伤害另一个度量时，权衡会被记录而不是埋葬。</p>
 <p>本评估采用全因子实验设计。七种策略分别在六种运行场景下执行：正常负载、高负载、碳排放转移机会（可灵活安排的任务移至更清洁的电网时段）、电价激增、热应力场景，以及结合热应力和负载压力的混合应力场景。每个场景与策略组合在五个随机种子（42 至 46）下重复，总计 210 次实验。结果取各随机种子的平均值，并保留标准差以展示不同运行间的波动；汇总结果见第 7 节。</p>
 <p>每一个实验都使用固定的随机种子运行，无论涉及的是合成数据还是结构决定。仿真器日志解析了配置文件，模型版本，种子，和输出度量衡，因此任何运行都可以复制。</p>
 <h3 data-reveal id="evaluation-metrics">6.9 评估指标</h3>
@@ -805,23 +805,23 @@ k<sub>heat</sub> · P<sub>rack</sub> − Δt<sub>m</sub> · k<sub>cool</sub>
 <p><strong>利用情况:</strong> 平均和p95CPU利用率，平均和p95GPU利用率，闲置活动服务器，资源分散，并完成工作负载卷。</p>
 <p><strong>可靠性 :</strong> 已完成的工作，拒绝的工作，平均排队时间,SLA违反，Deadline Miss，以及延迟敏感延迟违反。</p>
 <p><strong>热:</strong> 最高温度和p95机机架温度，热点计数，违反热量，严重违反热量，以及冷却/PUE处罚。</p>
-<p>主要结果表报告Baseline和Helicyn每个公尺并列值，绝对值和百分比变化。这里没有假设所有衡量标准会同时正确移动。策略减少排放但引起SLA违规的，算作权衡，而非胜负。</p>
+<p>主要结果表报告Baseline和和理迅每个公尺并列值，绝对值和百分比变化。这里没有假设所有衡量标准会同时正确移动。策略减少排放但引起SLA违规的，算作权衡，而非胜负。</p>
 <p>每个场景与策略组合均在五个随机种子（42 至 46）下运行，结果报告为各随机种子的平均值并保留标准差。所有柱状图均以误差条展示该波动幅度。对于能耗衍生指标，随机随机种子间的变化较小：在给定场景中，设施能耗、碳排放和成本的跨种子变异系数的中位数接近 2%，且低于 6%；因此，整合策略约 8% 的跨策略差距以及 DVFS-aware 策略约 14% 的差距均大于运行间的噪声。热约束违规表现类似，变异系数中位数接近 4%。Deadline Miss 则是例外，其跨种子变异系数很大，通常超过 100%，因为超时属于罕见的离散事件，单个种子即可显著影响结果。因此第 7 节中有关 Deadline Miss 的排名仅具提示性，并非定论。本研究未报告正式的显著性检验，因为五个种子不足以可靠支持此类检验，且研究关注权衡的方向和形态，而非精确的效应量。基于同一原因，评分权重、SLA 和 Deadline 标注规则及热模型系数的系统性敏感性分析被列为必要的后续工作，而非已完成的结果；尤其是可靠性结果应视为以第 6.4 节的弱标签假设为条件。</p>
 <h3 data-reveal id="reproducibility-and-implementation">6.10 可复现性与实现</h3>
-<p>实施分为两个单元。第一种是helicyn-ml,它持有数据集加载器，规范化的计程器，特征工程，模型训练和评价，以及策略接口。第二架直升机(Helicyn-sim)持有仿真器，内置Baseline策略，动力/冷却/热模型，碳与成本核算，实验跑车，以及外部策略适配器。</p>
-<p>ML模块暴露了一个结构化的策略接口：将它交给一个舰队状态的JSON对象，并返回一个推荐的JSON对象，包含选定的动作，分数分解，解释，预测效果，信心，以及模型版本。仿真器称该接口为本地Python导入或超过HTTP端点。保持它们脱钩意味着仿真器不依赖于Helicyn型号，其他策略在以后也可以在同样条件下进行测试。</p>
+<p>实施分为两个单元。第一种是helicyn-ml,它持有数据集加载器，规范化的计程器，特征工程，模型训练和评价，以及策略接口。第二个模块（helicyn-sim）持有仿真器，内置Baseline策略，动力/冷却/热模型，碳与成本核算，实验跑车，以及外部策略适配器。</p>
+<p>ML模块暴露了一个结构化的策略接口：将它交给一个舰队状态的JSON对象，并返回一个推荐的JSON对象，包含选定的动作，分数分解，解释，预测效果，信心，以及模型版本。仿真器称该接口为本地Python导入或超过HTTP端点。保持它们脱钩意味着仿真器不依赖于和理迅型号，其他策略在以后也可以在同样条件下进行测试。</p>
 <p>每个运行都会写一个摘要，每时每刻的衡量标准，工作级别结果，策略决定，解析的配置，以及图表。前后的跑者还写了比较表，退赛表，和减分报告。这些文物让报纸报告确切的数字，而不是Dashboard截图或质量印象。</p>
 <h3 data-reveal id="validity-and-limitations">6.11 有效性与局限性</h3>
 <p>主要限制在于公共数据集没有显示整个设施。工作负载踪迹携带着工作到达，资源请求，以及利用，但通常不会在机舱温度，冷却-单位行为，冷水机组动力，动力分配损失，或者运维人员控制决定。因此，这里的能量，冷却，热结果都是从明显的减序模型模拟出来的，而不是从真实的设施中测量出来的。</p>
 <p>其次，有些标签标注控制问题需要(SLA容性，期限灵活性，偏头痛性)并不总是在痕迹中。他们从工作负载型的热力学中推断出,研究报告记录了这些假设，并检查这些假设的结果对它们有多敏感。</p>
-<p>第三，第一位Helicyn策略是由一位启发式教师培训的，因此它首先学习一个可检查的决定功能，而不是从部署数据中发现一个最佳策略。但以后的工作应该依靠仿真器推出、下线Reinforcement Learning或真实的运维人员反馈来进一步推动策略。</p>
-<p>而热和冷却模型则刻意简单。但不会取代CFD模型或真实的遥测。将结果读作模拟比较证据：在所陈述的工作负载，网格，天气，和模型假设下,Helicyn比Baseline要好或差。他们不应该被报告为真实世界的节约,</p>
+<p>第三，第一位和理迅策略是由一位启发式教师培训的，因此它首先学习一个可检查的决定功能，而不是从部署数据中发现一个最佳策略。但以后的工作应该依靠仿真器推出、下线Reinforcement Learning或真实的运维人员反馈来进一步推动策略。</p>
+<p>而热和冷却模型则刻意简单。但不会取代CFD模型或真实的遥测。将结果读作模拟比较证据：在所陈述的工作负载，网格，天气，和模型假设下,和理迅比Baseline要好或差。他们不应该被报告为真实世界的节约,</p>
 <h3 data-reveal id="summary-of-methodological-contribution">6.12 方法贡献总结</h3>
-<p>这个框架所贡献的是一种可复现的方法来评价协调的数据中心控制，当你只有公共数据的时候。它没有声称可以使用专利Fleet遥测，而是将问题分为三个部分，你可以检查：从公共痕迹中学习，明确仿真，以及策略比较。Helicyn原型从公共数据中学习工作负载和控制相关的模式；仿真器估计了能量，碳，成本，热，和SLA的后果；以及常规的前后协议坑调度对集成协同。这足以检验Helicyn的核心论文，而每个假设、方程式、限制和权衡都置之不理。</p>
+<p>这个框架所贡献的是一种可复现的方法来评价协调的数据中心控制，当你只有公共数据的时候。它没有声称可以使用专利Fleet遥测，而是将问题分为三个部分，你可以检查：从公共痕迹中学习，明确仿真，以及策略比较。和理迅原型从公共数据中学习工作负载和控制相关的模式；仿真器估计了能量，碳，成本，热，和SLA的后果；以及常规的前后协议坑调度对集成协同。这足以检验和理迅的核心论文，而每个假设、方程式、限制和权衡都置之不理。</p>
 <h2 data-reveal id="comparative-analysis">7. 对比分析</h2>
 <h3 data-reveal id="evaluation-setup">7.1 评估设置</h3>
 <p>比较结果来自第6.8节描述的因子扫描。7个调度策略运行于6个运行的场景和5个随机种子，它们产生210完成的模拟。通过全面扫描所提交工作的策略，大致完成了96%，因此下文所报告的差异是所有都保持Fleet基本功能的排程器之间的区别，而不是工作策略和失败的排程器之间的区别。本节中的每个值都是在给定的策略或场景的5个种子之上的平均值，运行日志中保留的标准偏差用于检查所报差距是否大于普通的运行到运行的噪声。</p>
-<p>两项公约对阅读数字很重要。首先,First-Fit排程器是参考点，因此相对结果表示为与之相对的变化。第二，综合协同策略是Helicyn多目标区积分功能的具体实现，该功能由6.4区共同应用，跨越整合，热，碳，价格，以及电态决定。它是本文所主张的扫荡中最接近协调基础设施层的策略，在此将其理解为对这一论点的实际检验，而不是一个完成的控制器。</p>
+<p>两项公约对阅读数字很重要。首先,First-Fit排程器是参考点，因此相对结果表示为与之相对的变化。第二，综合协同策略是和理迅多目标区积分功能的具体实现，该功能由6.4区共同应用，跨越整合，热，碳，价格，以及电态决定。它是本文所主张的扫荡中最接近协调基础设施层的策略，在此将其理解为对这一论点的实际检验，而不是一个完成的控制器。</p>
 <p>表3给出了总体情况。它列出了所有策略的平均场景和包含大部分分析的度量衡的种子：设施能耗，碳，成本，平均值PUE,Deadline Miss，热约束违规，以及活跃的服务器时数。5个种子的数值报告为平均±标准差值。对于能量衍生的度量，种子的传播很小，最多只有百分之几，所以下文讨论的交叉策略差异大于运行中的噪声。Deadline Miss是明显的例外：它们的标准偏差与它们的平均值相当，因为缺失是罕见的事件，一个单一的种子可以剧烈波动，所以策略之间的截止日期差应被解读为暗示性差而不是解决。</p>
 <p><strong>表 3.</strong> 按策略汇总的平均结果，基于六种场景和五个随机种子，以平均值 ± 随机种子级标准差表示。</p>
 <table data-reveal>

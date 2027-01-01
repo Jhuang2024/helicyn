@@ -11,6 +11,7 @@ describe('site locale', () => {
     const { locale, translate, localizeHtml } = await import('./locale');
     expect(locale).toBe('en');
     expect(translate('Sign in')).toBe('Sign in');
+    expect(translate('Helicyn')).toBe('Helicyn');
     expect(localizeHtml('<p>Sign in</p>')).toBe('<p>Sign in</p>');
   });
   it('switches language in the same history entry without changing route, query, or anchor', async () => {
@@ -43,6 +44,8 @@ describe('site locale', () => {
     expect(translate('Sign in')).toBe('登录');
     expect(translate('Build 1.5.2')).toBe('构建版本 1.5.2');
     expect(translate('Axiom 1.5')).toBe('Axiom 1.5');
+    expect(translate('Helicyn')).toBe('和理迅');
+    expect(translate('Helicyn home')).toBe('和理迅首页');
     expect(translate(94.5)).toBe(94.5);
     const original = { label: 'Sign in' };
     expect(translate(original)).toBe(original);
