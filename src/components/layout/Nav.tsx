@@ -128,7 +128,10 @@ export function Nav() {
           type="button"
           className="navcmdk"
           aria-label="Search (Ctrl+K)"
-          onClick={() => setCmdkOpen(true)}
+          onClick={() => {
+            if (open) { setOpen(false); toggleRef.current?.focus(); }
+            setCmdkOpen(true);
+          }}
         >
           <svg className="navcmdk__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />

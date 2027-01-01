@@ -2984,5 +2984,13 @@
   "Axiom 1.5 predicts energy, runtime and peak power for each CPU task on two server types. Each task uses 8 cores and 32 GB of RAM. Change the work size from 20 to 140 units before the first decision. Reset to edit sizes again.": "Axiom 1.5 预测每个 CPU 任务在两类服务器上的用电量、运行时间和峰值功率。每个任务使用 8 个核心和 32 GB 内存。首次决策前，可将任务规模设为 20 至 140 个单位。重置后可再次调整。",
   "PRO compares five simulated data centers. It converts energy per task and tasks per hour into average IT power, then includes cooling overhead, local electricity prices and grid emissions. Pinned workloads use fixed power estimates.": "PRO 对比五座模拟数据中心，根据单任务用电量和每小时任务数计算平均 IT 功率，再计入制冷开销、当地电价和电网碳排放强度。固定站点的任务使用预设功率。",
   "PRO reserves capacity for concurrent tasks using upper runtime and peak estimates. It excludes destinations with a cooling restriction, too few server slots, a missed deadline or less than 10% power headroom under peak demand.": "PRO 按运行时间和峰值功率的预测上限，为并发任务预留容量。散热受限、服务器资源不足、预计无法按时完成或峰值负载下电力余量低于 10% 的站点将被排除。",
-  "The chart compares the current and original placements over two minutes with the same simulated background demand. Moves are immediate and exclude transfer costs. Decisions stay in this tab and never change physical equipment.": "图表对比最近两分钟内相同模拟背景负载下的当前方案与初始方案。迁移即时生效，未计入传输费用。决策仅保存在当前标签页，不会影响实际设备。"
+  "The chart compares the current and original placements over two minutes with the same simulated background demand. Moves are immediate and exclude transfer costs. Decisions stay in this tab and never change physical equipment.": "图表对比最近两分钟内相同模拟背景负载下的当前方案与初始方案。迁移即时生效，未计入传输费用。决策仅保存在当前标签页，不会影响实际设备。",
+  "January 2, 2027": "2027 年 1 月 2 日",
+  "Mobile experience improvements · v1.5.5": "移动端体验优化 · v1.5.5",
+  "Redesigned phone navigation with larger controls, a scrollable menu and easier access to search, theme and language settings.": "重新设计手机端导航，扩大触控区域，提供可滚动菜单，并让搜索、主题和语言设置更易访问。",
+  "Refined the homepage, pilot program, workspace, team profiles, careers, forms and footer for smaller screens.": "针对小屏幕优化首页、试点计划、工作区、团队介绍、招聘、表单及页脚布局。",
+  "Reworked Control Plane layout on phones, including regional load, workload cards, forecasts, site comparisons and placement actions.": "优化手机端 Control Plane 布局，包括各区域负载、工作负载卡片、预测结果、站点对比及部署决策操作。",
+  "Improved research reading, chart and table layouts, report downloads and release-note readability. Simplified decorative motion on touch screens.": "改善研究内容的阅读体验、图表布局、报告下载及更新日志的可读性，并简化触摸屏上的装饰性动画。",
+  "Mobile layout adjustments leave the desktop layout and Axiom 1.5 PRO model logic unchanged.": "移动端布局调整不改变桌面端布局及 Axiom 1.5 PRO 模型逻辑。",
+  "Build v1.5.5 · 2027.01": "版本 v1.5.5 · 2027.01"
 }

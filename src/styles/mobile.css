@@ -1,0 +1,271 @@
+/* Phone layout only. Desktop and tablet styles retain their existing cascade. */
+@media (max-width: 767px) {
+  :root {
+    --nav-h: calc(64px + env(safe-area-inset-top, 0px));
+    --gutter: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --section-y: clamp(40px, 9vw, 56px);
+  }
+
+  /* Keep the header stable, even with browser chrome or a display notch. The
+     solid background also avoids trapping the fixed search overlay in a blur. */
+  .app-shell > .nav,
+  .app-shell > .nav.scrolled {
+    height: var(--nav-h);
+    padding: calc(8px + env(safe-area-inset-top, 0px)) var(--gutter) 8px;
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .app-shell > .nav > .brand { min-height: 44px; gap: 10px; }
+  .app-shell > .nav > .navtoggle { width: 44px; height: 44px; border-radius: 9px; }
+  .app-shell > .nav .navtoggle__bar { width: 18px; }
+
+  /* One full-width menu with compact utilities and distinct, full-row links. */
+  .app-shell > .nav .nav__right {
+    position: absolute; inset: 100% 0 auto;
+    width: 100%; height: calc(100vh - var(--nav-h)); height: calc(100dvh - var(--nav-h));
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start; align-items: center;
+    gap: 4px 8px;
+    padding: 16px var(--gutter) calc(20px + env(safe-area-inset-bottom, 0px));
+    border: 0; border-top: 1px solid var(--line);
+    background: var(--bg);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    box-shadow: none;
+    overflow-y: auto; overscroll-behavior-y: contain;
+    opacity: 0; transform: translateY(-8px); visibility: hidden;
+    pointer-events: none;
+    transition: opacity .15s ease, transform .15s ease, visibility 0s .15s;
+  }
+  .app-shell > .nav .nav__right.is-open {
+    opacity: 1; transform: none; visibility: visible; pointer-events: auto;
+    transition: opacity .15s ease, transform .15s ease;
+  }
+  body:has(.nav__right.is-open) { overflow: hidden; }
+  .app-shell > .nav .nav__right .navcmdk {
+    width: 100%; min-height: 48px; margin: 0 0 10px;
+    display: flex; justify-content: center; gap: 7px;
+    border-radius: 8px; border: 1px solid var(--line); color: var(--text);
+    background: var(--bg-1); font-size: .9rem;
+  }
+  .app-shell > .nav .navcmdk .navcmdk__lbl { display: inline; }
+  .app-shell > .nav .nav__right .navlink,
+  .app-shell > .nav .nav__right .navprofile {
+    grid-column: 1 / -1; min-width: 0;
+  }
+  .app-shell > .nav .nav__right .navlink {
+    min-height: 48px; display: flex; align-items: center;
+    padding: 12px 4px; font-size: 1rem; line-height: 1.35;
+    white-space: normal; overflow-wrap: anywhere;
+  }
+  .app-shell > .nav .nav__right .navlink:not(.navlink--cta)::after { display: none; }
+  .app-shell > .nav .nav__right .navlink--cta { margin-top: 14px; padding: 12px 16px; }
+  .app-shell > .nav .navprofile__btn { min-height: 48px; width: 100%; border-radius: 8px; padding: 8px 12px; }
+  .app-shell > .nav .navprofile__menu { box-shadow: none; }
+  .app-shell > .nav .navprofile__menu :is(a, button) { min-height: 44px; }
+  .app-shell > .nav .nav__right :is(.navlink, .navcmdk),
+  .app-shell > .nav .nav__right.is-open :is(.navlink, .navcmdk) {
+    opacity: 1; transform: none; transition-delay: 0s;
+  }
+
+  /* Search takes the available screen, not a desktop-sized inset dialog. */
+  .app-shell > .nav .cmdk-overlay {
+    z-index: 110; padding: calc(var(--nav-h) + 10px) var(--gutter) 12px;
+    align-items: flex-start;
+  }
+  .app-shell > .nav .cmdk-panel { width: 100%; max-height: 100%; display: flex; flex-direction: column; min-height: 0; }
+  .app-shell > .nav .cmdk-input { font-size: 16px; min-height: 48px; flex-shrink: 0; }
+  .app-shell > .nav .cmdk-list { min-height: 0; max-height: calc(100dvh - var(--nav-h) - 88px); overscroll-behavior: contain; }
+  .app-shell > .nav .cmdk-item { min-height: 48px; align-items: flex-start; flex-direction: column; gap: 4px; padding: 11px 12px; }
+  .app-shell > .nav .cmdk-item__hint { line-height: 1.4; letter-spacing: .02em; text-transform: none; }
+
+  /* Compact page rhythm; allow intrinsic grid contents to shrink rather than
+     clipping the right edge. Keep normal text size and browser pinch zoom. */
+  .app-main .page .pagehead { padding-top: calc(var(--nav-h) + 28px); padding-bottom: 28px; }
+  .app-main .page .pagehead__cta { gap: 8px; }
+  .app-main .page .pagehead__cta > :is(a, button) { min-height: 48px; max-width: 100%; white-space: normal; }
+  .app-main .page .pagehead__meta { flex-wrap: wrap; gap: 8px; }
+  .app-main .page .chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .app-main .page .marketing-container { width: calc(100% - var(--gutter) * 2); }
+  .app-main .marketing .marketing-section { padding-block: clamp(38px, 8.5vw, 54px); }
+  .app-main .marketing .marketing-workspace { padding-top: calc(var(--nav-h) + 28px); }
+  .app-main .marketing .marketing-hero__inner {
+    grid-template-columns: minmax(0, 1fr); padding-block: calc(var(--nav-h) + 26px) 24px; gap: 24px;
+  }
+  .app-main .marketing .marketing-hero__copy { min-width: 0; }
+  .app-main .marketing-public .marketing-home-hero .marketing-hero__brand {
+    font-size: clamp(2.25rem, 11vw, 4.4rem); margin-bottom: 18px; gap: .14em;
+  }
+  .app-main .marketing-public .marketing-home-hero .marketing-hero__motto {
+    font-size: clamp(1.85rem, 7.5vw, 3.15rem); line-height: 1.1;
+  }
+  .app-main .marketing-public .marketing-hero:not(.marketing-home-hero) h1 { font-size: clamp(2.25rem, 9vw, 3.9rem); max-width: none; }
+  .app-main .marketing-public .marketing-hero .marketing-lead { margin-top: 14px; font-size: 1rem; line-height: 1.6; }
+  .app-main .marketing-public .marketing-kicker { margin-bottom: 12px; }
+  .app-main .marketing-public .marketing-hero__visual { height: auto; min-height: 0; aspect-ratio: 16 / 10; max-height: 340px; }
+  .app-main .marketing-public .marketing-visual-caption { inset: auto 12px 12px; gap: 9px; }
+  .app-main .marketing-public .marketing-visual-tags span { font-size: .8rem; padding-top: 6px; overflow-wrap: anywhere; }
+  .app-main .marketing .marketing-actions { margin-top: 20px; flex-direction: row; align-items: stretch; gap: 9px; }
+  .app-main .marketing .marketing-actions .marketing-button {
+    flex: 1 1 145px; min-width: 0; width: auto; max-width: 100%; min-height: 48px;
+    white-space: normal; text-align: center; padding: 12px; font-size: .93rem;
+  }
+  .app-main .marketing-public .marketing-partner-hero .marketing-actions { flex-direction: column; }
+  .app-main .marketing-public .marketing-partner-hero .marketing-actions .marketing-button { flex: 0 0 auto; }
+  .app-main .marketing .marketing-button { max-width: 100%; min-height: 48px; white-space: normal; text-align: center; }
+  .app-main .marketing-public .marketing-qualifier { margin-top: 16px; }
+  .app-main .marketing-public .marketing-section :is(h2, h3) { text-wrap: balance; }
+  .app-main .marketing-public .marketing-section-heading { gap: 14px; }
+  .app-main .marketing-public .marketing-section-heading > p { max-width: none; }
+  .app-main .marketing-public :is(.marketing-split, .marketing-pilot, .marketing-investors, .marketing-faq) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .app-main .marketing-public .marketing-cards { grid-template-columns: minmax(0, 1fr); margin-top: 22px; gap: 12px; }
+  .app-main .marketing-public .marketing-card img { height: auto; aspect-ratio: 16 / 9; }
+  .app-main .marketing-public .marketing-card > .marketing-card__body { padding: 18px; }
+  .app-main .marketing-public .marketing-process { grid-template-columns: minmax(0, 1fr); margin-top: 22px; gap: 14px; }
+  .app-main .marketing-public .marketing-stage { padding: 18px; }
+  .app-main .marketing-public .marketing-evidence-card { padding: 17px; }
+  .app-main .marketing-public .marketing-evidence-status { gap: 5px 8px; line-height: 1.45; }
+  .app-main .marketing-public .marketing-evidence-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-main .marketing-public .marketing-evidence-results > div > strong { font-size: clamp(1.3rem, 6vw, 1.65rem); overflow-wrap: anywhere; }
+  .app-main .marketing-public .marketing-evidence-bottom .marketing-button { width: 100%; }
+  .app-main .marketing-public #investors { scroll-margin-top: 10px; }
+  .app-main .marketing .marketing-faq__list summary { min-height: 48px; }
+
+  /* Two short link columns; brand and legal/build text use their own row. */
+  .app-shell > .footer { padding-block: 32px calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .app-shell > .footer .footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .app-shell > .footer .footer__brand { grid-column: 1 / -1; gap: 10px; }
+  .app-shell > .footer .fcol { gap: 0; min-width: 0; }
+  .app-shell > .footer .fcol h4 { margin-bottom: 8px; }
+  .app-shell > .footer .fcol a { min-height: 44px; max-width: 100%; padding-block: 6px; font-size: .88rem; overflow-wrap: anywhere; }
+  .app-shell > .footer .footer__base { flex-direction: column; align-items: flex-start; margin-top: 24px; padding-top: 16px; gap: 10px; }
+  .app-shell > .footer .footer__base .mono { letter-spacing: .08em; }
+
+  /* Forms: larger tap areas, no automatic iOS focus zoom, and full-width
+     actions. Do not apply the text-input styling to checkbox/file controls. */
+  .app-main :is(.field, .authfield) { min-width: 0; }
+  .app-main :is(.field, .authfield) :is(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select),
+  .app-main .authform .authfield input,
+  .app-main .field .custom-select__trigger {
+    min-height: 48px; max-width: 100%; font-size: 16px;
+  }
+  .app-main .field textarea { min-height: 112px; }
+  .app-main .field .custom-select__menu { max-height: min(44dvh, 280px); overscroll-behavior: contain; }
+  .app-main .field .custom-select__option { min-height: 48px; }
+  .app-main .field--check { min-height: 44px; align-items: flex-start; }
+  .app-main .authform__tab { min-height: 44px; font-size: .84rem; }
+  .app-main .page--login .authpage { padding-top: calc(var(--nav-h) + 24px); }
+  .app-main .page--login .authpage__intro h1 { font-size: clamp(2rem, 9vw, 3.4rem); max-width: none; }
+  .app-main .page--login .authpage__layout { gap: 18px; }
+  .app-main :is(.page--profile, .page--onboarding, .page--careers) > .section { padding-top: calc(var(--nav-h) + 28px); }
+  .app-main :is(.authgate__actions, .formsubmit, .careers-form-actions) :is(a.navlink--cta, button.navlink--cta, .btn) {
+    min-height: 48px; max-width: 100%; white-space: normal; text-align: center;
+  }
+  .app-main .page--careers .careers-filter button { min-height: 44px; font-size: .9rem; padding: 9px 12px; }
+  .app-main .page--careers .hirecard__summary { padding: 14px; min-height: 48px; }
+  .app-main .page--careers .careers-form-actions { align-items: stretch; }
+  .app-main .page--careers .careers-email { min-height: 44px; align-items: center; }
+  .app-main .page--portal .partner-dashboard-shell { padding-top: calc(var(--nav-h) + 28px); }
+  .app-main .partner-dashboard .partner-dashboard__resource { gap: 12px; min-height: 56px; overflow-wrap: anywhere; }
+  .app-main .partner-dashboard .partner-action { min-height: 48px; white-space: normal; }
+
+  /* Editorial pages: reduce wasted space while preserving all content and
+     real table semantics. Tables and code can scroll independently. */
+  .app-main .report-toolbar { padding-block: calc(var(--nav-h) + 18px) 16px; }
+  .app-main .report-toolbar .marketing-button { min-height: 48px; width: 100%; }
+  .app-main .page--report .report-static .pagehead { padding-top: 12px; }
+  .app-main .report-static .report-doc { overflow: visible; }
+  .app-main .report-static .report-doc .display.math { max-width: 100%; overflow-x: auto; }
+  .app-main .report-static .report-doc :is(p, li, a, blockquote) { overflow-wrap: anywhere; }
+  .app-main .report-static .report-doc :is(table, pre) { width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+  .app-main .report-static .report-doc table { display: block; }
+  .app-main .report-static .report-doc :is(.report-fig, figure) { max-width: 100%; padding: 8px; }
+  .app-main .report-static .report-doc img { max-width: 100%; height: auto; }
+  /* The findings carousel remains functional, but uses a flat slide rather
+     than a 3D cube; the reduced-motion version still shows every finding. */
+  .app-main .findings-deck[data-rotating] .findings-deck__viewport { perspective: none; }
+  .app-main .findings-deck[data-rotating] .findings-deck__rotor { transform: none; transition: none; }
+  .app-main .findings-deck[data-rotating] .findings-deck__face { transform: none; min-height: 0; }
+  .app-main .findings-deck[data-rotating] .findings-deck__face[aria-hidden="true"] { display: none; }
+  .app-main .findings-deck__face { padding: 16px; }
+  .app-main .page--research .comingsoon { padding: 18px; }
+  .app-main .page--patchnotes .patchcard { padding: 16px; min-width: 0; }
+  .app-main .page--patchnotes .patchcard__meta { gap: 6px; }
+  .app-main .page--patchnotes .patchcard__date { flex-basis: 100%; }
+  .app-main .page--patchnotes .patchcard__body li { font-size: 1rem; overflow-wrap: anywhere; }
+  .app-main .page--patchnotes .ptabs button { min-height: 44px; }
+  .app-main .about-page .about-intro { padding-top: calc(var(--nav-h) + 28px); }
+  .app-main .about-page .about-founders { gap: 18px 12px; }
+  .app-main .about-page .about-founder__portrait { max-width: none; }
+  .app-main .about-page .about-founder__body a { min-height: 44px; align-items: center; margin-top: 4px; }
+  .app-main .model-validation .model-validation__figures figure { padding: 12px; }
+  .app-main .model-validation .model-validation__figures figcaption { flex-direction: column; gap: 8px; }
+  .app-main .model-validation .model-validation__figures figcaption a { min-height: 44px; display: inline-flex; align-items: center; }
+  .app-main .model-validation .model-validation__metrics dd { font-size: clamp(1.6rem, 7vw, 2rem); }
+
+  /* Phone-sized Control Plane; same controls, data, and default ordering. */
+  .app-main .cp-root { padding-top: calc(var(--nav-h) + 22px); padding-bottom: 35px; }
+  .cp-root .ops { width: calc(100% - var(--gutter) * 2); }
+  .cp-root .ops :is(button, select) { min-height: 44px; }
+  .cp-root .ops :is(select, input[type="number"]) { font-size: 16px; }
+  .cp-root .ops .ops-back { display: inline-flex; min-height: 44px; align-items: center; }
+  .cp-root .ops-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .cp-root .ops-tools label { min-width: 0; }
+  .cp-root .ops-tools label:first-child { grid-column: 1 / -1; }
+  .cp-root .ops-tools select { min-width: 0; }
+  .cp-root .ops-scope { flex-wrap: wrap; gap: 4px 10px; }
+  .cp-root .ops-scope > span { margin-left: 0; flex-basis: 100%; }
+  .cp-root .ops .ops-stats button { padding: 12px 10px; min-width: 0; }
+  .cp-root .ops-stats strong { font-size: clamp(1.06rem, 4.8vw, 1.5rem); overflow-wrap: anywhere; }
+  .cp-root .ops-panel { padding: 14px; }
+  .cp-root .ops-graph { gap: 8px; margin-inline-end: 4px; }
+  .cp-root .ops-plot { min-width: 0; touch-action: pan-y; }
+  .cp-root .ops button.ops-region {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "name state state" "bar bar value";
+    gap: 6px 10px; padding: 11px 8px; min-height: 62px;
+  }
+  .cp-root .ops-region > span:first-child { grid-area: name; font-weight: 600; overflow-wrap: anywhere; }
+  .cp-root .ops-region > .ops-track { grid-area: bar; }
+  .cp-root .ops-region > strong { grid-area: value; }
+  .cp-root .ops-region > small { grid-area: state; }
+  .cp-root .ops button.ops-row { grid-template-columns: minmax(0, 1fr) minmax(0, auto); gap: 6px 10px; padding: 12px 8px; min-height: 64px; }
+  .cp-root .ops-row > span:first-child { font-weight: 600; overflow-wrap: anywhere; }
+  .cp-root .ops-row > span:nth-child(2) { grid-row: 2; grid-column: 1; text-align: left; overflow-wrap: anywhere; }
+  .cp-root .ops-row > span:nth-child(3) { grid-row: 2; grid-column: 2; }
+  .cp-root .ops-row > span:nth-child(4) { grid-row: 1; grid-column: 2; }
+  .cp-root .ops .ops-columns { display: none; }
+  .cp-root .ops-profile { gap: 8px; }
+  .cp-root .ops-profile form { width: 100%; column-gap: 8px; justify-content: space-between; }
+  .cp-root .ops-profile label { gap: 8px; min-width: 0; }
+  .cp-root .ops-profile input { width: 74px; min-height: 44px; }
+  .cp-root .ops-profile button { min-height: 44px; }
+  .cp-root .ops-impact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .cp-root .ops-impact > div { background: var(--ops-tint); border-radius: 6px; min-width: 0; padding: 8px 6px; }
+  .cp-root .ops-impact b { font-size: .83rem; overflow-wrap: anywhere; }
+  .cp-root .ops-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .cp-root .ops-actions button { text-align: center; min-height: 48px; }
+  .cp-root .ops-compare summary, .cp-root .ops-method summary { min-height: 44px; padding-block: 10px; }
+  .cp-root .ops-compare > div { align-items: flex-start; border-top: 1px solid var(--ops-line); padding-top: 9px; }
+  .cp-root .ops-compare > div > span { min-width: 0; overflow-wrap: anywhere; }
+  .cp-root .ops-log li > div { min-width: 0; overflow-wrap: anywhere; }
+  .cp-root .ops-log li > time { flex-shrink: 0; }
+}
+@media (max-width: 359px) {
+  .app-main .marketing .marketing-actions { flex-direction: column; }
+  .app-main .marketing .marketing-actions .marketing-button { flex: 0 0 auto; width: 100%; }
+  .app-main .marketing-public .marketing-evidence-results { grid-template-columns: 1fr; }
+  .app-main .about-page .about-founders { grid-template-columns: minmax(0, 1fr); }
+  .app-shell > .footer .footer__top { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) and (pointer: coarse) {
+  /* No large-scale scenes or pointer lighting on constrained touch screens.
+     Essential state changes (e.g. the current milestone dot) still animate. */
+  .site-motion, .site-pointer-glow { display: none; }
+  .app-main > .page, .app-main [data-scene-entrance] { animation: none; }
+  .js .app-main [data-reveal], .app-main [data-reveal] { opacity: 1; transform: none; clip-path: none; filter: none; will-change: auto; }
+  .app-shell > .nav { transition: none; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .app-shell > .nav .nav__right, .app-shell > .nav .nav__right.is-open { transition: none; }
+}

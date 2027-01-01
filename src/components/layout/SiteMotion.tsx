@@ -18,6 +18,19 @@ const SCENE_SELECTOR = [
 const ACTION_SELECTOR = 'button, a[href], summary';
 const BURST_SELECTOR = 'button, summary, .btn, .navlink--cta';
 const PHOTO_SELECTOR = '.physband__item, .rolecard__imgwrap';
+const COMPACT_TOUCH = '(max-width: 767px) and (pointer: coarse)';
+function useCompactTouch() {
+  const [compact, setCompact] = useState(() =>
+    typeof window !== 'undefined' && !!window.matchMedia?.(COMPACT_TOUCH).matches);
+  useEffect(() => {
+    const media = window.matchMedia?.(COMPACT_TOUCH);
+    if (!media) return;
+    const update = () => setCompact(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  return compact;
+}
 
 export function SiteMotion() {
   const { pathname } = useLocation();
@@ -25,15 +38,16 @@ export function SiteMotion() {
   const [routeBurst, setRouteBurst] = useState(0);
   const particles = useRef<HTMLDivElement>(null);
   const reduce = usePrefersReducedMotion();
+  const compact = useCompactTouch();
 
   useEffect(() => {
-    if (previous.current !== pathname && !reduce) setRouteBurst(count => count + 1);
+    if (previous.current !== pathname && !reduce && !compact) setRouteBurst(count => count + 1);
     previous.current = pathname;
-  }, [pathname, reduce]);
+  }, [pathname, reduce, compact]);
 
   useEffect(() => {
     const main = document.getElementById('main');
-    if (reduce || !main || typeof IntersectionObserver === 'undefined') return;
+    if (reduce || compact || !main || typeof IntersectionObserver === 'undefined') return;
     const seen = new WeakSet<Element>();
     const animated = new Set<Element>();
     const observer = new IntersectionObserver(entries => {
@@ -71,11 +85,11 @@ export function SiteMotion() {
       observer.disconnect();
       animated.forEach(el => el.removeAttribute('data-scene-entrance'));
     };
-  }, [reduce]);
+  }, [reduce, compact]);
 
   useEffect(() => {
     const main = document.getElementById('main');
-    if (reduce || !main) return;
+    if (reduce || compact || !main) return;
     const fine = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
     let tile: HTMLElement | null = null;
     let lens: HTMLSpanElement | null = null;
@@ -124,14 +138,14 @@ export function SiteMotion() {
       main.removeEventListener('pointercancel', clear);
       fine.removeEventListener('change', clear);
     };
-  }, [pathname, reduce]);
+  }, [pathname, reduce, compact]);
 
   useEffect(() => {
     const layer = particles.current;
-    if (reduce || !layer) return;
+    if (reduce || compact || !layer) return;
 
     const click = (event: MouseEvent) => {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (compact || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = event.target instanceof Element ? event.target.closest<HTMLElement>(ACTION_SELECTOR) : null;
       if (!target || !target.closest('.app-shell') || target.matches(':disabled, [aria-disabled="true"]')) return;
 
@@ -170,11 +184,11 @@ export function SiteMotion() {
       document.removeEventListener('click', click, true);
       layer.replaceChildren();
     };
-  }, [reduce]);
+  }, [reduce, compact]);
 
   return (
     <div className="site-motion" aria-hidden="true">
-      {!reduce && routeBurst > 0 && <div className="site-motion-tunnel" key={routeBurst} />}
+      {!reduce && !compact && routeBurst > 0 && <div className="site-motion-tunnel" key={routeBurst} />}
       <div ref={particles} />
     </div>
   );

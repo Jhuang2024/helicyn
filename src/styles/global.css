@@ -18,6 +18,7 @@
 @import './page-motion.css';
 @import './site-motion.css';
 @import './brand.css';
+@import './mobile.css';
 
 /* Compact persistent language selector, available on desktop and mobile. */
 .navlang { gap: 0.35rem; white-space: nowrap; }

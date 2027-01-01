@@ -6,9 +6,9 @@
  * disagree. Bump these together when cutting a release.
  */
 
-export const VERSION = '1.5.4';
+export const VERSION = '1.5.5';
 /** Build date in the site's YYYY.MM.DD convention. */
-export const BUILD_DATE = '2027.01.01';
+export const BUILD_DATE = '2027.01.02';
 /** Short build label (YYYY.MM) used in compact status strips. */
 export const BUILD_SHORT = BUILD_DATE.slice(0, 7);
 
