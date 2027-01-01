@@ -171,7 +171,7 @@ test('the dashboard ignores old paused clocks and has no playback controls', asy
 
 test('invalid saved decisions fall back to a clean run', async ({ page }) => {
   await authenticate(page);
-  await page.addInitScript(() => sessionStorage.setItem('helicyn.routing.session.v1', '{"scenario":"bad"}'));
+  await page.addInitScript(() => sessionStorage.setItem('helicyn.routing.session.axiom15.v2', '{"scenario":"bad"}'));
   await page.goto('/control-plane');
   await expect(page.getByRole('combobox', { name: 'Operating scenario' })).toHaveValue('normal');
   await expect(page.getByRole('button', { name: 'Reset', exact: true })).toBeDisabled();

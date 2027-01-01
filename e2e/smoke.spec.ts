@@ -117,7 +117,7 @@ test('control plane: scenario and region scope update the same dashboard', async
   await page.locator('.ops-region').filter({ hasText: 'Cooling limit' }).click();
   await expect(page.locator('.ops-scope')).toContainText('Asia Pacific');
   await expect(page.locator('button.ops-row')).toHaveCount(1);
-  await expect(page.locator('.ops-review')).toContainText('Recsys Retrain');
+  await expect(page.locator('.ops-review')).toContainText('Matrix batch · APAC');
   await page.getByRole('button', { name: /Show all regions/ }).click();
   await expect(page.locator('button.ops-row')).toHaveCount(8);
   expect(errors).toEqual([]);
@@ -129,14 +129,14 @@ test('control plane: apply, refresh and undo a suggested move', async ({ page })
   await page.goto('/control-plane');
   await page.getByRole('button', { name: /suggestions/ }).click();
   await page.getByRole('button', { name: 'Apply in simulation' }).click();
-  await expect(page.locator('.ops-log')).toContainText('US West → US Central');
+  await expect(page.locator('.ops-log')).toContainText('Asia Pacific → US Central');
   await expect(page.locator('.ops-stats')).toContainText('vs. original');
   await expect(page.locator('.ops-legend')).toContainText('Original placement');
   await page.reload();
-  await expect(page.locator('button.ops-row').first()).toContainText('Moved');
+  await expect(page.locator('button.ops-row').filter({ hasText: 'Matrix batch · APAC' })).toContainText('Moved');
   await page.getByRole('button', { name: 'Undo last decision' }).click();
   await expect(page.locator('.ops-log')).toContainText('Undone');
-  await expect(page.locator('button.ops-row').first()).toContainText('US West');
+  await expect(page.locator('button.ops-row').filter({ hasText: 'Matrix batch · APAC' })).toContainText('Asia Pacific');
   await expect(page.locator('.ops-stats')).not.toContainText('vs. original');
   expect(errors).toEqual([]);
 });
@@ -148,7 +148,7 @@ test('control plane: switching goals changes the proposed destination', async ({
   await page.getByLabel('Optimize for').selectOption('carbon');
   await expect(page.locator('.ops-route')).toContainText('EU West');
   await page.getByRole('button', { name: 'Keep here' }).click();
-  await expect(page.locator('.ops-log')).toContainText('Kept in US West');
+  await expect(page.locator('.ops-log')).toContainText('Kept in Asia Pacific');
   await expect(page.locator('.ops-stats')).not.toContainText('vs. original');
 });
 
