@@ -61,7 +61,7 @@ export const HOME_JSONLD = {
           name: 'Is there a demo?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. The control plane demo is an interactive, simulation-backed walkthrough of the coordination logic: workload placement, thermal-aware scheduling, and operator-approved actions.',
+            text: 'Yes. Axiom 1.5 PRO runs in the control plane and compares placement options across five simulated data centers.',
           },
         },
       ],

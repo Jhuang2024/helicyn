@@ -36,7 +36,7 @@ const INTEREST_LABELS: Record<string, string> = {
 const RESOURCES = [
   { to: '/model-validation', name: 'Model validation', copy: 'Axiom 1.5 model capabilities and test results.' },
   { to: '/research', name: 'Research & technical report', copy: 'Coordination framework, findings and the complete paper.' },
-  { to: '/control-plane', name: 'Control Plane demo', copy: 'Explore the interactive simulation.' },
+  { to: '/control-plane', name: 'Axiom 1.5 PRO', copy: 'Compare workload placement across five simulated data centers.' },
   { to: '/patch-notes', name: 'Release notes', copy: 'Follow product and engineering updates.' },
 ];
 

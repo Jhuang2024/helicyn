@@ -29,7 +29,7 @@ const questions = [
   { question: 'Who is Helicyn for?', answer: 'Data center operators, GPU infrastructure providers, and teams managing the growing demands of AI compute.' },
   { question: 'Does Helicyn replace existing infrastructure?', answer: 'No. The aim is to improve decisions using the infrastructure operators already have, while respecting their existing safeguards.' },
   { question: 'Is Helicyn deployed in production today?', answer: 'No. We trained and tested our Axiom 1.5 model offline using synthetic data. We are seeking pilot partners to test the model on real hardware and measure any savings.' },
-  { question: 'Where can I explore the technology?', answer: 'View Axiom 1.5 results and detailed validation charts without an account. Sign in to explore the interactive product and full technical research.' },
+  { question: 'Where can I explore the technology?', answer: 'Axiom 1.5 validation charts are public. Sign in to run Axiom 1.5 PRO in the control plane or read the full technical report.' },
 ];
 
 export function HomePage() {
@@ -68,10 +68,10 @@ export function HomePage() {
       <section className="marketing-container marketing-section" id="progress" aria-labelledby="progress-heading">
         <div className="marketing-section-heading">
           <div>
-            <p className="marketing-kicker">Model performance</p>
+            <p className="marketing-kicker">Axiom 1.5 validation</p>
             <h2 id="progress-heading">What Helicyn can do today.</h2>
           </div>
-          <p>Our trained model estimates how much electricity, time and peak power a job needs on different servers. It recommends the least expensive eligible option within the predicted operating limits.</p>
+          <p>Axiom 1.5 predicts energy use, runtime and peak power on different servers. Axiom 1.5 PRO uses those predictions to compare five simulated data centers in the control plane.</p>
         </div>
         <div className="marketing-evidence-status"><span aria-hidden="true" /> <strong>Model trained and tested in simulation.</strong> Next: validation on real hardware.</div>
 
@@ -146,7 +146,7 @@ export function HomePage() {
         <h2>From infrastructure signals to better decisions.</h2>
         <div className="marketing-process">
           <article><span className="marketing-process__marker" aria-hidden="true">01</span><h3>Connect the picture</h3><p>Bring available compute, power, and cooling information together.</p></article>
-          <article><span className="marketing-process__marker" aria-hidden="true">02</span><h3>Compare the options</h3><p>Evaluate possible workload decisions against priorities and operating constraints.</p></article>
+          <article><span className="marketing-process__marker" aria-hidden="true">02</span><h3>Compare the options</h3><p>Axiom 1.5 PRO ranks sites by electricity cost or emissions while checking deadlines, available servers, power and cooling limits.</p></article>
           <article><span className="marketing-process__marker" aria-hidden="true">03</span><h3>Recommend a decision</h3><p>Surface a decision operators can review, with the aim of making better use of their infrastructure.</p></article>
         </div>
       </section>
@@ -178,6 +178,7 @@ export function HomePage() {
           <div><span className="marketing-stage__dot" /><div><strong>Research & simulation</strong><p>Completed initial coordination research and interactive simulator.</p></div></div>
           <div><span className="marketing-stage__dot" /><div><strong>Axiom 1.5 workload model</strong><p>Predicts workload electricity use, completion time and peak power to compare placement options.</p></div></div>
           <div><span className="marketing-stage__dot" /><div><strong>Offline model validation</strong><p>Evaluated predictions on unseen synthetic test configurations and replayed competing job arrivals.</p></div></div>
+          <div><span className="marketing-stage__dot" /><div><strong>Axiom 1.5 PRO</strong><p>Compare sites and review placement decisions in the control plane.</p></div></div>
           <div><span className="marketing-stage__dot current" aria-hidden="true" /><div><strong>Real-hardware pilot · Current</strong><p>Seeking operators to compare recommendations with their actual scheduling policy.</p></div></div>
           <div><span className="marketing-stage__dot next" /><div><strong>Production validation · Planned</strong><p>Future milestone, subject to successful pilot results.</p></div></div>
           <Link className="marketing-stage__link" to="/model-validation">View model progress and validation charts <span aria-hidden="true">↗</span></Link>

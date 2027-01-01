@@ -9,7 +9,7 @@ export function Trend({ run, scope, metric, now }: { run: Run; scope: Scope; met
   const id = useId().replace(/:/g, '');
   const [cursor, setCursor] = useState<number | null>(null);
   const points = useMemo(() => {
-    const original = { scenario: run.scenario, decisions: [] };
+    const original = { ...run, decisions: [] };
     return Array.from({ length: duration + 1 }, (_, i) => {
       const t = now - duration + i;
       const current = scopeOf(snapshot(run, t), scope)[metric];

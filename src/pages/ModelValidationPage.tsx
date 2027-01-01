@@ -62,7 +62,7 @@ export default function ModelValidationPage() {
       <div className="model-validation__capabilities">
         {capabilities.map(capability => <article key={capability.title}><h3>{capability.title}</h3><p>{capability.copy}</p></article>)}
       </div>
-      <p className="model-validation__note">The trained model feeds a deterministic placement algorithm. Axiom 1.5 runs offline. It does not control live infrastructure, distribute jobs across servers, optimize cooling or account for changing external loads. The Control Plane simulates workload placement using separate rules.</p>
+      <p className="model-validation__note">Axiom 1.5 PRO runs the same predictor in the control plane. It compares CPU batch and matrix tasks across five simulated data centers, checks deadlines and capacity, and ranks eligible sites by cost or emissions. The validation results below cover the original Axiom 1.5 model. <Link to="/control-plane">Open Axiom 1.5 PRO ↗</Link></p>
     </section>
     <section className="marketing-container marketing-section">
       <p className="marketing-kicker">Axiom 1.5 evaluation</p>

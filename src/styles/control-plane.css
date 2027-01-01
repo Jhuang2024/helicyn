@@ -148,3 +148,20 @@
   .ops-source { font-size: 11px; }
   .ops-source time { font-size: 10px; }
 }
+
+.ops-source strong { color: var(--ops-accent); }
+.ops-profile, .ops-profile form, .ops-profile label {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.ops-profile { justify-content: space-between; margin-top: 10px; font-size: 12px; color: var(--ops-muted); }
+.ops-profile input, .ops-profile button {
+  font: inherit; color: var(--ops-ink); background: var(--ops-panel);
+  border: 1px solid var(--ops-line); border-radius: 6px; min-height: 32px; padding: 5px 7px;
+}
+.ops-profile input { width: 65px; }
+.ops-profile button, .ops-compare summary { color: var(--ops-accent); }
+.ops-compare { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ops-line); font-size: 13px; }
+.ops-compare summary { cursor: pointer; font-weight: 550; }
+.ops-compare > div { display: flex; gap: 8px; justify-content: space-between; margin-top: 10px; }
+.ops-compare > div span:last-child { text-align: right; }
+.ops-compare small { display: block; font-size: 12px; color: var(--ops-muted); }

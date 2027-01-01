@@ -65,7 +65,7 @@
   padding: 0;
   margin: 26px 0 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(16px, 3vw, 32px);
 }
 .about-page .about-milestones li {
@@ -80,7 +80,7 @@
   font-size: .95rem;
 }
 @media (max-width: 800px) {
-  .about-page .about-founders { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  .about-page .about-milestones, .about-page .about-founders { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
 }
 @media (max-width: 560px) {
   .about-page .about-milestones { grid-template-columns: 1fr; }

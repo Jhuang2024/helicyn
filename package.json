@@ -1,9 +1,9 @@
 {
   "name": "helicyn-web",
   "private": true,
-  "version": "1.5.3",
+  "version": "1.5.4",
   "type": "module",
-  "description": "Helicyn website and Control Plane simulation: React + TypeScript.",
+  "description": "Helicyn website and Axiom 1.5 PRO Control Plane: React + TypeScript.",
   "scripts": {
     "dev": "node scripts/extract-report.mjs && vite",
     "prebuild": "node scripts/extract-report.mjs",

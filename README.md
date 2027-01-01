@@ -1,13 +1,15 @@
 # Helicyn: website & Control Plane
 
-Helicyn is an AI coordination layer for data-center energy. This repository is
-the marketing website plus the **Control Plane**: an interactive, simulation-
-backed operator environment: built as a **React + TypeScript** application
-(Vite, strict mode).
+The React and TypeScript control plane runs **Axiom 1.5 PRO**. It combines
+browser inference for two CPU task families with placement across five simulated
+sites. It has no live scheduler connection. The validation charts describe the
+base predictor.
 
-> This is a pre-commercial research preview. Everything in the Control Plane is
-> illustrative, simulated data: not live customer telemetry or verified
-> operational savings.
+The active dashboard uses `src/simulation/routing.ts` and `axiom.ts`. Regenerate
+the fixed allocation model with `node scripts/export-axiom.mjs /path/to/ml-model-synthetic.json`
+using the Axiom 1.5 pilot package. The exporter checks the supported integer sizes
+against the original training domain before pruning fixed CPU, memory and GPU
+branches. Keep the source checkpoint outside the web repository.
 
 ## Stack
 

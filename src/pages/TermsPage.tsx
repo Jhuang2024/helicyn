@@ -9,7 +9,7 @@ export default function TermsPage() {
     <div className="page page--terms">
       <Seo
         title="Helicyn · Terms and Conditions"
-        description="Terms for using Helicyn’s website and workspace, including model validation results, the Control Plane simulation and pilot applications."
+        description="Terms for using Helicyn’s website and workspace, including Axiom 1.5 PRO, model results and pilot applications."
         canonicalPath="/terms"
         ogType="website"
         noindex

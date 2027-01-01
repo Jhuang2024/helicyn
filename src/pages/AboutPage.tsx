@@ -22,6 +22,7 @@ const milestones = [
   { name: 'Axiom 0.5', detail: 'The initial generation of our predictive model.' },
   { name: 'Axiom 1.0', detail: 'Further development of workload prediction and scheduling capabilities.' },
   { name: 'Axiom 1.5', detail: 'Expanded workload coverage and offline model validation. Released December 2026.', href: '/model-validation' },
+  { name: 'Axiom 1.5 PRO', detail: 'Brought multi-site placement to the control plane in January 2027.', href: '/control-plane' },
 ];
 
 export default function AboutPage() {
@@ -74,7 +75,7 @@ export default function AboutPage() {
             <li key={milestone.name}>
               <h3>{milestone.name}</h3>
               <p>{milestone.detail}</p>
-              {milestone.href && <Link to={milestone.href}>View validation <span aria-hidden="true">↗</span></Link>}
+              {milestone.href && <Link to={milestone.href}>{milestone.href === '/control-plane' ? 'Open control plane' : 'View validation'} <span aria-hidden="true">↗</span></Link>}
             </li>
           ))}
         </ol>

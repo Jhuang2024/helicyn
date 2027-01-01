@@ -26,7 +26,7 @@ const WORKSPACE_COMMANDS: Command[] = [
   { label: 'Research & technical report', path: '/research', hint: 'Coordination framework, findings and full paper' },
   { label: 'Technical report', path: '/report', hint: 'Full thesis' },
   { label: 'Release notes', path: '/patch-notes', hint: 'Changelog' },
-  { label: 'Control plane', path: '/control-plane', hint: 'Simulation' },
+  { label: 'Control plane', path: '/control-plane', hint: 'Axiom 1.5 PRO' },
   { label: 'Partner portal', path: '/partner-portal', hint: 'Application' },
   { label: 'Profile', path: '/profile', hint: 'Account' },
 ];

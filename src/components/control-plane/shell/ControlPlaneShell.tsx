@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { SCENARIO_KEYS } from '@/simulation/engine/constants';
 import { SCENARIO_META } from '@/simulation/scenarios/scenarios';
 import {
-  ceiling, decide, jobs, labels, placement, proposal, restoreRun, scopeOf, snapshot, storageKey, undo,
+  ceiling, compareSites, decide, demand, jobs, labels, placement, proposal, restoreRun, scopeOf, snapshot, storageKey, undo,
   type Decision, type Goal, type Job, type Metric, type Run, type ScenarioKey, type Scope, type Snapshot,
 } from '@/simulation/routing';
 import { Trend } from '../Trend';
@@ -56,20 +56,47 @@ function Impact({ label, value, unit }: { label: string; value: number; unit: 'c
   </b></div>;
 }
 
-function Review({ job, run, frame, goal, act, next }: {
+function Review({ job, run, frame, goal, act, next, resize }: {
+  resize: (job: Job, size: number) => void;
   job: Job | undefined; run: Run; frame: Snapshot; goal: Goal;
   act: (decision: Decision) => void; next: (() => void) | undefined;
 }) {
+  const [editing, setEditing] = useState(false);
   if (!job) return <section className="ops-panel ops-review"><h2>Placement review</h2><p>No workloads in this region.</p></section>;
   const choice = run.decisions.find(d => d.job === job.id && d.undone === undefined);
   const offer = proposal(run, frame, job, goal);
+  const candidates = compareSites(run, frame, job, goal);
+  const current = demand(run, job, choice?.to ?? job.home).prediction;
+  const estimate = offer?.prediction ?? current;
+  const units = job.flexible ? run.sizes?.[job.id] ?? job.stream.units : 0;
   return <section className="ops-panel ops-review" aria-label="Placement review">
     <div className="ops-heading"><h2>{offer ? 'Suggested move' : 'Placement review'}</h2><span className="ops-sub">{job.id}</span></div>
     <h3>{job.name}</h3>
+    {job.flexible && estimate && <>
+      <div className="ops-profile">
+        <span>{formatted('__RATE__ tasks/h · __TIME__ min deadline', { RATE: number(job.stream.perHour), TIME: number(job.stream.deadline / 60, 1) })}</span>
+        <form key={job.id + '-' + units} onSubmit={e => {
+          e.preventDefault();
+          const size = Number(new FormData(e.currentTarget).get('units'));
+          if (Number.isInteger(size) && size >= 20 && size <= 140) { resize(job, size); setEditing(false); }
+        }}>
+          <label>Work units <input type="number" name="units" min="20" max="140" required defaultValue={units}
+            onChange={e => setEditing(e.target.valueAsNumber !== units)} disabled={!!run.decisions.length} /></label>
+          {!run.decisions.length && <button type="submit">Recalculate</button>}
+        </form>
+      </div>
+      <h4 className="ops-estimate">{editing ? 'Recalculate to update this forecast' : offer ? 'Forecast per task at suggested site' : 'Forecast per task at current site'}</h4>
+      <div className="ops-impact">
+        <div><span>IT energy</span><b>{number(estimate.energy * 1000, 1)} Wh</b></div>
+        <div><span>Runtime</span><b>{number(estimate.runtime / 60, 1)} min</b></div>
+        <div><span>Peak power</span><b>{number(estimate.peak)} W</b></div>
+      </div>
+      {estimate.upperRuntime > job.stream.deadline && <p className="ops-warn">The current site may miss the deadline.</p>}
+    </>}
     {offer ? <>
       <div className="ops-route"><div><small>Current</small><strong>{labels[job.home]}</strong></div>
         <span aria-hidden="true">→</span><div><small>Suggested</small><strong>{labels[offer.to.id]}</strong></div></div>
-      <p>{goal === 'cost' ? 'This move gives the largest cost saving for this job.' : 'This move cuts the most emissions for this job.'} {formatted('Load in __REGION__ would rise from __FROM__% to __TO__%, within the __LIMIT__% limit.', { REGION: labels[offer.to.id], FROM: number(offer.to.load, 1), TO: number(offer.to.load + 100 * job.mw / offer.to.capacity, 1), LIMIT: String(ceiling) })}</p>
+      <p>{goal === 'cost' ? 'This move gives the largest cost saving for this job.' : 'This move cuts the most emissions for this job.'} {formatted('Load in __REGION__ would rise from __FROM__% to __TO__%, within the __LIMIT__% limit.', { REGION: labels[offer.to.id], FROM: number(offer.to.load, 1), TO: number(offer.to.load + 100 * offer.draw.mw / offer.to.capacity, 1), LIMIT: String(ceiling) })}</p>
       <h4 className="ops-estimate">Estimated change across all regions</h4>
       <div className="ops-impact">
         <Impact unit="currency" label="Cost / hour" value={offer.cost} />
@@ -77,15 +104,26 @@ function Review({ job, run, frame, goal, act, next }: {
         <div><span>CO₂e / hour</span><b className={offer.carbon > 0 ? 'ops-good' : 'ops-warn'}>{offer.carbon > 0 ? '−' : '+'}{number(Math.abs(offer.carbon), 1)} kg</b></div>
       </div>
       <div className="ops-actions">
-        <button className="ops-primary" onClick={() => act({ job: job.id, to: offer.to.id, at: seconds(), goal })}>Apply in simulation</button>
-        <button onClick={() => act({ job: job.id, to: job.home, at: seconds(), goal })}>Keep here</button>
+        <button disabled={editing} className="ops-primary" onClick={() => act({ job: job.id, to: offer.to.id, at: seconds(), goal })}>Apply in simulation</button>
+        <button disabled={editing} onClick={() => act({ job: job.id, to: job.home, at: seconds(), goal })}>Keep here</button>
       </div>
     </> : <>
       <p>{choice ? describe(choice, job) + ' · ' + clock(choice.at) + ' UTC' :
         !job.flexible ? formatted('This workload is pinned to __REGION__. Only flexible workloads can move.', { REGION: labels[job.home] }) :
-        goal === 'cost' ? 'No eligible destination reduces cost within the load and cooling limits.' : 'No eligible destination reduces emissions within the load and cooling limits.'}</p>
+        goal === 'cost' ? 'No site meets all limits at a lower cost.' : 'No site meets all limits with lower emissions.'}</p>
       {next && <button className="ops-primary" onClick={next}>Review next suggestion →</button>}
     </>}
+    {!!candidates.length && <details className="ops-compare">
+      <summary>Compare five data centers</summary>
+      <p>Each row shows the server type, estimated hourly total and the first limit that rules out a move.</p>
+      {candidates.map(c => <div key={c.to.id}>
+        <span>{labels[c.to.id]}<small>{c.to.hardware === 'fast-server' ? 'Fast server' : 'Efficient server'}</small></span>
+        <span>{goal === 'cost' ? dollars(c.draw.mw * c.to.pue * c.to.rate) + '/h'
+          : number(c.draw.mw * c.to.pue * c.to.intensity, 1) + ' kg/h'}
+          <small className={!c.reason ? 'ops-good' : ''}>{c.reason ?? (c.to === offer?.to ? 'Best option' : 'Eligible')}</small></span>
+      </div>)}
+      <p>Upper estimates for runtime and peak power determine the required server slots and power reserve.</p>
+    </details>}
   </section>;
 }
 
@@ -164,21 +202,21 @@ export function ControlPlaneShell() {
       <div>
         <Link to="/platform" className="ops-back">← Workspace</Link>
         <h1>Control plane</h1>
-        <div className="ops-source"><i aria-hidden="true" /> Simulated data · Updates every second <time>{clock(time)} UTC</time></div>
+        <div className="ops-source"><i aria-hidden="true" /> <strong>Axiom 1.5 PRO</strong> <span>Simulated sites · 1 s updates</span> <time>{clock(time)} UTC</time></div>
       </div>
       <div className="ops-tools">
         <label>Scenario<select aria-label="Operating scenario" value={run.scenario} onChange={e => {
           const value = e.target.value as ScenarioKey;
-          if (active.length) setPending(value); else start(value);
+          if (run.decisions.length || run.sizes) setPending(value); else start(value);
         }}>{SCENARIO_KEYS.map(key => <option value={key} key={key}>{SCENARIO_META[key].name}</option>)}</select></label>
         <label>Optimize for<select value={goal} onChange={e => { setGoal(e.target.value as Goal); setFocus(null); setNotice(''); }}>
           <option value="cost">Lower cost</option><option value="carbon">Lower emissions</option>
         </select></label>
-        <button disabled={!run.decisions.length} onClick={() => setPending(run.scenario)}>Reset</button>
+        <button disabled={!run.decisions.length && !run.sizes} onClick={() => setPending(run.scenario)}>Reset</button>
       </div>
     </header>
     {pending && <div className="ops-confirm" role="alert">
-      <span>{pending === run.scenario ? 'Reset this scenario and clear this run’s decisions?' : formatted('Switch to __SCENARIO__ and clear this run’s decisions?', { SCENARIO: SCENARIO_META[pending].name })}</span>
+      <span>{pending === run.scenario ? 'Reset work sizes and clear all decisions?' : formatted('Switch to __SCENARIO__ and reset work sizes and decisions?', { SCENARIO: SCENARIO_META[pending].name })}</span>
       <button className="ops-primary" onClick={() => start(pending)}>Confirm</button>
       <button onClick={() => setPending(null)}>Cancel</button>
     </div>}
@@ -226,19 +264,25 @@ export function ControlPlaneShell() {
               if (window.matchMedia?.('(max-width: 900px)').matches) openReview(job);
               else { setFocus(job.id); setNotice(''); }
             }}>
-            <span>{job.name}</span><span>{labels[placement(run, job, time)]}</span><span>{job.mw.toFixed(1)} MW</span>
+            <span>{job.name}</span><span>{labels[placement(run, job, time)]}</span><span>{demand(run, job, placement(run, job, time)).mw.toFixed(2)} MW</span>
             <span className={suggested ? 'ops-good' : ''}>{status}</span>
           </button>;
         })}
         {!visible.length && <p>No active jobs here. <button className="ops-link" onClick={() => filter('all')}>See all workloads</button></p>}
       </section>
       <div className="ops-right" ref={review} tabIndex={-1}>
-        <Review job={selected} frame={frame} run={run} goal={goal} act={act}
+        <Review key={selected && [selected.id, run.scenario, run.sizes?.[selected.id], run.decisions.length].join('/')} job={selected} frame={frame} run={run} goal={goal} act={act}
+          resize={(job, size) => {
+            if (run.decisions.length) return;
+            setRun({ ...run, sizes: { ...run.sizes, [job.id]: size } });
+            setFocus(job.id);
+            setNotice('Forecast updated.');
+          }}
           next={next ? () => { setFocus(next.id); setNotice(''); } : undefined} />
         <div className="ops-feedback" role="status">{typeof notice === 'string' ? notice : formatted(notice.template, { VALUE: notice.value })}</div>
         <section className="ops-panel ops-log">
           <div className="ops-heading"><h2>Activity</h2>{last && <button className="ops-link" onClick={revert}>Undo last decision</button>}</div>
-          {!run.decisions.length && <p>Choose a workload to review a move. Only changes you apply affect this simulation.</p>}
+          {!run.decisions.length && <p>Review a workload and apply a move to see its impact here.</p>}
           <ol>{[...run.decisions].reverse().map((d, index) => {
             const job = jobs.find(j => j.id === d.job)!;
             return <li key={run.decisions.length - index}>
@@ -249,10 +293,11 @@ export function ControlPlaneShell() {
         </section>
       </div>
     </div>
-    <details className="ops-method"><summary>How the simulation works</summary>
-      <p>This browser demo uses a two-minute rolling window of synthetic demand, including a simulated background load. It runs at wall-clock speed. The chart compares your decisions with the original placement at the same time.</p>
-      <p>When you apply a suggestion, the selected job moves immediately to the eligible site with the lowest hourly cost or emissions. Each new placement leaves at least 10% of the destination’s compute capacity free even as demand fluctuates. Regions with cooling limits cannot receive new jobs. It assumes no transfer delay or migration cost. Changes stay in this browser tab.</p>
-      <p>Facility power equals IT demand times the site’s overhead factor. Hourly cost and emissions use that power and illustrative local rates. The placement rules run independently of our offline model. <Link to="/model-validation">See Axiom 1.5 model validation ↗</Link></p>
+    <details className="ops-method"><summary>How Axiom 1.5 PRO works</summary>
+      <p>Axiom 1.5 predicts energy, runtime and peak power for each CPU task on two server types. Each task uses 8 cores and 32 GB of RAM. Change the work size from 20 to 140 units before the first decision. Reset to edit sizes again.</p>
+      <p>PRO compares five simulated data centers. It converts energy per task and tasks per hour into average IT power, then includes cooling overhead, local electricity prices and grid emissions. Pinned workloads use fixed power estimates.</p>
+      <p>PRO reserves capacity for concurrent tasks using upper runtime and peak estimates. It excludes destinations with a cooling restriction, too few server slots, a missed deadline or less than 10% power headroom under peak demand.</p>
+      <p>The chart compares the current and original placements over two minutes with the same simulated background demand. Moves are immediate and exclude transfer costs. Decisions stay in this tab and never change physical equipment. <Link to="/model-validation">See Axiom 1.5 model validation ↗</Link></p>
     </details>
   </div>;
 }

@@ -18,7 +18,7 @@ describe('Control Plane dashboard', () => {
     await user.click(screen.getByRole('button', { name: /^US West/ }));
     const table = within(screen.getByRole('region', { name: 'Workloads' }));
     expect(table.getAllByRole('button')).toHaveLength(2);
-    expect(table.queryByText('Embedding Refresh')).toBeNull();
+    expect(table.queryByText('Matrix transform')).toBeNull();
     await user.click(screen.getByRole('button', { name: /Electricity cost/ }));
     expect(screen.getByRole('region', { name: 'Electricity cost history' })).toBeTruthy();
     await user.click(screen.getByText(/Show all regions/));
@@ -28,16 +28,27 @@ describe('Control Plane dashboard', () => {
   it('connects cost and emissions targets, placement, activity and undo', async () => {
     const user = setup();
     const review = within(screen.getByRole('region', { name: 'Placement review' }));
-    expect(review.getByText('US Central')).toBeTruthy();
+    expect(review.getByText('US Central', { selector: 'strong' })).toBeTruthy();
     await user.selectOptions(screen.getByLabelText('Optimize for'), 'carbon');
-    expect(review.getByText('EU West')).toBeTruthy();
+    expect(review.getByText('EU West', { selector: 'strong' })).toBeTruthy();
     await user.click(review.getByText('Apply in simulation'));
     expect(screen.getByText('Moved')).toBeTruthy();
     expect(screen.getByText('Original placement')).toBeTruthy();
-    expect(screen.getByText('US West → EU West')).toBeTruthy();
+    expect(screen.getByText('Asia Pacific → EU West')).toBeTruthy();
     await user.click(screen.getByText('Undo last decision'));
     expect(screen.queryByText('Moved')).toBeNull();
     expect(screen.getByText(/Undone/)).toBeTruthy();
+  });
+
+  it('runs a new forecast for a different task size', async () => {
+    const user = setup();
+    const input = screen.getByRole('spinbutton');
+    await user.clear(input);
+    await user.type(input, '140');
+    await user.click(screen.getByText('Recalculate'));
+    expect(screen.getByText('Forecast updated.')).toBeTruthy();
+    expect(screen.getByText('Compare five data centers')).toBeTruthy();
+    expect(screen.getByRole('spinbutton')).toHaveValue(140);
   });
 
   it('keeps a workload in place and asks before clearing decisions', async () => {
